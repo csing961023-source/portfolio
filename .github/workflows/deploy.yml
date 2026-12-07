@@ -19,21 +19,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: pnpm
 
+      # 用 pnpm 复现锁文件中的依赖树：npm 会因 vite-plugin-restart 的 peer 声明拒绝安装 vite 8
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
 
       # 直接调用 vite，跳过 prebuild 的 a24 重建（public/a24 已随仓库提供）
       - name: Build portfolio
         env:
           PUBLIC_BASE: /${{ github.event.repository.name }}/
-        run: npx vite build
+        run: pnpm exec vite build
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
