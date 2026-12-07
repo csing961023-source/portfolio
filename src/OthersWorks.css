@@ -1,0 +1,80 @@
+.screen-8 {
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #fdfdfd;
+}
+
+.others-works {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(1rem, 4vh, 2.5rem);
+    padding: clamp(2rem, 5.33vh, 3rem) clamp(1.25rem, 3.34vw, 3rem) 7vh;
+}
+
+.others-works__title {
+    color: #333;
+    font-size: clamp(1.15rem, 2.35vw, 2.15rem);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.04em;
+}
+
+.others-works__title .fold-text {
+    display: block;
+    line-height: inherit;
+}
+
+.others-works__gallery {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 78svh, 920px);
+    min-width: 0;
+}
+
+/* Keep the 3:4 cover intact below the gallery's default minimum height. */
+.others-works__gallery .accordion-gallery {
+    max-height: calc(var(--ag-media-size) / 0.75);
+}
+
+.others-works__gallery .ag-panel__compact-label {
+    position: absolute;
+    inset: auto 7% 5%;
+    color: white;
+    font-size: clamp(14px, 1.35vw, 20px);
+    line-height: 1.4;
+    font-weight: 600;
+    text-wrap: balance;
+    pointer-events: none;
+}
+
+.others-works__gallery .ag-panel:not(.ag-panel--active) .ag-panel__overlay {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+@media (max-width: 860px) {
+    .others-works {
+        grid-template-rows: auto auto;
+        align-content: center;
+    }
+    .others-works__title {
+        justify-self: center;
+        width: min(100%, 78svh);
+        font-size: clamp(1.15rem, 5.2vw, 1.6rem);
+    }
+}
+
+@media (max-width: 520px) {
+    .others-works__gallery, .others-works__title { width: min(100%, 37svh); }
+    .others-works__gallery { container-type: inline-size; }
+    /* In the shared vertical layout the expanded cover takes 68% of the height. */
+    .others-works__gallery .accordion-gallery {
+        height: calc(100cqw / 0.75 / 0.68 + var(--ag-gap)) !important;
+        max-height: none;
+    }
+    .others-works__gallery .ag-panel { min-height: 0; }
+    .others-works__gallery .ag-panel__media { height: 100%; }
+    .others-works__gallery .ag-panel__compact-label { inset: auto 16px 14px; }
+}

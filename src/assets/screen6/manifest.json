@@ -1,0 +1,482 @@
+{
+  "sinopec": {
+    "landing": {
+      "width": 1170,
+      "height": 2532
+    },
+    "banner": {
+      "width": 690,
+      "height": 136
+    },
+    "product": {
+      "width": 612,
+      "height": 310
+    },
+    "poster": {
+      "width": 1080,
+      "height": 1920
+    },
+    "tv": {
+      "width": 1920,
+      "height": 1080
+    },
+    "takeover760": {
+      "width": 750,
+      "height": 760
+    },
+    "takeover860": {
+      "width": 750,
+      "height": 860
+    }
+  },
+  "unionpay": {
+    "landing": {
+      "width": 750,
+      "height": 1799
+    }
+  },
+  "jd-618": {
+    "landing": {
+      "width": 750,
+      "height": 2427
+    },
+    "mobile": {
+      "width": 750,
+      "height": 2427
+    },
+    "scene": {
+      "width": 750,
+      "height": 819
+    },
+    "coupon": {
+      "width": 750,
+      "height": 472
+    },
+    "pack": {
+      "width": 750,
+      "height": 1136
+    }
+  },
+  "jd-offpeak": {
+    "landing": {
+      "width": 750,
+      "height": 1500
+    },
+    "banner": {
+      "width": 750,
+      "height": 310
+    },
+    "rules": {
+      "width": 444,
+      "height": 1777
+    }
+  },
+  "pingan": {
+    "landing": {
+      "width": 750,
+      "height": 1625
+    },
+    "tile": {
+      "width": 200,
+      "height": 250
+    },
+    "icon": {
+      "width": 144,
+      "height": 144
+    }
+  },
+  "ximalaya": {
+    "landing": {
+      "width": 750,
+      "height": 1841
+    },
+    "banner": {
+      "width": 864,
+      "height": 765
+    }
+  },
+  "sohu": {
+    "landing": {
+      "width": 750,
+      "height": 1627
+    },
+    "portrait": {
+      "width": 480,
+      "height": 660
+    },
+    "square": {
+      "width": 186,
+      "height": 186
+    },
+    "wide460": {
+      "width": 460,
+      "height": 260
+    },
+    "wide640": {
+      "width": 640,
+      "height": 360
+    },
+    "wide715": {
+      "width": 715,
+      "height": 350
+    },
+    "board": {
+      "width": 4444,
+      "height": 3994
+    }
+  },
+  "netease": {
+    "landing": {
+      "width": 750,
+      "height": 1729
+    },
+    "banner": {
+      "width": 498,
+      "height": 282
+    },
+    "claim": {
+      "width": 750,
+      "height": 1958
+    },
+    "claim2": {
+      "width": 750,
+      "height": 1958
+    },
+    "tile": {
+      "width": 1242,
+      "height": 1242
+    },
+    "sticker": {
+      "width": 476,
+      "height": 476
+    }
+  },
+  "kugou": {
+    "landing": {
+      "width": 1920,
+      "height": 1080
+    },
+    "pack190": {
+      "width": 750,
+      "height": 1500
+    },
+    "pack110": {
+      "width": 750,
+      "height": 1500
+    },
+    "pack230": {
+      "width": 750,
+      "height": 1500
+    },
+    "service": {
+      "width": 750,
+      "height": 440
+    },
+    "tile": {
+      "width": 200,
+      "height": 200
+    },
+    "tile170": {
+      "width": 170,
+      "height": 170
+    },
+    "tile102": {
+      "width": 102,
+      "height": 102
+    }
+  },
+  "rail-0916": {
+    "landing": {
+      "width": 1080,
+      "height": 2040
+    },
+    "splash": {
+      "width": 1000,
+      "height": 1700
+    },
+    "portrait": {
+      "width": 1350,
+      "height": 2040
+    },
+    "landscape": {
+      "width": 1600,
+      "height": 1190
+    },
+    "spread": {
+      "width": 2000,
+      "height": 1700
+    },
+    "b2": {
+      "width": 750,
+      "height": 480
+    },
+    "b3": {
+      "width": 960,
+      "height": 480
+    },
+    "b4": {
+      "width": 700,
+      "height": 160
+    },
+    "b6": {
+      "width": 700,
+      "height": 160
+    },
+    "b7": {
+      "width": 700,
+      "height": 160
+    },
+    "b8": {
+      "width": 960,
+      "height": 480
+    },
+    "b10": {
+      "width": 750,
+      "height": 373
+    },
+    "train": {
+      "width": 750,
+      "height": 330
+    },
+    "service": {
+      "width": 710,
+      "height": 210
+    },
+    "draftBrush": {
+      "width": 1080,
+      "height": 2040
+    },
+    "draftType": {
+      "width": 1080,
+      "height": 2040
+    },
+    "draftBanner1": {
+      "width": 750,
+      "height": 480
+    },
+    "draftBanner2": {
+      "width": 750,
+      "height": 480
+    },
+    "draftHome1": {
+      "width": 1084,
+      "height": 2412
+    },
+    "draftHome2": {
+      "width": 1084,
+      "height": 2412
+    }
+  },
+  "rail-0729": {
+    "landing": {
+      "width": 1080,
+      "height": 2040
+    },
+    "splash": {
+      "width": 1000,
+      "height": 1700
+    },
+    "portrait": {
+      "width": 1350,
+      "height": 2040
+    },
+    "landscape": {
+      "width": 1600,
+      "height": 1190
+    },
+    "spread": {
+      "width": 2000,
+      "height": 1700
+    },
+    "b2": {
+      "width": 750,
+      "height": 480
+    },
+    "b3": {
+      "width": 960,
+      "height": 480
+    },
+    "b4": {
+      "width": 700,
+      "height": 160
+    },
+    "b6": {
+      "width": 700,
+      "height": 160
+    },
+    "b7": {
+      "width": 700,
+      "height": 160
+    },
+    "b8": {
+      "width": 960,
+      "height": 480
+    },
+    "b10": {
+      "width": 750,
+      "height": 373
+    },
+    "train": {
+      "width": 750,
+      "height": 330
+    },
+    "service": {
+      "width": 710,
+      "height": 210
+    }
+  },
+  "rail-0228": {
+    "landing": {
+      "width": 1080,
+      "height": 2040
+    },
+    "splash": {
+      "width": 1000,
+      "height": 1700
+    },
+    "portrait": {
+      "width": 1350,
+      "height": 2040
+    },
+    "landscape": {
+      "width": 1600,
+      "height": 1190
+    },
+    "spread": {
+      "width": 2000,
+      "height": 1700
+    },
+    "b2": {
+      "width": 750,
+      "height": 480
+    },
+    "b3": {
+      "width": 960,
+      "height": 480
+    },
+    "b4": {
+      "width": 700,
+      "height": 160
+    },
+    "b6": {
+      "width": 700,
+      "height": 160
+    },
+    "b7": {
+      "width": 700,
+      "height": 160
+    },
+    "b8": {
+      "width": 960,
+      "height": 480
+    },
+    "b10": {
+      "width": 750,
+      "height": 373
+    },
+    "train": {
+      "width": 750,
+      "height": 330
+    },
+    "service": {
+      "width": 710,
+      "height": 210
+    }
+  },
+  "rail-0119": {
+    "landing": {
+      "width": 1080,
+      "height": 2040
+    },
+    "splash": {
+      "width": 1000,
+      "height": 1700
+    },
+    "portrait": {
+      "width": 1350,
+      "height": 2040
+    },
+    "landscape": {
+      "width": 1600,
+      "height": 1190
+    },
+    "spread": {
+      "width": 2000,
+      "height": 1700
+    },
+    "b2": {
+      "width": 750,
+      "height": 480
+    },
+    "b3": {
+      "width": 960,
+      "height": 480
+    },
+    "b4": {
+      "width": 700,
+      "height": 160
+    },
+    "b6": {
+      "width": 700,
+      "height": 160
+    },
+    "b7": {
+      "width": 700,
+      "height": 160
+    },
+    "b8": {
+      "width": 960,
+      "height": 480
+    },
+    "b10": {
+      "width": 750,
+      "height": 373
+    },
+    "train": {
+      "width": 750,
+      "height": 330
+    },
+    "service": {
+      "width": 710,
+      "height": 210
+    }
+  },
+  "huazhu": {
+    "landing": {
+      "width": 750,
+      "height": 1748
+    },
+    "services": {
+      "width": 750,
+      "height": 440
+    }
+  },
+  "petrochina-gd": {
+    "landing": {
+      "width": 750,
+      "height": 1500
+    },
+    "banner": {
+      "width": 750,
+      "height": 360
+    },
+    "wide": {
+      "width": 702,
+      "height": 176
+    },
+    "slim": {
+      "width": 720,
+      "height": 160
+    }
+  },
+  "petrochina-travel": {
+    "landing": {
+      "width": 750,
+      "height": 1769
+    },
+    "services": {
+      "width": 750,
+      "height": 440
+    }
+  }
+}

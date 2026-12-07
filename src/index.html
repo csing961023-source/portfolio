@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>个人视觉作品集 · Portfolio</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./style.css" />
+        <link rel="stylesheet" href="./PortfolioDialogue.css" />
+    </head>
+    <body>
+        <section class="screen screen-1" id="portfolio-top" tabindex="-1">
+            <div class="overlay">
+            <div class="top-nav">
+                <div class="nav-logo">
+                    <a href="#"><span id="logo-fold-root"></span></a>
+                </div>
+                <div class="nav-content">
+                    <div class="nav-links">
+                        <!-- TODO(待用户提供): 真实目标替换 href -->
+                        <a href="#" class="animated-link">
+                            <span class="link-content">
+                                <span class="link-text">项目</span>
+                                <span class="link-text">项目</span>
+                            </span>
+                        </a>
+                        <a href="#" class="animated-link">
+                            <span class="link-content">
+                                <span class="link-text">关于</span>
+                                <span class="link-text">关于</span>
+                            </span>
+                        </a>
+                        <a href="#" class="animated-link" data-resume-open aria-haspopup="dialog">
+                            <span class="link-content">
+                                <span class="link-text">简历</span>
+                                <span class="link-text">简历</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="nav-socials">
+                        <a
+                            href="?music=instrumental"
+                            class="animated-link"
+                            aria-label="音乐，进入唱片页"
+                            aria-haspopup="dialog"
+                            data-music-open
+                        >
+                            <span class="link-content">
+                                <span class="link-text">音乐</span>
+                                <span class="link-text">音乐</span>
+                            </span>
+                        </a>
+                        <a href="#" class="animated-link">
+                            <span class="link-content">
+                                <span class="link-text">照片墙</span>
+                                <span class="link-text">照片墙</span>
+                            </span>
+                        </a>
+                    </div>
+                    <div class="nav-time">
+                        <p id="local-time"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-section">
+                <div class="spacer"></div>
+                <h1>
+                    <span id="hero-texttype-root"></span>
+                </h1>
+                <div class="spacer-back"></div>
+            </div>
+            <div class="bottom-bar">
+                <div class="bar-location">
+                    <p>based in 上海</p>
+                </div>
+                <div class="bar-projects">
+                    <!-- TODO(待用户提供): 真实作品集/项目链接 -->
+                    <a href="#" class="animated-link">
+                        <span class="link-content">
+                            <span class="link-text">查看全部项目<img class="arrow-icon" src="./arrow.svg" alt="Arrow" /></span>
+                            <span class="link-text">查看全部项目<img class="arrow-icon" src="./arrow.svg" alt="Arrow" /></span>
+                        </span>
+                    </a>
+                </div>
+                <div class="bar-availability">
+                    <!-- 打开联系弹窗（SlingButton 拉弓 → 微信二维码，src/ContactModal.jsx） -->
+                    <a href="#" class="animated-link" data-contact-open aria-haspopup="dialog">
+                        <span class="link-content">
+                            <span class="link-text">联系我<img class="arrow-icon" src="./arrow.svg" alt="Arrow" /></span>
+                            <span class="link-text">联系我<img class="arrow-icon" src="./arrow.svg" alt="Arrow" /></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+            <canvas class="webgl"></canvas>
+        </section>
+        <!-- 简历弹窗（第一屏「简历」触发）与联系弹窗（第一屏「联系我」触发） -->
+        <div id="resume-root"></div>
+        <div id="contact-root"></div>
+        <section class="screen screen-2" id="personal-introduction" aria-labelledby="personal-introduction-title" tabindex="-1">
+            <div id="prism-root"></div>
+        </section>
+        <section class="screen screen-3">
+            <div id="hover-reveal-root"></div>
+        </section>
+        <section class="portfolio-dialogue" id="first-meeting" aria-label="初次见面，关于这个网站" lang="zh-CN">
+            <div id="portfolio-dialogue-root"></div>
+        </section>
+        <section class="screen screen-4" id="poster-design" aria-label="海报设计" tabindex="-1">
+            <div id="accordion-root"></div>
+        </section>
+        <section class="screen screen-5" id="in-app" aria-label="品牌站内运营" tabindex="-1">
+            <div id="accordion5-root"></div>
+        </section>
+        <section class="portfolio-dialogue" id="contribution" aria-label="关于作品与个人贡献" lang="zh-CN">
+            <div id="contribution-root"></div>
+        </section>
+        <section class="screen screen-6" id="offstation" tabindex="-1" aria-labelledby="offstation-title">
+            <div id="offstation-root"></div>
+        </section>
+        <section class="portfolio-dialogue" id="behind-the-scenes" aria-label="关于不完美的设计结果" lang="zh-CN">
+            <div id="behind-the-scenes-root"></div>
+        </section>
+        <section class="screen screen-7" id="tweet-article" tabindex="-1" aria-labelledby="tweet-article-title">
+            <div id="tweet-article-root"></div>
+        </section>
+        <section class="screen screen-8" id="others" aria-labelledby="others-title" tabindex="-1">
+            <div id="others-root"></div>
+        </section>
+        <section class="portfolio-dialogue" id="before-you-go" aria-label="关于设计师的成长与未来" lang="zh-CN">
+            <div id="before-you-go-root"></div>
+        </section>
+        <footer id="contact" lang="zh-CN" aria-labelledby="closing-title"></footer>
+        <dialog id="music-stage" aria-label="音乐"></dialog>
+        <div id="portfolio-bgm"></div>
+        <script type="module" src="./portfolio-music.jsx"></script>
+        <script type="module" src="./script.js"></script>
+        <script type="module" src="./prism-mount.jsx"></script>
+    </body>
+</html>

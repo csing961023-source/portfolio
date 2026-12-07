@@ -1,0 +1,144 @@
+@import "./DesignIntroModal.css";
+
+.project-stage--others .project-stage__card {
+    flex-direction: column;
+    --stage-black: #0d0d0f;
+}
+.others__toolbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px clamp(14px, 2vw, 36px) 4px;
+    background: var(--stage-black);
+    color: #f6f4ed;
+    font: 500 14px/1.2 Arial, "Microsoft YaHei", sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.others__toolbar button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 22px;
+    cursor: pointer;
+}
+.others__toolbar .others__compare {
+    margin-left: auto;
+    padding-inline: 18px;
+    width: auto;
+    font-size: 14px;
+    border-radius: 30px;
+    background: #303032;
+}
+.others__toolbar .others__close { font-size: 28px; }
+.others__toolbar button:hover { background: #454548; }
+.others__toolbar button:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
+.others__body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+}
+.project-stage--others .others__viewer {
+    height: clamp(275px, 65dvh, 960px);
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    background: var(--stage-black);
+    overflow: hidden;
+    touch-action: pan-y;
+    animation: none;
+}
+.others__ring, .others__sizes { position: absolute; inset: 0; }
+.others__ring { cursor: grab; }
+.others__ring:active { cursor: grabbing; }
+.others__slot {
+    position: absolute;
+    left: 50%;
+    top: 48%;
+    transition: opacity 220ms, top 320ms ease-out, scale 320ms ease-out;
+    will-change: transform;
+}
+.others__open { cursor: pointer; }
+.others__slot.is-front { filter: drop-shadow(0 16px 26px rgb(0 0 0 / .38)); }
+.others__ring[data-expanded=true] .is-front { top: 59%; }
+.others__ring[data-expanded=true] .is-front .others__open { transform: scale(.89); }
+.others__open { transition: transform 320ms ease-out; }
+.others__ring[data-expanded=true] .others__slot:not(.is-front) .others__open { opacity: .24; }
+
+.others__sizes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6%;
+    padding: 2vh 3% 3vh;
+}
+.others__size {
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    flex: var(--ratio) 1 0px;
+    display: grid;
+    grid-template: minmax(0,1fr) auto / minmax(0,1fr);
+    gap: 10px;
+}
+.others__size-frame { width: 100%; height: 100%; min-height: 0; }
+.others__size-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.others__size figcaption {
+    font: 14px/1.4 Arial, "Microsoft YaHei", sans-serif;
+    color: #f6f4ed;
+    text-align: center;
+}
+.others__size figcaption em { margin-left: .5em; font-size: 12px; font-style: normal; color: #babac0; }
+
+.others__brief {
+    display: grid;
+    grid-template-columns: minmax(195px, 1fr) minmax(0, 2.5fr) 200px;
+    align-items: center;
+    gap: clamp(24px, 4vw, 78px);
+    padding: clamp(24px, 4vh, 56px) clamp(24px, 4vw, 84px);
+    max-width: 1600px;
+    margin-inline: auto;
+    color: #282728;
+}
+.others__brief h2 { font: 500 clamp(26px,2.4vw,46px)/1.25 var(--font-display); margin: 0; }
+.others__brief p { margin: 0; }
+.others__brief header p, .others__brief .others__hint {
+    margin-top: 10px;
+    font: 13px/1.6 Arial, "Microsoft YaHei", sans-serif;
+    color: #626267;
+}
+.others__note { max-width: 40em; font-size: clamp(15px, 1.05vw, 19px); line-height: 1.85; }
+.others__brief .project-stage__float {
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    animation: none;
+}
+@media (max-width: 860px) {
+    .project-stage--others .project-stage__card { inset: 12px; }
+    .others__brief { grid-template-columns: 1fr; gap: 16px; padding: 24px; }
+    .project-stage--others .others__viewer { height: clamp(245px, min(54dvh, 89vw), 550px); }
+    .others__toolbar { gap: 2px; padding-inline: 8px; font-size: 12px; }
+    .others__toolbar button { width: 36px; height: 40px; }
+    .others__toolbar .others__compare { font-size: 13px; padding-inline: 12px; }
+    .others__size figcaption em { display: block; margin: 0; }
+}
+@media (max-width: 660px) {
+    .project-stage--others .others__viewer:has(.others__sizes) { height: max(480px, 68dvh); }
+    .others__sizes { display: grid; grid-template: repeat(2,1fr) / repeat(2,1fr); gap: 18px 10px; }
+    .others__size figcaption { font-size: 12px; }
+    .others__size figcaption em { display: inline; margin-left: 5px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .others__slot, .others__open { transition: none; }
+}

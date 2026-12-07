@@ -1,0 +1,217 @@
+/* The poster-ring stage. The white card, the left column, the dark viewer, the
+   close pill and the ring all come from DesignIntroModal.css so this project
+   sits in exactly the same shell as the other four; this file only adds what is
+   specific to the ring: the canvas, the sliding region label and the hint. */
+@import "./DesignIntroModal.css";
+
+/* --- the ring's canvas, inside the dark viewer -------------------------- */
+.ncar__viewer {
+    position: relative;
+    padding: 0;
+    overflow: hidden;
+    /* Load-bearing: without it the browser claims the drag gesture and the
+       pointermove stream dies mid-drag. */
+    touch-action: none;
+}
+
+.ncar__canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- annotation, inside the left column -------------------------------- */
+.ncar__index {
+    display: block;
+    margin-bottom: clamp(0.5rem, 1vw, 1.1rem);
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(0, 0, 0, 0.45);
+}
+
+.ncar__index i {
+    margin: 0 0.35em;
+    font-style: normal;
+    color: rgba(0, 0, 0, 0.25);
+}
+
+/* The region label swaps with a plain horizontal slide: the outgoing line runs
+   off to the left while the incoming one comes in from the right, both clipped
+   by the title box. No blur, no threshold — it should read as type moving, not
+   as a special effect. */
+.project-stage--ring .project-stage__title {
+    position: relative;
+}
+
+.ncar-swap {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    /* the slide clips, so the line box needs a hair of room for descenders */
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.ncar-swap__item {
+    display: block;
+    animation: ncar-swap-in 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.ncar-swap__item--out {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    animation: ncar-swap-out 0.42s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes ncar-swap-out {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(-100%);
+        opacity: 1;
+    }
+}
+
+@keyframes ncar-swap-in {
+    from {
+        transform: translateX(100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* the car name and the note slide the same way, one beat behind — a short
+   distance, because these are not inside a clipping box and a full-width
+   translate would swipe across the viewer */
+.project-stage--ring .ncar__car,
+.project-stage--ring .project-stage__desc {
+    animation: ncar-slide-in-soft 0.46s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.project-stage--ring .project-stage__desc {
+    animation-delay: 0.04s;
+}
+
+@keyframes ncar-slide-in-soft {
+    from {
+        transform: translateX(18px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.ncar__car {
+    margin: clamp(0.5rem, 1vw, 1.1rem) 0 0;
+    font-size: clamp(0.72rem, 0.8vw, 1rem);
+    letter-spacing: 0.14em;
+    color: rgba(0, 0, 0, 0.5);
+}
+
+/* --- hint over the ring ------------------------------------------------ */
+.ncar__hint {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.7rem, 1.6vh, 1.3rem);
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0 0.8rem;
+    font-family: "Inter", sans-serif;
+    font-size: 0.58rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.42);
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* --- fallback when WebGL2 is unavailable -------------------------------- */
+.ncar__fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    overflow-y: auto;
+    padding: clamp(2rem, 5vh, 3.4rem) clamp(1rem, 2vw, 1.6rem);
+    background: #0d0d0f;
+    display: grid;
+    gap: 0.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+    align-content: start;
+    color: #f2f0ec;
+}
+
+.ncar__fallback strong,
+.ncar__fallback > span {
+    grid-column: 1 / -1;
+}
+
+.ncar__fallback strong {
+    font-family: "Inter", sans-serif;
+    font-size: 0.9rem;
+}
+
+.ncar__fallback > span {
+    font-family: "Inter", sans-serif;
+    font-size: 0.72rem;
+    color: rgba(242, 240, 236, 0.6);
+}
+
+.ncar__fallback ul {
+    grid-column: 1 / -1;
+    display: contents;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ncar__fallback li {
+    display: grid;
+    gap: 0.3rem;
+}
+
+.ncar__fallback img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+.ncar__fallback em {
+    font-family: "Inter", sans-serif;
+    font-style: normal;
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    color: rgba(242, 240, 236, 0.66);
+}
+
+/* --- narrower windows: the ring needs its own room ---------------------- */
+@media (max-width: 860px) {
+    .ncar__hint {
+        display: none;
+    }
+
+    .ncar__index {
+        font-size: 0.64rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ncar-swap__item,
+    .ncar-swap__item--out,
+    .project-stage--ring .ncar__car,
+    .project-stage--ring .project-stage__desc {
+        animation-duration: 0.01s;
+    }
+}

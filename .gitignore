@@ -1,0 +1,30 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+
+# 本地开发 / 调试产物
+.tmp/
+.cache/
+.claude/
+.dsh-acl-recovery/
+.dsh-vision-router/
+
+# QA 与侦察用的一次性脚本、截图目录
+qa-*/
+a24-recon/
+exports/
+previews/
+docs/
+设计原型/
+1121/
+TASK_STATE.md
+
+# 保留作品集构建所需的唯一脚本，其余工具脚本不入库
+scripts/*
+!scripts/sync-a24-clone.mjs
+
+# a24 子应用：源码入库，构建产物重新生成
+a24-clone/node_modules/
+a24-clone/dist/

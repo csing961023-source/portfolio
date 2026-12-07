@@ -1,0 +1,356 @@
+[
+  {
+    "slug": "hazbin-hotel",
+    "title": "Hazbin Hotel",
+    "year": "2024–",
+    "directors": [
+      "Vivienne Medrano"
+    ],
+    "starring": [
+      "Erika Henningsen",
+      "Stephanie Beatriz",
+      "Blake Roman"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/hazbin-hotel/disc.webp?v=7",
+    "alt": "Hazbin Hotel disc artwork",
+    "detailUrl": "/production/hazbin-hotel",
+    "reviews": [
+      {
+        "publication": "Collider",
+        "quote": "Outperformed Every Expectation I Had",
+        "stars": 4.5
+      },
+      {
+        "publication": "IGN",
+        "quote": "Lovably Layered Characters",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "slug": "the-sympathizer",
+    "title": "The Sympathizer",
+    "year": "2024",
+    "directors": [
+      "Park Chan-wook"
+    ],
+    "starring": [
+      "Hoa Xuande",
+      "Fred Nguyen Khan",
+      "Toan Le",
+      "Vy Le",
+      "Alan Trong"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/the-sympathizer/disc.webp?v=7",
+    "alt": "The Sympathizer disc artwork",
+    "detailUrl": "/production/the-sympathizer",
+    "reviews": [
+      {
+        "publication": "Time",
+        "quote": "Vibrant, Faithful Yet Often Audacious",
+        "stars": 5
+      },
+      {
+        "publication": "Collider",
+        "quote": "A Future Television Classic",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "sunny",
+    "title": "Sunny",
+    "year": "2024",
+    "directors": [
+      "Katie Robbins",
+      "Lucy Tcherniak"
+    ],
+    "starring": [
+      "Rashida Jones",
+      "Hidetoshi Nishijima",
+      "Joanna Sotomura",
+      "Judy Ongg",
+      "Jun Kunimura"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/sunny/disc.webp?v=7",
+    "alt": "Sunny disc artwork",
+    "detailUrl": "/production/sunny",
+    "reviews": [
+      {
+        "publication": "The Observer",
+        "quote": "Original And Tonally Arresting",
+        "stars": 5
+      },
+      {
+        "publication": "RogerEbert.com",
+        "quote": "Not Only An Engaging Thriller",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "beef",
+    "title": "Beef",
+    "year": "2023–",
+    "directors": [
+      "Lee Sung Jin"
+    ],
+    "starring": [
+      "Steven Yeun",
+      "Ali Wong",
+      "Joseph Lee",
+      "Young Mazino",
+      "Patti Yasutake"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/beef/disc.webp?v=7",
+    "alt": "Beef disc artwork",
+    "detailUrl": "/production/beef",
+    "reviews": [
+      {
+        "publication": "The Hollywood Reporter",
+        "quote": "Their Energy Crackles",
+        "stars": 5
+      },
+      {
+        "publication": "Time",
+        "quote": "A Smart, Sophisticated Comedy",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "the-curse",
+    "title": "The Curse",
+    "year": "2023–2024",
+    "directors": [
+      "Nathan Fielder",
+      "Benny Safdie"
+    ],
+    "starring": [
+      "Emma Stone",
+      "Nathan Fielder",
+      "Benny Safdie"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/the-curse/disc.webp?v=7",
+    "alt": "The Curse disc artwork",
+    "detailUrl": "/production/the-curse",
+    "reviews": [
+      {
+        "publication": "Consequence",
+        "quote": "Loaded, Unsettling, And Magnificent",
+        "stars": 5
+      },
+      {
+        "publication": "Time",
+        "quote": "Strange, Riveting, And Often Hilarious",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "such-brave-girls",
+    "title": "Such Brave Girls",
+    "year": "2023–",
+    "directors": [
+      "Kat Sadler"
+    ],
+    "starring": [
+      "Kat Sadler",
+      "Lizzie Davidson",
+      "Louise Brealey"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/such-brave-girls/disc.webp?v=7",
+    "alt": "Such Brave Girls disc artwork",
+    "detailUrl": "/production/such-brave-girls",
+    "reviews": [
+      {
+        "publication": "The Guardian",
+        "quote": "A Total Knockout",
+        "stars": 5
+      },
+      {
+        "publication": "The Hollywood Reporter",
+        "quote": "Lethally Droll And Riotously Depressing",
+        "stars": 4
+      }
+    ]
+  },
+  {
+    "slug": "irma-vep",
+    "title": "Irma Vep",
+    "year": "2022",
+    "directors": [
+      "Olivier Assayas"
+    ],
+    "starring": [
+      "Alicia Vikander",
+      "Adria Arjona",
+      "Carrie Brownstein",
+      "Jerrod Carmichael"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/irma-vep/disc.webp?v=7",
+    "alt": "Irma Vep disc artwork",
+    "detailUrl": "/production/irma-vep",
+    "reviews": [
+      {
+        "publication": "The A.V. Club",
+        "quote": "Wistful But Believable Dialogue",
+        "stars": 5
+      },
+      {
+        "publication": "The Atlantic",
+        "quote": "A Pleasurable Lightness",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "mo",
+    "title": "Mo",
+    "year": "2022–2025",
+    "directors": [
+      "Mohammed Amer",
+      "Ramy Youssef"
+    ],
+    "starring": [
+      "Mohammed Amer",
+      "Teresa Ruiz",
+      "Omar Elba"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/mo/disc.webp?v=7",
+    "alt": "Mo disc artwork",
+    "detailUrl": "/production/mo",
+    "reviews": [
+      {
+        "publication": "The A.V. Club",
+        "quote": "Masterful Comic Relief",
+        "stars": 5
+      },
+      {
+        "publication": "Time",
+        "quote": "Self-Deprecating Humor And Slice-Of-Life Scope",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "dreaming-whilst-black",
+    "title": "Dreaming Whilst Black",
+    "year": "2023–",
+    "directors": [
+      "Adjani Salmon",
+      "Maximilian Evans",
+      "Natasha Jatania",
+      "Laura Seixas"
+    ],
+    "starring": [
+      "Adjani Salmon",
+      "Dani Moseley",
+      "Rachel Adedeji",
+      "Babirye Bukilwa"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/dreaming-whilst-black/disc.webp?v=7",
+    "alt": "Dreaming Whilst Black disc artwork",
+    "detailUrl": "/production/dreaming-whilst-black",
+    "reviews": [
+      {
+        "publication": "The Guardian",
+        "quote": "Quietly Rips Up The Formula",
+        "stars": 5
+      },
+      {
+        "publication": "RogerEbert.com",
+        "quote": "Hilarious And Authentic Portrayal",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "euphoria",
+    "title": "Euphoria",
+    "year": "2019–2026",
+    "directors": [
+      "Sam Levinson"
+    ],
+    "starring": [
+      "Zendaya",
+      "Hunter Schafer",
+      "Jacob Elordi",
+      "Sydney Sweeney",
+      "Alexa Demie"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/euphoria/disc.webp?v=7",
+    "alt": "Euphoria disc artwork",
+    "detailUrl": "/production/euphoria",
+    "reviews": [
+      {
+        "publication": "The Hollywood Reporter",
+        "quote": "An Absolute Revelation Here",
+        "stars": 5
+      },
+      {
+        "publication": "Consequence",
+        "quote": "A Remarkable Zendaya Anchors Euphoria",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "ramy",
+    "title": "Ramy",
+    "year": "2019–2022",
+    "directors": [
+      "Ramy Youssef"
+    ],
+    "starring": [
+      "Ramy Youssef",
+      "Amr Waked",
+      "Mohammed Amer",
+      "Hiam Abbass"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/ramy/disc.webp?v=7",
+    "alt": "Ramy disc artwork",
+    "detailUrl": "/production/ramy",
+    "reviews": [
+      {
+        "publication": "Entertainment Weekly",
+        "quote": "Ramy Is Essential Viewing",
+        "stars": 4.5
+      },
+      {
+        "publication": "The Hollywood Reporter",
+        "quote": "Depth And Diversity Of Perspectives",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "random-acts-of-flyness",
+    "title": "Random Acts of Flyness",
+    "year": "2018–2022",
+    "directors": [
+      "Terence Nance"
+    ],
+    "starring": [
+      "Terence Nance",
+      "Jon Hamm",
+      "Whoopi Goldberg",
+      "Lakeith Stanfield"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/tv/random-acts-of-flyness/disc.webp?v=7",
+    "alt": "Random Acts of Flyness disc artwork",
+    "detailUrl": "/production/random-acts-of-flyness",
+    "reviews": [
+      {
+        "publication": "The New Yorker",
+        "quote": "A Work Of Meticulous Composition",
+        "stars": 5
+      },
+      {
+        "publication": "The New York Times",
+        "quote": "Like Almost Nothing You've Seen",
+        "stars": 4.5
+      }
+    ]
+  }
+]

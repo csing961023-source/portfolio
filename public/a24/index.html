@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+  if (window === window.top) {
+    const params = new URLSearchParams(location.search);
+    const collection = params.get("collection");
+    params.delete("collection");
+    params.set("music", collection === "films" ? "films" : "instrumental");
+    const portfolio = new URL("../", location.href);
+    portfolio.search = params.toString();
+    location.replace(portfolio);
+  }
+</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <title>A24 — 纯音乐</title>
+    <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-COWLrw3o.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Cz0YPnw1.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
+
+

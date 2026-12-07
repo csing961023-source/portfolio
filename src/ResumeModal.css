@@ -1,0 +1,203 @@
+/* The résumé stage: a dark room with one sheet of paper in it. The paper itself
+   is the WebGL job (PaperCrumple) — this file only supplies the room, the close
+   pill and the hint. */
+
+.resume-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.6rem, 1.4vh, 1.2rem);
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    /* the sheet is draggable, so the browser must not claim the gesture */
+    touch-action: none;
+    animation: resume-fade-in 0.32s ease-out both;
+}
+
+.resume-stage__scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        120% 120% at 50% 40%,
+        rgba(26, 26, 28, 0.94) 0%,
+        rgba(10, 10, 11, 0.97) 60%,
+        #08080a 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes resume-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- the sheet ---------------------------------------------------------- */
+/* The scene fills the window so the sheet can be dragged anywhere on it; the
+   paper inside keeps its own, smaller size. */
+.resume-stage__sheet {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: resume-sheet-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes resume-sheet-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* the component sizes itself from the sceneHeight prop; keep colour for its
+   focus dot, which draws with currentColor */
+.resume-stage__sheet .paper-crumple {
+    color: #f4f0e8;
+}
+
+/* --- the flat, full-size view -------------------------------------------- */
+.resume-stage__flat {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-height: 84vh;
+    overflow: auto;
+    border-radius: 3px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    animation: resume-sheet-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* the readable view is centred in the same window, but at its own width.
+   margin:auto rather than translateX(-50%), because the sheet's entrance
+   animation ends on `transform: none` and would wipe the translate out. */
+.resume-stage__sheet.is-flat {
+    left: 0;
+    right: 0;
+    width: min(92vw, 900px);
+    max-width: none;
+    margin: 0 auto;
+    justify-content: stretch;
+}
+
+.resume-stage__flat img {
+    display: block;
+    width: 100%;
+    height: auto;
+    user-select: none;
+}
+
+/* --- the crumple / flat switch ------------------------------------------ */
+/* absolute, so it does not steal height from the draggable scene */
+.resume-stage__toggle {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(2.4rem, 5.5vh, 3.6rem);
+    transform: translateX(-50%);
+    z-index: 5;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid rgba(244, 240, 232, 0.28);
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(244, 240, 232, 0.86);
+    font-family: inherit;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    cursor: pointer;
+    transition: background-color 0.25s ease, color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.resume-stage__toggle:hover {
+    background: #f4f0e8;
+    border-color: #f4f0e8;
+    color: #0b0b0d;
+}
+
+.resume-stage__toggle:focus-visible {
+    outline: 2px solid #f4f0e8;
+    outline-offset: 3px;
+}
+
+/* --- close -------------------------------------------------------------- */
+.resume-stage__close {
+    position: absolute;
+    top: clamp(1rem, 2.4vw, 2rem);
+    right: clamp(1rem, 2.4vw, 2rem);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #f4f0e8;
+    color: #0b0b0d;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 4;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.resume-stage__close:hover {
+    background: #0b0b0d;
+    color: #f4f0e8;
+    transform: rotate(90deg);
+}
+
+.resume-stage__close:focus-visible {
+    outline: 2px solid #f4f0e8;
+    outline-offset: 3px;
+}
+
+/* --- hint --------------------------------------------------------------- */
+.resume-stage__hint {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.9rem, 2.4vh, 1.6rem);
+    transform: translateX(-50%);
+    z-index: 5;
+    margin: 0;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    color: rgba(244, 240, 232, 0.42);
+    pointer-events: none;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .resume-stage__sheet.is-flat {
+        width: 94vw;
+    }
+
+    .resume-stage__hint {
+        font-size: 0.58rem;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .resume-stage,
+    .resume-stage__sheet {
+        animation-duration: 0.01s;
+    }
+
+    .resume-stage__close:hover {
+        transform: none;
+    }
+}

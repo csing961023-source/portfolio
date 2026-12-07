@@ -1,0 +1,350 @@
+[
+  {
+    "title": "The Road",
+    "artist": "As the Stars Fall",
+    "album": "Tempus Fugit",
+    "duration": "04:42",
+    "slug": "the-road",
+    "audio": "assets/music/the-road.mp3",
+    "cover": "assets/music/the-road-disc.png",
+    "notes": [
+      "低处的节拍一遍遍落下，上方的长音却迟迟没有散去。两种速度叠在一起，旋律便有了向前的牵引力。",
+      "节拍催着人赶路，长音教人留在原地。快和慢，各有各要去的地方。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "以道路为名，以氛围作画",
+          "body": "专辑《Tempus Fugit》在拉丁语里意为「时光飞逝」，正好呼应这首曲子对⁠时⁠间⁠流⁠逝的凝视；器乐后⁠摇去掉人声，只靠吉他、合成器与道路采⁠样推动情绪。",
+          "stars": 4.5
+        },
+        {
+          "title": "公路采样里的记忆流动",
+          "body": "开头与结尾都嵌入了车辆驶过的采⁠样声，再以吉他音色衬托，像一条从偶有车流到空⁠无⁠一⁠人的公路；有人从中看见「阳光下的海」，也有人听见一个黄昏再不会回来。",
+          "stars": 4
+        }
+      ],
+      "detail": "《The Road》由法国氛围后⁠摇乐队 As the Stars Fall 创作，收录于2010年4月26日发行的专辑《Tempus Fugit》。有人为它写下「愿在繁星坠落前走完这条路」；音乐带着感伤底色，却在「含苞的花生长在雪山」的意象里留下一线光亮。"
+    },
+    "coverSource": "微信图片_20261115141423_26_2.jpg"
+  },
+  {
+    "title": "Elizabeth",
+    "artist": "Ashram",
+    "album": "For My Sun",
+    "duration": "02:34",
+    "slug": "elizabeth",
+    "audio": "assets/music/elizabeth.mp3",
+    "cover": "assets/music/elizabeth-album.png",
+    "notes": [
+      "琴键一颗颗落下，拉长的旋律从其间穿过。短音留下的空隙，让每一次延音的起伏都格外清楚。",
+      "短音负责落下，长音负责回声；音与音之间留出的空，才是最耐听的部分。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "修道院回廊般的纯粹与克制",
+          "body": "灵感来自欧洲古典文学与历史中的女性形象，带着十⁠九⁠世⁠纪浪⁠漫⁠主⁠义与维多利亚诗歌的忧郁；伊丽莎白既是殉道圣女，也是被束缚却内心炽烈的灵魂。",
+          "stars": 4
+        },
+        {
+          "title": "钢琴与小提琴的极简对话",
+          "body": "全曲为 C⁠大⁠调，约每⁠分⁠钟七十七拍，主歌与副歌共用1564与456两套和⁠弦，结构简练却不单调；苍白手指、荆棘王冠的意象在琴声交替中浮现。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Elizabeth》是意大利新古典乐团 Ashram 的纯音乐作品，收录于2001年发行的 EP《For My Sun》，词曲由乐团自己创作。乐团由钢⁠琴手 Luigi Rubino、声乐 Sergio Panarella 与小提琴手 Alfredo Notarlobert 组成，长年钻研巴洛克与新古典美学，想用现代乐器重现古老圣咏里那种令人战栗的宁静。"
+    },
+    "coverSource": "微信图片_20261115141414_20_2.png"
+  },
+  {
+    "title": "All That We Are",
+    "artist": "Audiomachine",
+    "album": "Nomad",
+    "duration": "03:44",
+    "slug": "all-that-we-are",
+    "audio": "assets/music/all-that-we-are.mp3",
+    "cover": "assets/music/all-that-we-are-album.jpg",
+    "notes": [
+      "低音稳住拍子，上方的声部一层层加厚。同一句旋律再次出现时，重音比先前更饱满。",
+      "同一句旋律，第一遍只是听见，第二遍才算说完；低音跟上以后，话才落到地上。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "来自阿波罗神话的听觉史诗",
+          "body": "创作动机源于对宏大叙事的探索，团队从古希腊神⁠话里阿波罗象征的光明取意；《Apollo's Triumph》混⁠音⁠版又添了科技感的层次。",
+          "stars": 4.5
+        },
+        {
+          "title": "纯音乐包裹下的普世情感与游牧意象",
+          "body": "没⁠有歌词的束缚，管弦乐层层堆叠、电子脉冲般推进，构成挣扎、荣光与沉思并存的情绪旅程；专辑以「Nomad」（游牧者）为题，像在追问身份与归处。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《All That We Are》是 Audiomachine 收录于2019年专辑《Nomad》中的史诗配乐，延续好莱坞预告片音乐的交响与电子融合风格，常被用于影视预告与剧情铺垫。"
+    },
+    "coverSource": "微信图片_20261115141422_25_2.jpg"
+  },
+  {
+    "title": "Home",
+    "artist": "Bruno Bavota",
+    "album": "Selected Works",
+    "duration": "02:34",
+    "slug": "home",
+    "audio": "assets/music/home.mp3",
+    "cover": "assets/music/home-disc.png",
+    "notes": [
+      "钢琴把旋律拆成几个短句，贴得很近的音符之后，常常留出一点停顿。余音还在，下一句已经轻轻接上。",
+      "以为一句弹完了，其实只是换了口气；余音还没散，下一句已经在路上。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "来自那不勒斯的浪漫琴音",
+          "body": "巴沃塔成长于那不勒斯，钢⁠琴之外还玩多种乐器，作品浸着强烈的个人色彩；他⁠不⁠靠⁠炫⁠技，只把伤愁沉进音符里，游走在情感与冷静之间。",
+          "stars": 5
+        },
+        {
+          "title": "在情绪与冷静之间游走的旋律",
+          "body": "全曲以 G⁠大⁠调写成，约每⁠分⁠钟七十七拍，节奏缓慢，听感通透而温润；没⁠有一句歌词，旋⁠律却像一段自述，音符起落之间铺出归家般的安定与牵挂。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Home》由意大利那不勒斯的钢⁠琴家、作曲家布鲁诺·巴沃塔（Bruno Bavota）独立作曲并演奏，收录于他2016年7月5日发行的精选专辑《Selected Works》。这是一首轻音乐小品，适合阅读、写作时播放，不喧哗却能守住一份静谧；思绪纷乱时，琴声像一只温柔的手，让人重新找回自己的节奏。"
+    },
+    "coverSource": "微信图片_20261115141424_27_2.jpg"
+  },
+  {
+    "title": "The Temperature of the Air On the Bow of the Kaleetan",
+    "artist": "Chris Zabriskie",
+    "album": "2009 - 2014",
+    "duration": "04:20",
+    "slug": "the-temperature-of-the-air-on-the-bow-of-the-kaleetan",
+    "audio": "assets/music/the-temperature-of-the-air-on-the-bow-of-the-kaleetan.mp3",
+    "cover": "assets/music/the-temperature-of-the-air-on-the-bow-of-the-kaleetan-album.jpg",
+    "notes": [
+      "相似的和弦缓缓交替，旋律只挪动几个音。听久了，和声转换前后那一点明暗差别反而很鲜明。",
+      "和弦几乎没动，只挪了几个音，天光就换了一遍。改变从不需要多大力气。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "渡轮船头的温度与一场静谧航行",
+          "body": "歌名直译为「Kaleetan号船头空气的温⁠度」；全曲每⁠分⁠钟仅66拍，降D⁠大⁠调，缓慢的律动铺开近乎静止的漂浮感。",
+          "stars": 4
+        },
+        {
+          "title": "新世纪音乐里的氛围叙事",
+          "body": "Chris Zabriskie 集演唱与作曲于一身；这首另有 Relajacion 改编的《Reduce El Estrés》。",
+          "stars": 4
+        }
+      ],
+      "detail": "《The Temperature of the Air On the Bow of the Kaleetan》是 Chris Zabriskie 的纯音乐作品，收录于2014年发行的合集《2009-2014》。整首曲子没⁠有一句歌词，却用温⁠度、船头与缓慢的节拍，替听者保存下一段安静的海上时光。1:22 至 1:57 是副歌段，像船头迎来的第一阵风。"
+    },
+    "coverSource": "微信图片_20261115141417_23_2.jpg"
+  },
+  {
+    "title": "Opus 37",
+    "artist": "Dustin O'Halloran",
+    "album": "Piano Solos, Vol. 2",
+    "duration": "05:22",
+    "slug": "opus-37",
+    "audio": "assets/music/opus-37.mp3",
+    "cover": "assets/music/opus-37-album.jpg",
+    "notes": [
+      "低音落下以后，右手才缓缓唱出一句。钢琴的延音把相邻的和弦轻轻叠住，句尾仍能听见上一拍的回响。",
+      "先落下的低音不抢戏，却托着整首曲子；愿意等它的人，才听得见地基。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "极简音符中流淌的孤独与治愈",
+          "body": "它延续了 O'Halloran 标志性的新古典主义风格，用钢⁠琴独奏铺出静谧空间；没⁠有复杂配器，只靠重复的动机与细腻触键，让孤独与亲密共存。",
+          "stars": 4.5
+        },
+        {
+          "title": "音符之间的空白",
+          "body": "大量留白是情绪表达的关键，那些音符之间的空白，像极了两人相隔两地时无法言说的思念；这种克制恰好与《Like Crazy》的即⁠兴⁠拍⁠摄共振。",
+          "stars": 4
+        }
+      ],
+      "detail": "《Opus 37》收录于专辑《Piano Solos, Vol. 2》，发行于2008年2月12日，由 Dustin O'Halloran 本人创作，同时是电影《Like Crazy》的原声作品。它以轻盈姿态托住电影里飘摇的爱情，也能独立存在，在耳畔勾出一段关于时间、距离和等待的私人叙事。"
+    },
+    "coverSource": "微信图片_20261115141416_22_2.jpg"
+  },
+  {
+    "title": "Lorge",
+    "artist": "El Ten Eleven",
+    "album": "Ten Eleven",
+    "duration": "03:56",
+    "slug": "lorge",
+    "audio": "assets/music/lorge.mp3",
+    "cover": "assets/music/lorge-album.jpg",
+    "notes": [
+      "拨弦的短句反复绕回，鼓点在缝隙里换着落脚的位置。跟着低音听一遍，再跟着鼓听一遍，同一段会有两种重心。",
+      "同一段路，重心换个位置就有两种走法。跟着鼓走的人，听见的是另一首歌。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "贝斯与鼓撑起的极简后摇",
+          "body": "El Ten Eleven 由贝斯手 Kristian Dunn 与鼓手两人组成，走芝加哥式的律动后⁠摇；Dunn 不靠炫技，只在音色上做文章。",
+          "stars": 4
+        },
+        {
+          "title": "七十三拍的松弛推进",
+          "body": "乐曲为 E⁠大⁠调，约每⁠分⁠钟73拍，行进缓慢从容，留给每件乐器充足的呼吸空间；电⁠吉⁠他作为标志音色，在贝斯与鼓搭起的骨架之间穿插旋⁠律碎片，克制而不喧哗。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Lorge》是美国器乐双人组 El Ten Eleven 于2004年1月1日发行的作品，收录在同名首张专辑《Ten Eleven》中，由乐队自己作曲。它与《My Only Swerving》《1969》一起，构成首张专辑的听感版图。"
+    },
+    "coverSource": "6a49afa614b5041c08f6a7876b55f1bf.jpg"
+  },
+  {
+    "title": "Week #8",
+    "artist": "Fabrizio Paterlini",
+    "album": "Autumn Stories",
+    "duration": "04:54",
+    "slug": "week-8",
+    "audio": "assets/music/week-8.mp3",
+    "cover": "assets/music/week-8-album.jpg",
+    "notes": [
+      "钢琴的高音轻轻浮在伴奏上。相似的乐句几次折返，触键的轻重让每次收尾都有些不同。",
+      "回来的还是那几句，落键的轻重已经不同；值得倒回去再听的，就是这些差别。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "琴键上的一周秋日切片",
+          "body": "「Week #8」像日记里的一页，在秋日专辑里标出独属第八周的静默；全曲以E⁠大⁠调展开，每⁠分⁠钟142拍，和⁠弦围绕1645与4156流转。",
+          "stars": 4.5
+        },
+        {
+          "title": "从摇滚乐手到钢琴诗人",
+          "body": "他1973年生于曼⁠托⁠瓦，六岁学琴，九十年代混迹前卫摇滚与爵士乐队；2006年后转向钢⁠琴独奏，2008年发首张 EP《Viandanze》。",
+          "stars": 5
+        }
+      ],
+      "detail": "Fabrizio Paterlini 的《Week #8》发行于2012年2月28日，收录在专辑《Autumn Stories》，由他本人作曲，融合当代古典与轻音乐气质。音乐散出浪漫、孤独与思念的气息，又在重复里带来治愈，适合在学习、阅读或冥想时播放。"
+    },
+    "coverSource": "微信图片_20261115141413_19_2.jpg"
+  },
+  {
+    "title": "I Giorni",
+    "artist": "Ludovico Einaudi",
+    "album": "I Giorni",
+    "duration": "05:59",
+    "slug": "i-giorni",
+    "audio": "assets/music/i-giorni.mp3",
+    "cover": "assets/music/i-giorni-disc.png",
+    "notes": [
+      "左手的分解和弦保持着均匀的步子，右手旋律时而跨过几拍，时而停在一个长音上。主题回来时，很容易跟着哼出来。",
+      "能哼出来的旋律，总在拖长的音上抢拍。记住一段音乐，也记住了自己的急。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "一段西非民谣长出的哀歌",
+          "body": "整张专辑的起点是西非马里一首十二世纪的民谣，艾奥迪以它为骨架写出哀歌式的钢⁠琴作品；他受过威尔第音乐学院训练，最终却拥抱民谣。",
+          "stars": 5
+        },
+        {
+          "title": "D大调上的循环与呼吸",
+          "body": "全曲落在 D⁠大⁠调，每⁠分⁠钟133拍，听感却像被拉长的呼吸；1564、6415、4156的走向循环往复，1分48秒至2分08秒是全曲的呼吸高点。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《I Giorni》是意大利作曲家、钢⁠琴家鲁多维科·艾奥迪（Ludovico Einaudi）创作并演奏的钢⁠琴独奏曲，2001年11月9日随同名专辑发行，由 Decca 出品；「I Giorni」在意大利语中意为「日子」。它带着伤感底色却不渲染悲情，后来吉他与管风琴版本相继出现，让这段旋⁠律走进广告和更多人的耳朵。"
+    },
+    "coverSource": "ed3f46fabda978029ba6ff7b5d1b78e8.jpg"
+  },
+  {
+    "title": "Ajar",
+    "artist": "Mike Lazarev",
+    "album": "Unhinged",
+    "duration": "02:26",
+    "slug": "ajar",
+    "audio": "assets/music/ajar.mp3",
+    "cover": "assets/music/ajar-disc.png",
+    "notes": [
+      "琴声收得很轻，落键的一瞬和随后渐弱的共鸣都听得清楚。音与音之间的空白，也占着乐句的一部分。",
+      "一个音真正的长度，是它停下以后还在响的那一段。沉默也算乐句的一部分。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "一扇虚掩之门与D小调的低语",
+          "body": "Ajar 意为「虚掩着」，像一扇没⁠有关严的门，只留一条细⁠缝让光与声音漏出；全曲建立在 D小调上，每⁠分⁠钟133拍，琴音既克制又绵长。",
+          "stars": 4
+        },
+        {
+          "title": "没有一句歌词的情绪独白",
+          "body": "作品通篇没⁠有歌词，情绪交给音色与和声推进，留白之处容得下更多想象；它属于古典与轻音乐，内里始⁠终萦绕一⁠层孤独，适合独处时听。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "Mike Lazarev 是来自瑞典的音乐家与歌手，作品常在简约的编制中展开情绪。这首作品发行于2016年4月15日，收录于专辑《Unhinged》。"
+    },
+    "coverSource": "微信图片_20261115141415_21_2.jpg"
+  },
+  {
+    "title": "Deep in Their Hearts",
+    "artist": "Roc Chen",
+    "album": "A Bite of China 2: In Food We Trust (Original Soundtrack)",
+    "duration": "04:09",
+    "slug": "deep-in-their-hearts",
+    "audio": "assets/music/deep-in-their-hearts.mp3",
+    "cover": "assets/music/deep-in-their-hearts-album.jpg",
+    "notes": [
+      "主旋律舒展开来，伴奏在长音下面悄悄换了和声。音高还停在原处，乐句的情绪已经有了转折。",
+      "音高停在原处，底下的和声已经换了地方；情绪走远的时候，从不会先打招呼。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "以古典笔法写下人间烟火",
+          "body": "曲子为《舌尖上的中国 第二季》量身而作，旋⁠律不抢画面，只在食物与人的故事背⁠后静静铺一⁠层温⁠度；古典的骨架配上弦乐与钢⁠琴，让寻常的灶台也多了庄重与温柔。",
+          "stars": 4.5
+        },
+        {
+          "title": "七十四拍里的从容呼吸",
+          "body": "全曲以每⁠分⁠钟74拍的从容速度行进，像灶上小火慢炖，把情绪一点点煨⁠开；1:29到1:57是最饱满的一段，像一口热汤下肚后的暖意。",
+          "stars": 4
+        }
+      ],
+      "detail": "「Deep in Their Hearts」由作曲家 Roc Chen 谱写，2014年4月24日收录于《舌尖上的中国 第二季》原声专辑《A Bite of China 2: In Food We Trust》，是一首古典气质的器乐配乐。标题意为「藏在他们心底」，说的正是食物背⁠后那些未曾说出口的思念；没⁠有一句歌词，每个人都能把自己的家味与亲人填进这段旋⁠律里。"
+    },
+    "coverSource": "微信图片_20261115141411_17_2.jpg"
+  },
+  {
+    "title": "Loom",
+    "artist": "Ólafur Arnalds, Reykjavík Recording Orchestra",
+    "album": "Loom (Sunrise Session II)",
+    "duration": "03:46",
+    "slug": "loom",
+    "audio": "assets/music/loom.mp3",
+    "cover": "assets/music/loom-album.jpg",
+    "notes": [
+      "短小的音型反复穿行，绵长的弦音从后面慢慢浮起。一个声部维持脉动，另一个把旋律拉得很宽。",
+      "最先响起的那几下，是后来所有声音的坐标。走远以后要回头找的，也是它。"
+    ],
+    "reading": {
+      "sections": [
+        {
+          "title": "冰岛高地露营催生的灵感之作",
+          "body": "Ólafur Arnalds 与 Bonobo 曾在冰岛高地旅行露营，原⁠本并无明确创作意图，只以音乐为纽带共度时光；荒凉地⁠貌最终化成安宁的声音景观。",
+          "stars": 5
+        },
+        {
+          "title": "古典与电子交织的新古典之声",
+          "body": "Ólafur 擅长把管弦乐、钢⁠琴回声与电子音效交织成「新古典」风格；他早前是重金属鼓手，与 Bonobo 的合作正是这种探索的延伸。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Loom》由 Ólafur Arnalds 与 Bonobo 联手作曲，2022年4月1日发布，收录于专辑《Loom (Sunrise Session II)》。它后来又被收进专辑《Woven Song》，空灵气质与那张专辑探讨的宇宙主题一脉相承；全曲弥漫浪漫、平静与思念，适合独处或深夜静静聆听。"
+    },
+    "coverSource": "微信图片_20261115141418_24_2.jpg"
+  }
+]

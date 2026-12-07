@@ -1,0 +1,672 @@
+/* Project stage — layout reproduced from
+   jesperlandberg.com/projects/griflan (spec:
+   docs/research/jesperlandberg-com/projects-griflan/PROJECT-OPENING.spec.md):
+
+     [prev peek] [ white rounded card ................................ ] [next peek]
+                 | left column: brief          | right column: viewer   |
+
+   Measured proportions from the reference capture (1874x920): card inset ~3.4vw
+   sides / ~2.4vh top-bottom, left brief column ≈39% of the viewport, dark viewer
+   column ≈46%, peeks ≈1.6% visible at each edge, round black close pill inside
+   the card's top-right corner. */
+
+.project-stage {
+    --stage-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    /* the local Song face (字体圈欣意吉祥宋) is used here and nowhere else */
+    font-family: var(--font-display);
+}
+
+.project-stage__scrim {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 10, 11, 0.62);
+    backdrop-filter: blur(6px) saturate(0.9);
+    -webkit-backdrop-filter: blur(6px) saturate(0.9);
+    animation: stage-fade-in 0.35s ease-out both;
+}
+
+/* ---------- peeking neighbouring works ---------- */
+
+.project-stage__peek {
+    position: absolute;
+    /* reference: the neighbouring cards are shorter than the main card
+       (y 128-790 of 920 ≈ 72% of the height) and vertically centred */
+    top: 14%;
+    bottom: 14%;
+    width: 240px;
+    padding: 0;
+    border: 0;
+    border-radius: 26px;
+    overflow: hidden;
+    background: #ffffff;
+    cursor: pointer;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: stage-fade-in 0.5s ease-out 0.15s both;
+}
+
+.project-stage__peek img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.55) brightness(0.96);
+    transition: filter 0.35s ease;
+}
+
+.project-stage__peek:hover img {
+    filter: saturate(0.85) brightness(1);
+}
+
+/* Symmetric peeks: positioned by their visible edge via transform, so the left
+   and right strips show exactly the same width regardless of scrollbar-induced
+   containing-block differences. */
+.project-stage__peek--prev {
+    left: 0;
+    transform: translateX(-210px);
+}
+
+.project-stage__peek--prev:hover {
+    transform: translateX(-192px);
+}
+
+.project-stage__peek--next {
+    right: 0;
+    transform: translateX(210px);
+}
+
+.project-stage__peek--next:hover {
+    transform: translateX(192px);
+}
+
+/* ---------- the card ---------- */
+
+.project-stage__card {
+    position: absolute;
+    inset: 2.4vh 3.4vw;
+    display: flex;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 26px;
+    box-shadow: 0 40px 100px -50px rgba(0, 0, 0, 0.6);
+    animation: stage-card-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* left column — the brief.
+   Measured on the reference (1874x920): left padding 51px (2.7vw), top padding
+   68px (3.7vw), title 3vw (43.2px at 1440 / 56px at 1874, weight 400, #000),
+   description 0.93vw with line-height 1.56 and a ~495px (26.4vw) measure in #000,
+   then the meta row right below it (not bottom-anchored) and a 30px hollow ring
+   in the bottom-left corner (x 36px / bottom 39px from the card edges). */
+.project-stage__info {
+    position: relative;
+    flex: 0 0 42%;
+    display: flex;
+    flex-direction: column;
+    /* top padding tuned so the title's ink lands on the reference's y line */
+    padding: clamp(1.8rem, 3vw, 4.2rem) clamp(1.4rem, 2.6vw, 3.4rem) clamp(1.4rem, 3vh, 2.6rem)
+        clamp(1.5rem, 2.75vw, 4rem);
+}
+
+.project-stage__title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0.005em;
+    color: #000000;
+    animation: stage-title-in 580ms var(--stage-enter-ease) 160ms backwards;
+}
+
+.project-stage__intro { display: flow-root; }
+
+.project-stage__index,
+.project-stage__intro,
+.project-stage__info > .project-stage__desc,
+.project-stage__notes,
+.case-delivery,
+.project-stage__meta > *,
+.project-stage__ring {
+    animation: stage-content-in 460ms var(--stage-enter-ease) var(--stage-part-delay, 240ms) backwards;
+}
+
+.project-stage__index { --stage-part-delay: 120ms; }
+.project-stage__notes, .case-delivery { --stage-part-delay: 300ms; }
+.project-stage__notes + .project-stage__notes { --stage-part-delay: 350ms; }
+.project-stage__meta > * { --stage-part-delay: 360ms; }
+.project-stage__meta > :nth-child(2) { --stage-part-delay: 400ms; }
+.project-stage__meta > :nth-child(3) { --stage-part-delay: 440ms; }
+.project-stage__ring { --stage-part-delay: 430ms; }
+
+.project-stage__desc {
+    margin-top: clamp(0.9rem, 1.85vw, 2.4rem);
+    max-width: clamp(14rem, 26.4vw, 36rem);
+    font-size: clamp(0.86rem, 0.935vw, 1.35rem);
+    line-height: 1.56;
+    letter-spacing: 0.01em;
+    color: #000000;
+}
+
+.project-stage__notes { margin-top: clamp(0.9rem, 1.4vw, 1.5rem); max-width: clamp(16rem, 27vw, 38rem); }
+.project-stage__note-label { margin: 0 0 0.28rem; font-size: 0.72rem; letter-spacing: 0.08em; color: #777777; }
+.project-stage__note-text { margin: 0; font-size: clamp(0.78rem, 0.82vw, 1rem); line-height: 1.65; color: #222222; }
+.project-stage__meta {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.55rem, 0.95vw, 1.15rem);
+    margin-top: clamp(1.6rem, 5vw, 5.4rem);
+}
+
+.project-stage__link {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-size: 0.95rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-stage__link:hover {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+    transform: scale(1.06);
+}
+
+.project-stage__year {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 76px;
+    height: 34px;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    background: #f0f0f0;
+    color: #000000;
+    font-size: clamp(0.72rem, 0.75vw, 0.95rem);
+    letter-spacing: 0.02em;
+}
+
+/* gold trophy, as on the reference's meta row */
+.project-stage__award {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #c9a227;
+}
+
+.project-stage__award svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+}
+
+/* Scroll progress of the project images, drawn as a ring in the card's
+   bottom-left corner. At 0% it reads exactly like the reference's thin dark
+   hollow ring (31px, near-black stroke); the progress arc is drawn heavier on
+   top of that track, so it thickens around the circumference as the sheet
+   scrolls. Circumference of r=15.5 is 2*pi*15.5 ≈ 97.4. */
+.project-stage__ring {
+    --progress: 0;
+    position: absolute;
+    left: clamp(1.1rem, 2vw, 2.6rem);
+    bottom: clamp(1.3rem, 4.4vh, 2.6rem);
+    width: 30px;
+    height: 30px;
+    color: #000000;
+}
+
+.project-stage__ring svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.project-stage__ring circle {
+    fill: none;
+}
+
+.project-stage__ring-track {
+    stroke: rgba(0, 0, 0, 0.85);
+    stroke-width: 1.4;
+}
+
+.project-stage__ring-progress {
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 97.4;
+    stroke-dashoffset: calc(97.4 * (1 - var(--progress)));
+}
+
+/* ---------- per-project Folder Float ----------
+   A small folder of keyword pills at the bottom of the brief column (see
+   ProjectFloat.jsx / FolderFloat.jsx). It shares the bottom line with the
+   scroll-progress ring — the ring keeps the reference's bottom-left corner, the
+   folder sits right of it — and its pills float up over the copy when opened.
+   The palette and the keywords are per project, set in prism-mount.jsx. */
+.project-stage__float {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    margin-top: auto;
+    padding-top: clamp(1.2rem, 3vh, 2.4rem);
+    padding-left: clamp(3.2rem, 4.3vw, 4.9rem);
+    animation: stage-content-in 520ms var(--stage-enter-ease) 470ms backwards;
+}
+
+.project-stage__float .folder-float {
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.1));
+}
+
+/* the 10px instruction line is the only hint that the folder opens — keep it
+   readable on the dark folder front instead of the vendored 0.6 */
+.project-stage__float .folder-float__sub {
+    opacity: 0.8;
+}
+
+/* Pills are paper notes now: near-white chips on the white card still need an
+   edge, or they dissolve into the page when the folder is open. */
+.project-stage__float .folder-float__item {
+    border: 1px solid color-mix(in srgb, var(--ff-item-ink) 16%, transparent);
+}
+
+.project-stage__float[data-theme="poster"] .folder-float {
+    filter: none;
+}
+
+.project-stage__float[data-theme="poster"] .folder-float__front {
+    border: 1px solid color-mix(in srgb, var(--ff-back) 38%, white);
+    background: var(--ff-front);
+    box-shadow: 0 2px 6px #20273112;
+}
+
+.project-stage__float[data-theme="poster"] .folder-float__paper {
+    box-shadow: inset 0 0 0 1px #24272b14;
+}
+
+.project-stage__float[data-theme="poster"] .folder-float__item {
+    border-color: color-mix(in srgb, var(--ff-back) 48%, white);
+    border-radius: 7px;
+    box-shadow: 0 2px 6px #20273114;
+}
+
+.project-stage__float[data-theme="poster"] .folder-float__trigger:focus-visible {
+    outline-color: var(--ff-label);
+    box-shadow: none;
+}
+
+@media (max-width: 860px) {
+    .project-stage__float[data-theme="poster"] {
+        transition: padding-top 240ms ease 180ms;
+    }
+
+    .project-stage__float[data-theme="poster"]:has(.folder-float[data-open]) {
+        padding-top: 4rem;
+        transition-delay: 0ms;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-stage__float[data-theme="poster"] {
+        transition: none;
+    }
+}
+
+/* right column — the case-study sheet fills the viewer edge to edge, matching
+   the reference (its content spans the viewer 100%, 0px side insets). The top
+   chrome row that used to sit here was removed on request. */
+.project-stage__viewer {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 1.2vh clamp(2.5rem, 8vw, 9rem) 1.2vh 0;
+    border-radius: 18px;
+    background: #0d0d0f;
+    overflow: hidden;
+    animation: stage-content-in 550ms var(--stage-enter-ease) 270ms backwards;
+}
+
+.project-stage__scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 0;
+    /* No visible scrollbar: the bottom-left ring is the progress indicator now.
+       Scrolling itself (wheel, drag, keyboard, touch) is unaffected. */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.project-stage__scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}
+
+.project-stage__sheet {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* close pill — inside the card's top-right corner
+   (reference centre ≈ 92.6% x / 6.9% y, diameter ≈ 48px) */
+.project-stage__close {
+    position: absolute;
+    top: calc(2.4vh + 1.1rem);
+    right: calc(3.4vw + 3.2rem);
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #000000;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+    animation: stage-fade-in 0.4s ease-out 0.15s both;
+}
+
+.project-stage__close:hover {
+    background: #ffffff;
+    color: #000000;
+    transform: scale(1.06);
+}
+
+.project-stage__close:focus-visible,
+.project-stage__link:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+}
+
+.project-stage__close:focus-visible {
+    outline-color: #ffffff;
+}
+
+/* ---------- exit ---------- */
+
+.project-stage.is-closing .project-stage__card {
+    animation: stage-card-out 0.52s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.project-stage.is-closing .project-stage__scrim,
+.project-stage.is-closing .project-stage__close,
+.project-stage.is-closing .project-stage__peek {
+    animation: stage-fade-out 0.45s ease-in both;
+}
+
+@keyframes stage-card-in {
+    from {
+        opacity: 0;
+        transform: translateX(5%) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes stage-card-out {
+    from {
+        opacity: 1;
+        transform: none;
+    }
+    to {
+        opacity: 0;
+        transform: translateX(4%) scale(0.985);
+    }
+}
+
+@keyframes stage-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes stage-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes stage-content-in {
+    from {
+        opacity: 0;
+        translate: 0 12px;
+    }
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+@keyframes stage-title-in {
+    from {
+        opacity: 0;
+        clip-path: inset(0 -0.15em 100% -0.15em);
+        translate: 0 0.35em;
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(-0.15em -0.15em -0.2em -0.15em);
+        translate: 0 0;
+    }
+}
+
+/* ---------- mobile: single column, no peeks ---------- */
+
+@media (max-width: 860px) {
+    .project-stage__peek {
+        display: none;
+    }
+
+    .project-stage__card {
+        inset: 0.75rem 0.75rem 5rem;
+        flex-direction: column;
+        border-radius: 18px;
+    }
+
+    .project-stage__info {
+        flex: 0 0 auto;
+        padding: 1.4rem 1.3rem 1rem;
+    }
+
+    .project-stage__title {
+        font-size: 1.5rem;
+    }
+
+    .project-stage__desc {
+        margin-top: 0.8rem;
+        max-width: none;
+        font-size: 0.85rem;
+        line-height: 1.7;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .project-stage__notes { margin-top: clamp(0.9rem, 1.4vw, 1.5rem); max-width: clamp(16rem, 27vw, 38rem); }
+.project-stage__note-label { margin: 0 0 0.28rem; font-size: 0.72rem; letter-spacing: 0.08em; color: #777777; }
+.project-stage__note-text { margin: 0; font-size: clamp(0.78rem, 0.82vw, 1rem); line-height: 1.65; color: #222222; }
+.project-stage__meta {
+        margin-top: 1rem;
+        padding-top: 0;
+    }
+
+    .project-stage__ring {
+        display: none;
+    }
+
+    /* no ring to make room for on the stacked layout: centre the folder and sit
+       it right under the meta row */
+    .project-stage__float {
+        justify-content: center;
+        margin-top: 1.15rem;
+        padding-top: 0.5rem;
+        padding-left: 0;
+    }
+
+    .project-stage__viewer {
+        margin: 0 0.75rem 0.75rem;
+        border-radius: 12px;
+    }
+
+    .project-stage__close {
+        top: auto;
+        right: auto;
+        bottom: 1.25rem;
+        left: 50%;
+        width: 44px;
+        height: 44px;
+        transform: translateX(-50%);
+    }
+
+    .project-stage__close:hover {
+        transform: translateX(-50%) scale(1.06);
+    }
+}
+
+/* Tiny desktop windows: the brief column has no room left for a 158px folder
+   without colliding with the copy, so the widget steps aside rather than
+   overlapping the meta row. */
+@media (min-width: 861px) and (max-height: 560px) {
+    .project-stage__float {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-stage__scrim,
+    .project-stage__card,
+    .project-stage__index,
+    .project-stage__title,
+    .project-stage__intro,
+    .project-stage__info > .project-stage__desc,
+    .project-stage__notes,
+    .case-delivery,
+    .project-stage__meta > *,
+    .project-stage__ring,
+    .project-stage__float,
+    .project-stage__viewer,
+    .project-stage__close,
+    .project-stage__peek,
+    .project-stage.is-closing .project-stage__card,
+    .project-stage.is-closing .project-stage__scrim,
+    .project-stage.is-closing .project-stage__close,
+    .project-stage.is-closing .project-stage__peek {
+        animation: none;
+    }
+
+    .project-stage__close,
+    .project-stage__link,
+    .project-stage__peek {
+        transition: none;
+    }
+}
+
+/* Center the artwork between equal project-information columns. */
+.project-stage--centered .project-stage__card {
+    inset: 2.2vh 2vw; display:grid; grid-template-columns:20% 60% 20%;
+    border-radius:12px; background:#faf9f6;
+}
+.project-stage--centered .project-stage__viewer {
+    margin:0; min-height:0; border-radius:0; border-inline:1px solid #dedbd5; background:#f6f3ec;
+}
+.project-stage--centered .project-stage__info, .case-details {
+    min-width:0; padding:clamp(72px,12vh,128px) clamp(16px,1.8vw,40px) 28px;
+}
+.project-stage--centered .project-stage__title {
+    font-size:clamp(26px,2.7vw,58px); line-height:1.25; text-wrap:balance;
+}
+.project-stage--centered .project-stage__link {
+    width:auto; height:auto; border:0; border-bottom:1px solid #b8aaa0;
+    border-radius:0; padding:5px 0; font-size:14px; color:#512b2b; background:transparent;
+}
+.case-details { display:flex; flex-direction:column; gap:28px; overflow:auto; }
+.case-delivery { margin-top:26px; }
+.case-delivery h3, .case-details h3 { margin:0 0 10px; font-size:13px; font-weight:500; color:#776b63; }
+.case-delivery p, .case-details p { margin:0; font-size:clamp(14px,1vw,19px); line-height:1.75; color:#322d29; }
+.case-details .project-stage__float { padding-left:0; justify-content:center; }
+.project-stage--centered .project-stage__close { top:4vh; right:3.4vw; }
+@media (min-width:861px) {
+    .project-stage--centered .project-stage__meta { margin-top:auto; padding:0 0 0 46px; min-height:30px; align-items:center; }
+    .project-stage--centered .project-stage__ring { bottom:28px; left:clamp(16px,1.8vw,40px); }
+    .case-details .project-stage__float { justify-content:flex-start; }
+    .case-details .folder-float { filter:drop-shadow(0 8px 12px #34242a22); }
+}
+@media (max-width:860px) {
+    .project-stage--centered .project-stage__card {
+        inset:1vh 2vw; grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr) auto;
+    }
+    .project-stage--centered .project-stage__info { padding:14px 60px 14px 16px; }
+    .project-stage--centered .project-stage__title { font-size:24px; }
+    .case-delivery {margin-top:5px;}
+    .case-delivery h3 {display:none;}
+    .case-delivery p {font-size:12px;}
+    .project-stage--centered .project-stage__meta { margin:4px 0 0; }
+    .project-stage--centered .project-stage__link { font-size:12px; }
+    .project-stage--centered .project-stage__ring { display:none; }
+    .project-stage--centered .project-stage__viewer { margin:0; border-inline:0; }
+    .project-stage--centered .project-stage__close {
+        inset: calc(1vh + 10px) calc(2vw + 10px) auto auto;
+        width: 32px;
+        height: 32px;
+        transform: none;
+    }
+    .project-stage--centered .project-stage__close:hover { transform: scale(1.06); }
+    .case-details { display:block; padding:10px 16px; max-height:18vh; border-top:1px solid #dedbd5; }
+    .case-details h3 { font-size:12px; margin:0 0 3px; }
+    .case-details p { font-size:13px; line-height:1.55; }
+    .case-details>div+div { margin-top:8px; }
+}
+/* Shared paper treatment for the three campaign notebooks. */
+.case-details .folder-float__front {
+    box-shadow: inset 0 1px 0 #ffffff30, 0 -3px 12px #2e211314;
+    border: 1px solid #ffffff18;
+}
+.case-details .folder-float__label { font-size:12px; letter-spacing:.08em; }
+.case-details .folder-float__sub { font-size:10px; opacity:.82; letter-spacing:.01em; }
+.case-details .folder-float__item {
+    border:1px solid color-mix(in srgb, var(--ff-item-ink) 16%, transparent);
+    box-shadow:0 3px 9px #30251d12;
+    font-size:12px;
+    font-weight:400;
+}
+.case-details .folder-float { filter:drop-shadow(0 5px 8px #34242a12); }

@@ -1,0 +1,446 @@
+{
+  "groups": [
+    {
+      "index": 1,
+      "label": "小年",
+      "desc": "这张小年海报以日历为核心创意载体，红金配色烘托传统年味。将台历日期与南北小年节点结合，嗨小兔 IP 身着新年唐装，迈步走过日历方格，搭配旁侧的品牌车型，营造 “奔赴小年、开启新年” 的动态感。标题用洒金书法字突出节日分量，把民俗知识点与品牌出行场景自然融合，兼具科普感与节日氛围感。",
+      "items": [
+        {
+          "id": "01",
+          "channel": "电视",
+          "file": "电视.png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-01.webp",
+          "full": "full/p-01.webp",
+          "thumbKb": 25,
+          "fullKb": 128
+        },
+        {
+          "id": "02",
+          "channel": "开屏",
+          "file": "开屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-02.webp",
+          "full": "full/p-02.webp",
+          "thumbKb": 51,
+          "fullKb": 229
+        },
+        {
+          "id": "03",
+          "channel": "刷屏",
+          "file": "刷屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-03.webp",
+          "full": "full/p-03.webp",
+          "thumbKb": 54,
+          "fullKb": 237
+        },
+        {
+          "id": "04",
+          "channel": "小红书",
+          "file": "小红书.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-04.webp",
+          "full": "full/p-04.webp",
+          "thumbKb": 40,
+          "fullKb": 183
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "label": "七夕",
+      "desc": "这张七夕海报以粉蓝渐变的云端仙境营造浪漫氛围，核心视觉打造 “鹊桥自驾” 的创意场景 —— 情侣驾车行驶在花海天桥上，呼应 “情定朝夕” 的主题。标题采用通透镭射质感字体，搭配爱心气球、飞鸟元素点缀；同时植入 77 折优惠信息，在浪漫氛围感与商业信息间找到平衡，让节日营销兼具美感与转化力。",
+      "items": [
+        {
+          "id": "05",
+          "channel": "电视",
+          "file": "电视(1).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-05.webp",
+          "full": "full/p-05.webp",
+          "thumbKb": 19,
+          "fullKb": 100
+        },
+        {
+          "id": "06",
+          "channel": "开屏",
+          "file": "开屏3.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-06.webp",
+          "full": "full/p-06.webp",
+          "thumbKb": 42,
+          "fullKb": 231
+        },
+        {
+          "id": "07",
+          "channel": "刷屏",
+          "file": "刷屏(1).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-07.webp",
+          "full": "full/p-07.webp",
+          "thumbKb": 46,
+          "fullKb": 229
+        },
+        {
+          "id": "08",
+          "channel": "小红书",
+          "file": "小红书(1).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-08.webp",
+          "full": "full/p-08.webp",
+          "thumbKb": 39,
+          "fullKb": 208
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "label": "中国旅游日",
+      "desc": "这张中国旅游日海报走水墨国风路线，以淡墨山水、苍松雪景铺就东方意境，一辆橙色品牌车穿行于盘山公路，形成 “车在画中游” 的视觉效果。标题用厚重书法字体搭配印章落款，强化传统人文质感；整体以写意的山水叙事呼应 “锦绣山河、美好旅程” 的主题，传递品牌自驾探索山川的产品内核。",
+      "items": [
+        {
+          "id": "09",
+          "channel": "电视",
+          "file": "电视(3).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-09.webp",
+          "full": "full/p-09.webp",
+          "thumbKb": 19,
+          "fullKb": 92
+        },
+        {
+          "id": "10",
+          "channel": "开屏",
+          "file": "开屏(1).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-10.webp",
+          "full": "full/p-10.webp",
+          "thumbKb": 54,
+          "fullKb": 256
+        },
+        {
+          "id": "11",
+          "channel": "刷屏",
+          "file": "刷屏(2).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-11.webp",
+          "full": "full/p-11.webp",
+          "thumbKb": 57,
+          "fullKb": 262
+        },
+        {
+          "id": "12",
+          "channel": "小红书",
+          "file": "小红书(2).png",
+          "w": 1170,
+          "h": 1560,
+          "aspect": 0.75,
+          "thumb": "thumb/p-12.webp",
+          "full": "full/p-12.webp",
+          "thumbKb": 51,
+          "fullKb": 253
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "label": "母亲节",
+      "desc": "这张母亲节海报走温柔写实的静物叙事风格，以酒红丝绒为基底烘托柔软氛围。将嗨小兔 IP 设计为车钥匙挂饰，与信封、康乃馨、火漆印组合成充满仪式感的画面，把 “自驾陪妈妈过节” 的概念藏进细节里。标题用纤细发光字体柔化视觉，整体以细腻的场景感传递节日温情，弱化广告感，强化情感共鸣。",
+      "items": [
+        {
+          "id": "13",
+          "channel": "电视",
+          "file": "电视(2).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-13.webp",
+          "full": "full/p-13.webp",
+          "thumbKb": 20,
+          "fullKb": 89
+        },
+        {
+          "id": "14",
+          "channel": "开屏",
+          "file": "海报开屏.jpg",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-14.webp",
+          "full": "full/p-14.webp",
+          "thumbKb": 39,
+          "fullKb": 157
+        },
+        {
+          "id": "15",
+          "channel": "刷屏",
+          "file": "海报刷屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-15.webp",
+          "full": "full/p-15.webp",
+          "thumbKb": 44,
+          "fullKb": 175
+        },
+        {
+          "id": "16",
+          "channel": "小红书",
+          "file": "海报小红书屏.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-16.webp",
+          "full": "full/p-16.webp",
+          "thumbKb": 34,
+          "fullKb": 142
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "label": "世界地球日",
+      "desc": "这张地球日海报采用治愈毛绒质感的童趣风格，以蓝天草地为清新基底。将嗨小兔 IP 置于毛绒质感的地球模型上，呼应 “守护地球” 的主题；标题做成植绒立体字嵌入云朵造型，强化柔软治愈的视觉感受。画面多处植入绿色出行相关文案，以温和的方式传递环保理念，也让品牌 IP 形象更具温度与亲和力。",
+      "items": [
+        {
+          "id": "17",
+          "channel": "电视",
+          "file": "电视(4).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-17.webp",
+          "full": "full/p-17.webp",
+          "thumbKb": 22,
+          "fullKb": 109
+        },
+        {
+          "id": "18",
+          "channel": "开屏",
+          "file": "开屏(2).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-18.webp",
+          "full": "full/p-18.webp",
+          "thumbKb": 60,
+          "fullKb": 357
+        },
+        {
+          "id": "19",
+          "channel": "刷屏",
+          "file": "刷屏(3).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-19.webp",
+          "full": "full/p-19.webp",
+          "thumbKb": 62,
+          "fullKb": 351
+        },
+        {
+          "id": "20",
+          "channel": "小红书",
+          "file": "小红书(3).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-20.webp",
+          "full": "full/p-20.webp",
+          "thumbKb": 45,
+          "fullKb": 254
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "label": "闹元宵",
+      "desc": "这张元宵海报采用国潮舞台风设计，深红幕布拉开节日场景，搭配红灯笼、舞狮、红包、烟花等传统元素烘托热闹年味。嗨小兔 IP 身着唐装马头套，以揭幕造型站在舞台侧方，与后方品牌新车形成呼应；标题用霓虹发光字打造立体感，整体热闹鲜活，既贴合元宵佳节的欢庆氛围，也完成了品牌与车型的自然露出。",
+      "items": [
+        {
+          "id": "21",
+          "channel": "电视",
+          "file": "闹元宵电视.png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-21.webp",
+          "full": "full/p-21.webp",
+          "thumbKb": 29,
+          "fullKb": 132
+        },
+        {
+          "id": "22",
+          "channel": "开屏",
+          "file": "开屏(3).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-22.webp",
+          "full": "full/p-22.webp",
+          "thumbKb": 66,
+          "fullKb": 258
+        },
+        {
+          "id": "23",
+          "channel": "刷屏",
+          "file": "闹元宵刷屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-23.webp",
+          "full": "full/p-23.webp",
+          "thumbKb": 67,
+          "fullKb": 271
+        },
+        {
+          "id": "24",
+          "channel": "小红书",
+          "file": "闹元宵小红书.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-24.webp",
+          "full": "full/p-24.webp",
+          "thumbKb": 62,
+          "fullKb": 242
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "label": "九九重阳",
+      "desc": "这张重阳海报采用温暖的毛毡质感风格，以秋日山野公路为场景，橙黄红的秋树色调贴合重阳寻秋的主题。嗨小兔 IP 坐在车顶陪伴长辈驾车出游，呼应 “登高赏秋、相伴出行” 的节日内涵；标题做成毛毡立体字强化手工质感，整体氛围温暖治愈，既传递重阳安康的祝福，也契合品牌面向长辈自驾的产品场景。",
+      "items": [
+        {
+          "id": "25",
+          "channel": "电视",
+          "file": "电视2.jpg",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-25.webp",
+          "full": "full/p-25.webp",
+          "thumbKb": 29,
+          "fullKb": 148
+        },
+        {
+          "id": "26",
+          "channel": "开屏",
+          "file": "开屏2.jpg",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-26.webp",
+          "full": "full/p-26.webp",
+          "thumbKb": 55,
+          "fullKb": 254
+        },
+        {
+          "id": "27",
+          "channel": "刷屏",
+          "file": "刷屏2.jpg",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-27.webp",
+          "full": "full/p-27.webp",
+          "thumbKb": 58,
+          "fullKb": 267
+        },
+        {
+          "id": "28",
+          "channel": "小红书",
+          "file": "小红书2.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-28.webp",
+          "full": "full/p-28.webp",
+          "thumbKb": 51,
+          "fullKb": 270
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "label": "开工大吉",
+      "desc": "这张开工海报以暖调红金铺就新年喜庆氛围，核心视觉用三只嗨小兔 IP 形象分别演绎不同职场身份，驾驶小车列队向前，精准呼应 “开工启程” 的主题。标题采用粗粝烫金书法字强化视觉分量，底部搭配吉祥语元素，既传递开工祝福，也自然植入品牌租车的出行属性，让 IP 成为节日情绪与品牌连接的纽带。",
+      "items": [
+        {
+          "id": "29",
+          "channel": "电视",
+          "file": "电视(5).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-29.webp",
+          "full": "full/p-29.webp",
+          "thumbKb": 15,
+          "fullKb": 109
+        },
+        {
+          "id": "30",
+          "channel": "开屏",
+          "file": "开屏(4).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-30.webp",
+          "full": "full/p-30.webp",
+          "thumbKb": 59,
+          "fullKb": 436
+        },
+        {
+          "id": "31",
+          "channel": "刷屏",
+          "file": "刷屏(4).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-31.webp",
+          "full": "full/p-31.webp",
+          "thumbKb": 64,
+          "fullKb": 434
+        },
+        {
+          "id": "32",
+          "channel": "小红书",
+          "file": "海报小红书.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-32.webp",
+          "full": "full/p-32.webp",
+          "thumbKb": 40,
+          "fullKb": 301
+        }
+      ]
+    }
+  ],
+  "totalThumbKb": 1418,
+  "totalFullKb": 7164
+}

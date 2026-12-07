@@ -1,0 +1,135 @@
+.ny-case {
+  container: newyear / inline-size;
+  width: 100%;
+  min-width: 0;
+  background: #faf8f2;
+  color: #382d27;
+  --ny-rule: #b7aca0;
+  --ny-muted: #695b51;
+  --ny-serif: "Noto Serif SC", "STSong", "SimSun", serif;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.ny-page {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: 3.7% 5.93% 4.45%;
+  font-size: clamp(13px, 1.65cqi, 18px);
+  line-height: 1.65;
+}
+.ny-case :is(h3, h4) { font-family: var(--ny-serif); font-weight: 400; }
+.ny-case h3 { font-size: clamp(20px, 2.6cqi, 28px); line-height: 1.4; }
+.ny-case h4 { font-size: clamp(16px, 1.85cqi, 20px); line-height: 1.5; }
+.ny-case figure { min-width: 0; }
+.ny-case img { display: block; width: 100%; height: auto; }
+.ny-case i { color: #796757; font-family: Georgia, serif; white-space: nowrap; }
+.ny-mast, .ny-footer, .ny-formats figcaption, .ny-final figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+}
+.ny-mast, .ny-footer, .ny-case figcaption {
+  font-size: clamp(12px, 1.49cqi, 16px);
+  color: var(--ny-muted);
+}
+.ny-mast { border-bottom: 1px solid var(--ny-rule); padding-bottom: 1.1cqi; }
+.ny-hero { display: grid; grid-template-columns: 34% 66%; align-items: center; padding-block: 5.2cqi 5.8cqi; }
+.ny-year { display: block; font: italic clamp(39px, 7.6cqi, 82px)/1 Georgia, serif; letter-spacing: -.06em; color: #984126; }
+.ny-hero h3 { margin: 1.1cqi 0 2cqi; font-size: clamp(22px, 3.7cqi, 40px); letter-spacing: .06em; }
+.ny-hero p { color: var(--ny-muted); font-size: clamp(12px, 1.49cqi, 16px); }
+.ny-lettering {
+  display: grid;
+  grid-template-columns: 24% 1fr;
+  align-items: center;
+  gap: 5.2cqi;
+  padding: 6cqi 3.3cqi 6.7cqi 0;
+  border-top: 1px solid var(--ny-rule);
+}
+.ny-section { padding-block: 3.25cqi 5.4cqi; border-top: 1px solid var(--ny-rule); }
+.ny-section > h3 { margin-bottom: clamp(20px, 3.15cqi, 34px); }
+
+/* One spread pairs the finished H5 with its two studies. The annotated
+   crop gets the wider column so its transparent contours stay legible. */
+.ny-visual-spread { display: grid; grid-template-columns: 34% minmax(0, 1fr); gap: 9%; }
+.ny-final figcaption { margin-top: 10px; }
+.ny-studies {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(36px, 7cqi, 76px);
+  padding-block: 4.4cqi 2.4cqi;
+}
+.ny-draft {
+  display: grid;
+  grid-template-columns: .88fr 1fr;
+  align-items: end;
+  gap: 2cqi;
+  width: 88%;
+  margin-left: auto;
+}
+.ny-keyvisual figcaption h4 { color: #46382d; }
+.ny-keyvisual figcaption p { margin-top: 8px; line-height: 1.8; }
+.ny-horn-overlay { position: relative; }
+.ny-horn-overlay .ny-horn-ink { position: absolute; inset: 0; height: 100%; pointer-events: none; }
+.ny-horn figcaption {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.85cqi;
+  align-items: baseline;
+  margin-top: 1.5cqi;
+  padding-top: 1cqi;
+  border-top: 1px solid #d5cec4;
+}
+.ny-horn figcaption p { margin: 0; }
+
+.ny-formats { display: grid; align-items: end; gap: 3cqi; }
+.ny-formats figcaption { margin-top: 1.1cqi; border-top: 1px solid #d5cec4; padding-top: .85cqi; }
+.ny-pairs, .ny-strips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ny-pairs { row-gap: 3.9cqi; }
+.ny-strips { margin: 3.5cqi 0 0 6.5cqi; }
+.ny-social { grid-template-columns: 1.04fr .8fr .7fr; }
+.ny-social figure:nth-child(2) { margin-bottom: 7.2cqi; }
+.ny-live {
+  display: flex;
+  align-items: start;
+  gap: 3.25cqi;
+  margin-top: 3.5cqi;
+  padding: 2.25cqi 3.15cqi 2.8cqi;
+  background: #efece5;
+}
+.ny-live > p { color: var(--ny-muted); white-space: nowrap; font-size: clamp(12px, 1.49cqi, 16px); }
+.ny-phones { display: flex; flex: 1; justify-content: space-evenly; gap: 2.6cqi; }
+.ny-phones figure { max-width: 17.6cqi; }
+.ny-phones figcaption { margin-top: 8px; }
+.ny-launch { display: grid; grid-template-columns: 1fr 23%; gap: 7.85cqi; align-items: center; }
+.ny-launch-art { grid-template-columns: 1.2fr 1fr; align-items: center; }
+.ny-launch-art figure { max-width: 22.2cqi; }
+.ny-launch-art figure:first-child { grid-row: span 2; }
+.ny-launch .ny-live { display: block; margin: 0; padding: 1.5cqi 1.85cqi; }
+.ny-launch .ny-live > p { margin-bottom: 1.1cqi; }
+.ny-footer { margin-top: 3.9cqi; padding-top: 1.1cqi; border-top: 1px solid var(--ny-rule); }
+
+@container newyear (max-width: 560px) {
+  .ny-page { padding: 20px 5% 24px; }
+  .ny-section { padding-block: 24px 32px; }
+  .ny-hero { padding-block: 24px; }
+  .ny-lettering { gap: 5%; padding-block: 30px; }
+  .ny-lettering h3 { font-size: 17px; }
+  .ny-visual-spread { grid-template-columns: 55% minmax(0, 1fr); gap: 24px 6%; }
+  .ny-studies { display: contents; }
+  .ny-final { grid-column: 1; grid-row: 1; }
+  .ny-draft { display: block; width: 100%; grid-column: 2; grid-row: 1; align-self: center; }
+  .ny-draft figcaption { margin-top: 12px; }
+  .ny-horn { grid-column: 1 / -1; }
+  .ny-horn figcaption { margin-top: 10px; padding-top: 10px; gap: 12px; }
+  .ny-case .ny-keyvisual figcaption p { font-size: 13px; }
+  .ny-phones { justify-content: space-around; }
+  .ny-live { flex-direction: column; gap: 10px; padding: 12px; }
+  .ny-phones { width: 100%; }
+  .ny-phones figure { max-width: 28%; }
+  .ny-launch .ny-phones figure { max-width: 100%; }
+  .ny-launch { gap: 5%; grid-template-columns: 1fr 27%; }
+  .ny-launch-art figure { max-width: 100%; }
+  .ny-strips { margin-left: 4%; }
+}

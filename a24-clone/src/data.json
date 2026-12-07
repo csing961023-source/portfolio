@@ -1,0 +1,352 @@
+[
+  {
+    "slug": "backrooms",
+    "title": "Backrooms",
+    "year": "2026",
+    "directors": [
+      "Kane Parsons"
+    ],
+    "starring": [
+      "Chiwetel Ejiofor",
+      "Renate Reinsve"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/backrooms/disc.webp?v=7",
+    "alt": "Backrooms disc artwork",
+    "detailUrl": "/production/backrooms",
+    "reviews": [
+      {
+        "publication": "The Playlist",
+        "quote": "Something Far More Haunting",
+        "stars": 5
+      },
+      {
+        "publication": "The Daily Beast",
+        "quote": "Casts A Surrealistic Spell",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "the-invite",
+    "title": "The Invite",
+    "year": "2026",
+    "directors": [
+      "Olivia Wilde"
+    ],
+    "starring": [
+      "Seth Rogen",
+      "Olivia Wilde",
+      "Penélope Cruz",
+      "Edward Norton"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/the-invite/disc.webp?v=7",
+    "alt": "The Invite disc artwork",
+    "detailUrl": "/production/the-invite",
+    "reviews": [
+      {
+        "publication": "The Times",
+        "quote": "Award-Worthy, Dazzling Sex Comedy",
+        "stars": 5
+      },
+      {
+        "publication": "Los Angeles Times",
+        "quote": "Wincing Laughs Of Recognition",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "tony",
+    "title": "Tony",
+    "year": "2026",
+    "directors": [
+      "Matt Johnson"
+    ],
+    "starring": [
+      "Dominic Sessa",
+      "Emilia Jones",
+      "Leo Woodall",
+      "Antonio Banderas",
+      "Stavros Halkias"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/tony/disc.webp?v=7",
+    "alt": "Tony disc artwork",
+    "detailUrl": "/production/tony",
+    "reviews": [
+      {
+        "publication": "Consequence",
+        "quote": "Power Of The Unexpected",
+        "stars": 4.5
+      },
+      {
+        "publication": "The Globe and Mail",
+        "quote": "Rich One-Perfect-Summer Cinema",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "marty-supreme",
+    "title": "Marty Supreme",
+    "year": "2025",
+    "directors": [
+      "Josh Safdie"
+    ],
+    "starring": [
+      "Timothée Chalamet",
+      "Gwyneth Paltrow",
+      "Kevin O'Leary",
+      "Odessa A’zion",
+      "Abel Ferrara"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/marty-supreme/disc.webp?v=7",
+    "alt": "Marty Supreme disc artwork",
+    "detailUrl": "/production/marty-supreme",
+    "reviews": [
+      {
+        "publication": "Variety",
+        "quote": "One Of Year’s Masterpieces",
+        "stars": 5
+      },
+      {
+        "publication": "Slashfilm",
+        "quote": "Chalamet’s Best Career Performance",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "the-smashing-machine",
+    "title": "The Smashing Machine",
+    "year": "2025",
+    "directors": [
+      "Benny Safdie"
+    ],
+    "starring": [
+      "Dwayne Johnson",
+      "Emily Blunt"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/the-smashing-machine/disc.webp?v=7",
+    "alt": "The Smashing Machine disc artwork",
+    "detailUrl": "/production/the-smashing-machine",
+    "reviews": [
+      {
+        "publication": "Variety",
+        "quote": "Subtler And More Moving",
+        "stars": 4.5
+      },
+      {
+        "publication": "Austin Chronicle",
+        "quote": "A Surprisingly Gentle Giant",
+        "stars": 4.5
+      }
+    ]
+  },
+  {
+    "slug": "the-brutalist",
+    "title": "The Brutalist",
+    "year": "2024",
+    "directors": [
+      "Brady Corbet"
+    ],
+    "starring": [
+      "Adrien Brody",
+      "Felicity Jones",
+      "Guy Pearce",
+      "Joe Alwyn",
+      "Raffey Cassidy"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/the-brutalist/disc.webp?v=7",
+    "alt": "The Brutalist disc artwork",
+    "detailUrl": "/production/the-brutalist",
+    "reviews": [
+      {
+        "publication": "The Guardian",
+        "quote": "Thrilling Directness And Storytelling Force",
+        "stars": 5
+      },
+      {
+        "publication": "Rolling Stone",
+        "quote": "Storytelling Chops, Nerve And Verve",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "the-zone-of-interest",
+    "title": "The Zone of Interest",
+    "year": "2023",
+    "directors": [
+      "Jonathan Glazer"
+    ],
+    "starring": [
+      "Sandra Hüller",
+      "Christian Friedel"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/the-zone-of-interest/disc.webp?v=7",
+    "alt": "The Zone of Interest disc artwork",
+    "detailUrl": "/production/the-zone-of-interest",
+    "reviews": [
+      {
+        "publication": "Variety",
+        "quote": "Chilling And Profound",
+        "stars": 5
+      },
+      {
+        "publication": "Time",
+        "quote": "Devastating In The Quietest Way",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "everything-everywhere-all-at-once",
+    "title": "Everything Everywhere All at Once",
+    "year": "2022",
+    "directors": [
+      "Daniel Kwan",
+      "Daniel Scheinert"
+    ],
+    "starring": [
+      "Michelle Yeoh",
+      "Stephanie Hsu",
+      "Ke Huy Quan",
+      "Jenny Slate",
+      "Harry Shum Jr."
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/everything-everywhere-all-at-once/disc.webp?v=7",
+    "alt": "Everything Everywhere All at Once disc artwork",
+    "detailUrl": "/production/everything-everywhere-all-at-once",
+    "reviews": [
+      {
+        "publication": "The New York Times",
+        "quote": "Galaxy-Brain Head Trip",
+        "stars": 5
+      },
+      {
+        "publication": "IndieWire",
+        "quote": "An Orgiastic Work Of Slaphappy Genius",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "uncut-gems",
+    "title": "Uncut Gems",
+    "year": "2019",
+    "directors": [
+      "Josh Safdie",
+      "Benny Safdie"
+    ],
+    "starring": [
+      "Adam Sandler",
+      "Lakeith Stanfield",
+      "Julia Fox",
+      "Kevin Garnett",
+      "Idina Menzel"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/uncut-gems/disc.webp?v=7",
+    "alt": "Uncut Gems disc artwork",
+    "detailUrl": "/production/uncut-gems",
+    "reviews": [
+      {
+        "publication": "Variety",
+        "quote": "Locked Inside The Pinwheeling Brain",
+        "stars": 5
+      },
+      {
+        "publication": "RogerEbert.com",
+        "quote": "Delusion Feeds Addiction",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "hereditary",
+    "title": "Hereditary",
+    "year": "2018",
+    "directors": [
+      "Ari Aster"
+    ],
+    "starring": [
+      "Toni Collette",
+      "Alex Wolff",
+      "Milly Shapiro",
+      "Ann Dowd",
+      "Gabriel Byrne"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/hereditary/disc.webp?v=7",
+    "alt": "Hereditary disc artwork",
+    "detailUrl": "/production/hereditary",
+    "reviews": [
+      {
+        "publication": "The Guardian",
+        "quote": "A Brilliant Machine For Scaring Us",
+        "stars": 5
+      },
+      {
+        "publication": "RogerEbert.com",
+        "quote": "Creepy Beyond Belief",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "lady-bird",
+    "title": "Lady Bird",
+    "year": "2017",
+    "directors": [
+      "Greta Gerwig"
+    ],
+    "starring": [
+      "Saoirse Ronan",
+      "Laurie Metcalf",
+      "Tracy Letts",
+      "Lucas Hedges",
+      "Timothée Chalamet"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/lady-bird/disc.webp?v=7",
+    "alt": "Lady Bird disc artwork",
+    "detailUrl": "/production/lady-bird",
+    "reviews": [
+      {
+        "publication": "The New York Times",
+        "quote": "Never Quite Like This",
+        "stars": 5
+      },
+      {
+        "publication": "Los Angeles Times",
+        "quote": "As Warm As It Is Smart",
+        "stars": 5
+      }
+    ]
+  },
+  {
+    "slug": "ex-machina",
+    "title": "Ex Machina",
+    "year": "2015",
+    "directors": [
+      "Alex Garland"
+    ],
+    "starring": [
+      "Oscar Isaac",
+      "Domhnall Gleeson",
+      "Alicia Vikander"
+    ],
+    "disc": "https://raviklaassens.b-cdn.net/a24/films/ex-machina/disc.webp?v=7",
+    "alt": "Ex Machina disc artwork",
+    "detailUrl": "/production/ex-machina",
+    "reviews": [
+      {
+        "publication": "RogerEbert.com",
+        "quote": "A Rare And Welcome Exception",
+        "stars": 5
+      },
+      {
+        "publication": "Los Angeles Times",
+        "quote": "Shrewdly Imagined And Persuasively Made",
+        "stars": 5
+      }
+    ]
+  }
+]

@@ -1,0 +1,501 @@
+{
+  "groups": [
+    {
+      "index": 1,
+      "label": "大暑",
+      "desc": "这张大暑海报把盛夏搬到梯田绿野里，层叠的田垄、大朵积云与远处的村落构成明亮饱满的绿调。嗨小兔 IP 戴草帽捧着一块西瓜坐在田埂上，对应「盛夏光年，万物繁茂」的旺盛生命力，白色推荐车型停在侧后方，让田园场景与出行产品自然嫁接。标题仍是系列书法字压住画面上方，炎热感由色彩而非文字建立。",
+      "items": [
+        {
+          "id": "01",
+          "channel": "电视",
+          "file": "电视(3).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-01.webp",
+          "full": "full/p-01.webp",
+          "thumbKb": 18,
+          "fullKb": 86
+        },
+        {
+          "id": "02",
+          "channel": "开屏",
+          "file": "开屏(3).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-02.webp",
+          "full": "full/p-02.webp",
+          "thumbKb": 29,
+          "fullKb": 132
+        },
+        {
+          "id": "03",
+          "channel": "刷屏",
+          "file": "刷屏(3).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-03.webp",
+          "full": "full/p-03.webp",
+          "thumbKb": 33,
+          "fullKb": 151
+        },
+        {
+          "id": "04",
+          "channel": "小红书",
+          "file": "小红书(3).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-04.webp",
+          "full": "full/p-04.webp",
+          "thumbKb": 32,
+          "fullKb": 139
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "label": "立秋",
+      "desc": "这张立秋海报把湖光山色做成开阔的留白场景，芦苇荡、远山倒影与云朵叠出清透的蓝绿色调。嗨小兔 IP 穿蓝衣坐在岸边翻书，旁边是明亮的黄色推荐车型，一动一静正好对上「暑气渐退，秋意初生」。标题沿用系列书法字体，让季节交替里那点细微的凉意成为画面的情绪主线，而不是靠文案喊出来。",
+      "items": [
+        {
+          "id": "05",
+          "channel": "电视",
+          "file": "电视(1).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-05.webp",
+          "full": "full/p-05.webp",
+          "thumbKb": 11,
+          "fullKb": 54
+        },
+        {
+          "id": "06",
+          "channel": "开屏",
+          "file": "开屏(1).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-06.webp",
+          "full": "full/p-06.webp",
+          "thumbKb": 19,
+          "fullKb": 84
+        },
+        {
+          "id": "07",
+          "channel": "刷屏",
+          "file": "刷屏(1).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-07.webp",
+          "full": "full/p-07.webp",
+          "thumbKb": 24,
+          "fullKb": 102
+        },
+        {
+          "id": "08",
+          "channel": "小红书",
+          "file": "小红书(1).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-08.webp",
+          "full": "full/p-08.webp",
+          "thumbKb": 19,
+          "fullKb": 84
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "label": "处暑",
+      "desc": "这张处暑海报用海岸线给盛夏收尾，沙滩、礁石、海上风机与天空里拉线的飞机把视线一路带向远处。嗨小兔 IP 戴草帽捧着瓜果坐在滩头，清爽的浅蓝与沙黄调把「残暑褪尽，清秋徐来」的松弛感做足，银白推荐车型顺着海岸停驻。标题与「云淡风轻，心安入怀」的文案一起，完成由夏入秋的那一步过渡。",
+      "items": [
+        {
+          "id": "09",
+          "channel": "电视",
+          "file": "电视(4).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-09.webp",
+          "full": "full/p-09.webp",
+          "thumbKb": 9,
+          "fullKb": 41
+        },
+        {
+          "id": "10",
+          "channel": "开屏",
+          "file": "开屏(4).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-10.webp",
+          "full": "full/p-10.webp",
+          "thumbKb": 17,
+          "fullKb": 76
+        },
+        {
+          "id": "11",
+          "channel": "刷屏",
+          "file": "刷屏(4).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-11.webp",
+          "full": "full/p-11.webp",
+          "thumbKb": 22,
+          "fullKb": 94
+        },
+        {
+          "id": "12",
+          "channel": "小红书",
+          "file": "小红书(4).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-12.webp",
+          "full": "full/p-12.webp",
+          "thumbKb": 18,
+          "fullKb": 76
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "label": "白露",
+      "desc": "这张白露海报把场景收进湿地清晨，芦苇、浅滩、飞鸟与远航的货船构成极浅的灰蓝留白，色调清淡。嗨小兔 IP 侧躺在草地上摆弄相机、背包随身，把「清晨意境」具体成一次秋日出行记录，银灰推荐车型低伏在侧。标题书法字略收锋芒，呼应「白露凝霜草洲绿」的淡雅气质。",
+      "items": [
+        {
+          "id": "13",
+          "channel": "电视",
+          "file": "电视(5).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-13.webp",
+          "full": "full/p-13.webp",
+          "thumbKb": 8,
+          "fullKb": 38
+        },
+        {
+          "id": "14",
+          "channel": "开屏",
+          "file": "开屏(5).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-14.webp",
+          "full": "full/p-14.webp",
+          "thumbKb": 15,
+          "fullKb": 72
+        },
+        {
+          "id": "15",
+          "channel": "刷屏",
+          "file": "刷屏(5).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-15.webp",
+          "full": "full/p-15.webp",
+          "thumbKb": 20,
+          "fullKb": 91
+        },
+        {
+          "id": "16",
+          "channel": "小红书",
+          "file": "小红书(5).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-16.webp",
+          "full": "full/p-16.webp",
+          "thumbKb": 16,
+          "fullKb": 73
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "label": "秋分",
+      "desc": "这张秋分海报以村落秋景为叙事场景，金黄落叶的大树、白墙黑瓦的民居与远山构成暖黄基调，浅蓝天空留出呼吸。嗨小兔 IP 戴着黑礼帽、捧着糕点坐在石上，身旁的南瓜与竹篮把「收获」直接摆进画面，深灰推荐车型停在侧后方呼应自驾出游。书法标题压住画面中心，与英文副标题形成中西对照。",
+      "items": [
+        {
+          "id": "17",
+          "channel": "电视",
+          "file": "电视.png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-17.webp",
+          "full": "full/p-17.webp",
+          "thumbKb": 22,
+          "fullKb": 107
+        },
+        {
+          "id": "18",
+          "channel": "开屏",
+          "file": "开屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-18.webp",
+          "full": "full/p-18.webp",
+          "thumbKb": 48,
+          "fullKb": 199
+        },
+        {
+          "id": "19",
+          "channel": "刷屏",
+          "file": "刷屏.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-19.webp",
+          "full": "full/p-19.webp",
+          "thumbKb": 53,
+          "fullKb": 218
+        },
+        {
+          "id": "20",
+          "channel": "小红书",
+          "file": "小红书.png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-20.webp",
+          "full": "full/p-20.webp",
+          "thumbKb": 37,
+          "fullKb": 152
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "label": "寒露",
+      "desc": "这张寒露海报走清冷水乡路线，晨雾、乌篷船、远处的白墙与成群飞鸟叠成层层灰蓝。嗨小兔 IP 提着纸袋与热饮站在水岸，把「露凝霜薄，蟹正膏肥」的凉意变成可感知的生活片段，深色推荐车型稳在画面一侧压住重心。冷调处理让「秋入清辉」的意境先于信息抵达，标题仍是系列书法字。",
+      "items": [
+        {
+          "id": "21",
+          "channel": "电视",
+          "file": "电视(2).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-21.webp",
+          "full": "full/p-21.webp",
+          "thumbKb": 11,
+          "fullKb": 57
+        },
+        {
+          "id": "22",
+          "channel": "开屏",
+          "file": "开屏(2).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-22.webp",
+          "full": "full/p-22.webp",
+          "thumbKb": 19,
+          "fullKb": 87
+        },
+        {
+          "id": "23",
+          "channel": "刷屏",
+          "file": "刷屏(2).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-23.webp",
+          "full": "full/p-23.webp",
+          "thumbKb": 24,
+          "fullKb": 105
+        },
+        {
+          "id": "24",
+          "channel": "小红书",
+          "file": "小红书(2).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-24.webp",
+          "full": "full/p-24.webp",
+          "thumbKb": 20,
+          "fullKb": 87
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "label": "霜降",
+      "desc": "橙红的柿子从右上角垂入画面，呼应山脚下成片的果树，把视线引向远处的白墙村舍。蓝色汽车停在果园前，嗨小兔手里的柿子又把远景中的秋收细节带进了近处的留白。",
+      "items": [
+        {
+          "id": "25",
+          "channel": "电视",
+          "file": "新建文件夹/电视(7).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-25.webp",
+          "full": "full/p-25.webp",
+          "thumbKb": 20,
+          "fullKb": 95
+        },
+        {
+          "id": "26",
+          "channel": "开屏",
+          "file": "新建文件夹/开屏2.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-26.webp",
+          "full": "full/p-26.webp",
+          "thumbKb": 37,
+          "fullKb": 161
+        },
+        {
+          "id": "27",
+          "channel": "刷屏",
+          "file": "新建文件夹/刷屏(7).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-27.webp",
+          "full": "full/p-27.webp",
+          "thumbKb": 42,
+          "fullKb": 179
+        },
+        {
+          "id": "28",
+          "channel": "小红书",
+          "file": "新建文件夹/小红书(7).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-28.webp",
+          "full": "full/p-28.webp",
+          "thumbKb": 36,
+          "fullKb": 158
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "label": "立冬",
+      "desc": "云雾沿着山脊铺开，坡上的红叶、黄树和白墙村舍点出初冬仍在的暖色。灰色汽车停在山路上，围着围巾的嗨小兔坐在小桌旁，与远处的冷色山景相呼应。",
+      "items": [
+        {
+          "id": "29",
+          "channel": "电视",
+          "file": "新建文件夹/电视(8).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-29.webp",
+          "full": "full/p-29.webp",
+          "thumbKb": 20,
+          "fullKb": 102
+        },
+        {
+          "id": "30",
+          "channel": "开屏",
+          "file": "新建文件夹/开屏(6).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-30.webp",
+          "full": "full/p-30.webp",
+          "thumbKb": 36,
+          "fullKb": 173
+        },
+        {
+          "id": "31",
+          "channel": "刷屏",
+          "file": "新建文件夹/刷屏(8).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-31.webp",
+          "full": "full/p-31.webp",
+          "thumbKb": 40,
+          "fullKb": 184
+        },
+        {
+          "id": "32",
+          "channel": "小红书",
+          "file": "新建文件夹/小红书(8).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-32.webp",
+          "full": "full/p-32.webp",
+          "thumbKb": 37,
+          "fullKb": 163
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "label": "小雪",
+      "desc": "远山覆上薄雪，近处的枫叶还留着红。画面以灰蓝色山谷衬出林间的屋檐，深色汽车沿斜切的留白停驻，嗨小兔与小桌旁的一点暖色收住了冬日山景。",
+      "items": [
+        {
+          "id": "33",
+          "channel": "电视",
+          "file": "新建文件夹/电视(6).png",
+          "w": 1920,
+          "h": 1080,
+          "aspect": 1.778,
+          "thumb": "thumb/p-33.webp",
+          "full": "full/p-33.webp",
+          "thumbKb": 17,
+          "fullKb": 94
+        },
+        {
+          "id": "34",
+          "channel": "开屏",
+          "file": "新建文件夹/更新智能对象.png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-34.webp",
+          "full": "full/p-34.webp",
+          "thumbKb": 36,
+          "fullKb": 160
+        },
+        {
+          "id": "35",
+          "channel": "刷屏",
+          "file": "新建文件夹/刷屏(6).png",
+          "w": 1170,
+          "h": 2532,
+          "aspect": 0.462,
+          "thumb": "thumb/p-35.webp",
+          "full": "full/p-35.webp",
+          "thumbKb": 41,
+          "fullKb": 179
+        },
+        {
+          "id": "36",
+          "channel": "小红书",
+          "file": "新建文件夹/小红书(6).png",
+          "w": 2250,
+          "h": 3000,
+          "aspect": 0.75,
+          "thumb": "thumb/p-36.webp",
+          "full": "full/p-36.webp",
+          "thumbKb": 27,
+          "fullKb": 140
+        }
+      ]
+    }
+  ],
+  "totalThumbKb": 933,
+  "totalFullKb": 4193
+}

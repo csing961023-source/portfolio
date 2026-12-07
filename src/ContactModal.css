@@ -1,0 +1,289 @@
+﻿/* The contact stage: a dark room, a slingshot pad in the middle, and the WeChat
+   code that arrives after the shot. */
+
+.contact-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+    color: #f4f0e8;
+    /* the pad is dragged, so the browser must not claim the gesture */
+    touch-action: none;
+    animation: contact-fade-in 0.32s ease-out both;
+}
+
+.contact-stage__scrim {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        130% 120% at 50% 42%,
+        rgba(30, 30, 33, 0.95) 0%,
+        rgba(12, 12, 13, 0.97) 58%,
+        #08080a 100%
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes contact-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- the centred stack -------------------------------------------------- */
+.contact-stage__stack {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 2.6vh, 1.9rem);
+    text-align: center;
+    padding: 0 1.2rem;
+}
+
+.contact-stage__lead {
+    margin: 0;
+    font-family: var(--font-display), "Songti SC", serif;
+    font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+    letter-spacing: 0.06em;
+    color: #f4f0e8;
+    animation: contact-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Once the shot is away the two lines step back but keep their space, so the
+   image does not jump when the layout would otherwise reflow. This swaps the
+   animation instead of setting opacity: a running animation outranks a normal
+   declaration, so `opacity: 0` alone would have been ignored. */
+.contact-stage__lead.is-quiet,
+.contact-stage__hint.is-quiet {
+    animation: contact-quiet 0.32s ease both;
+}
+
+@keyframes contact-quiet {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+/* --- the stage the pad and the code share ------------------------------- */
+.contact-stage__stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: min(74vw, 460px);
+    height: min(44vh, 320px);
+    animation: contact-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.contact-stage__sling {
+    display: grid;
+    place-items: center;
+    z-index: 1;
+}
+
+/* the code is a projectile: it starts at the pad and lands off to one side */
+.contact-stage__anchor {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    /* this box sits exactly over the pad, so it must not swallow the next pull */
+    pointer-events: none;
+}
+
+.contact-stage__hint {
+    margin: 0;
+    font-size: 0.64rem;
+    letter-spacing: 0.18em;
+    color: rgba(244, 240, 232, 0.42);
+    animation: contact-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+@keyframes contact-rise {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* --- the code that grows out of the splash ------------------------------ */
+.contact-stage__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(0.5rem, 1.2vh, 0.9rem);
+    /* the 0.16s delay lets the pad's own particle burst fire first, so the image
+       reads as leaving it; the keyframes carry both the flight and the growth */
+    animation: contact-land 0.5s cubic-bezier(0.2, 0.85, 0.25, 1) 0.08s both;
+}
+
+/* a halo that blooms behind the code as it arrives */
+.contact-stage__card::before {
+    content: "";
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    margin: -90px 0 0 -90px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(244, 240, 232, 0.26) 0%,
+        rgba(244, 240, 232, 0.08) 45%,
+        transparent 70%
+    );
+    pointer-events: none;
+    animation: contact-flash 0.52s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+}
+
+/* The image is the projectile: it leaves the pad as a speck and travels to the
+   spot the shot lands on while it inflates, so nothing ever teleports into
+   place. 0.16s of delay lets the pad's own particle burst fire first. */
+@keyframes contact-land {
+    from {
+        opacity: 0;
+        transform: translate(0, 0) scale(0.05) rotate(var(--qr-tilt, 0deg));
+        filter: blur(3px);
+    }
+    /* still a ball, only just clear of the pad — a short beat, not a pause */
+    16% {
+        opacity: 1;
+        transform: translate(
+                calc(var(--qr-dx, 0px) * 0.2),
+                calc(var(--qr-dy, 0px) * 0.2)
+            )
+            scale(0.2) rotate(calc(var(--qr-tilt, 0deg) * 0.6));
+        filter: blur(1.4px);
+    }
+    /* full size by ~58%: the growth has to land while the particles are still
+       flying, or it reads as lagging behind them */
+    58% {
+        opacity: 1;
+        transform: translate(
+                calc(var(--qr-dx, 0px) * 1.03),
+                calc(var(--qr-dy, 0px) * 1.03)
+            )
+            scale(1.05) rotate(0deg);
+        filter: blur(0);
+    }
+    to {
+        opacity: 1;
+        transform: translate(var(--qr-dx, 0px), var(--qr-dy, 0px)) scale(1) rotate(0deg);
+        filter: blur(0);
+    }
+}
+
+@keyframes contact-flash {
+    from {
+        opacity: 0.85;
+        transform: scale(0.25);
+    }
+    to {
+        opacity: 0;
+        transform: scale(2.4);
+    }
+}
+
+.contact-stage__qr {
+    padding: 12px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* sized off the stage, so the code always fits the space the pad had */
+.contact-stage__qr img {
+    display: block;
+    width: clamp(150px, min(46vw, 22vh), 258px);
+    height: auto;
+    image-rendering: pixelated;
+}
+
+
+/* --- close + foot ------------------------------------------------------- */
+.contact-stage__close {
+    position: absolute;
+    top: clamp(1rem, 2.4vw, 2rem);
+    right: clamp(1rem, 2.4vw, 2rem);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #f4f0e8;
+    color: #0b0b0d;
+    font-size: 0.9rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.contact-stage__close:hover {
+    background: #0b0b0d;
+    color: #f4f0e8;
+    transform: rotate(90deg);
+}
+
+.contact-stage__close:focus-visible {
+    outline: 2px solid #f4f0e8;
+    outline-offset: 3px;
+}
+
+.contact-stage__foot {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(0.9rem, 2.4vh, 1.6rem);
+    transform: translateX(-50%);
+    margin: 0;
+    font-size: 0.6rem;
+    letter-spacing: 0.16em;
+    color: rgba(244, 240, 232, 0.34);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .contact-stage__sling {
+        width: 86vw;
+        height: 38vh;
+    }
+
+    .contact-stage__foot {
+        font-size: 0.54rem;
+        letter-spacing: 0.08em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-stage,
+    .contact-stage__lead,
+    .contact-stage__sling,
+    .contact-stage__hint,
+    .contact-stage__card {
+        animation-duration: 0.01s;
+    }
+
+    .contact-stage__close:hover {
+        transform: none;
+    }
+}

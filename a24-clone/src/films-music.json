@@ -1,0 +1,310 @@
+[
+  {
+    "title": "Conversation",
+    "artist": "The Silent League",
+    "album": "The Orchestra, Sadly, Has Refused",
+    "duration": "03:32",
+    "slug": "conversation",
+    "audio": "assets/films-music/conversation.mp3",
+    "cover": "assets/films-music/conversation.jpg",
+    "notes": [],
+    "reading": {
+      "sections": [
+        {
+          "title": "在钢琴与鼓点间漫游的松弛感",
+          "body": "整首歌被钢⁠琴包围，配以轻松的鼓⁠点，一开口就让人放松下来；中⁠提⁠琴、键盘与人⁠声交织，让室内流行的编制既有层次，又不失亲密。",
+          "stars": 4.5
+        },
+        {
+          "title": "一场关于照片与关系易碎的闲谈",
+          "body": "歌里唱「只是漫不经心的闲谈，关于向你索要一张照片」，像一段日常又暧昧的对话；最清醒的一句是「但每个人都知道，轻易分开更容易」，让轻松的表面滑向惋惜。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "The Silent League 是来自纽约布鲁克林的室内流行乐队，由前 Mercury Rev 成员 Justin Russo 创立。这首歌收录于首张专⁠辑《The Orchestra, Sadly, Has Refused》，2004年3月23日发行，以温柔的男声与钢⁠琴底色打动了许多听众。"
+    }
+  },
+  {
+    "title": "Where Did The Party Go",
+    "artist": "Fall Out Boy",
+    "album": "Save Rock And Roll",
+    "duration": "04:03",
+    "slug": "where-did-the-party-go",
+    "audio": "assets/films-music/where-did-the-party-go.mp3",
+    "cover": "assets/films-music/where-did-the-party-go.jpg",
+    "notes": [],
+    "coverSource": "042b31f816459efd3918cce7c02664ef.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "沉寂四年后的回归与呐喊",
+          "body": "这首歌诞生于乐队结束休整、正式回归的节点，与专⁠辑同名曲一起撑起一次极具野心的复出；专⁠辑名是一句口号，曲名则用追问把狂欢后的空虚摆上台面。",
+          "stars": 4
+        },
+        {
+          "title": "一百二十拍里的狂欢浓度",
+          "body": "全曲建立在F⁠大⁠调之上，速度约每⁠分⁠钟120拍，是典型的快节⁠奏流行摇滚；旋⁠律明亮、鼓⁠点密集，热闹的编⁠曲与「派对去哪儿了」的追问形成微妙错位。",
+          "stars": 4
+        }
+      ],
+      "detail": "《Where Did The Party Go》是美国摇滚乐队 Fall Out Boy 的作品，收录于2013年4月12日发行的第五张录音室专⁠辑《Save Rock And Roll》，由乐队成员共同创作。乐队来自芝加哥，由主唱帕特里克·斯特普、吉⁠他手乔·特洛曼、贝斯手彼特·温兹与鼓手安迪·赫里组成。"
+    }
+  },
+  {
+    "title": "Flightless Bird, American Mouth",
+    "artist": "Iron & Wine",
+    "album": "The Shepherd's Dog",
+    "duration": "04:02",
+    "slug": "flightless-bird-american-mouth",
+    "audio": "assets/films-music/flightless-bird-american-mouth.mp3",
+    "cover": "assets/films-music/flightless-bird-american-mouth.jpg",
+    "cropDisc": true,
+    "notes": [],
+    "coverSource": "2a9326082efbc0c0f64edb1eec67ab3d.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "田园诗人写下的忧郁意象",
+          "body": "Samuel Beam 常被称作美国田园诗人；歌名直译「折翼之鸟，美国之口」，既是自嘲，也藏着对自由的期许，整首歌被听成忧伤的美国梦挽歌。",
+          "stars": 5
+        },
+        {
+          "title": "因暮光之城焕发新生",
+          "body": "歌曲原非商业大作，却因被《暮光之城》选入结尾舞会而走红；相拥轻舞的那一幕配着它的人⁠声成为经典，续集里还有一版《Wedding Version》。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "Iron & Wine 是 Samuel Beam 的独立民谣计划，词曲创作由他一人包办。《Flightless Bird, American Mouth》发行于2007年9月25日，收录在专⁠辑《The Shepherd's Dog》中。它安静温暖，浪漫、抒情与淡淡悲伤交织，轻盈配器配上低语般的唱腔，很适合夕阳散步、深夜独处或婚礼。"
+    }
+  },
+  {
+    "title": "It Takes a Lot to Know a Man",
+    "artist": "Damien Rice",
+    "album": "My Favourite Faded Fantasy",
+    "duration": "09:32",
+    "slug": "it-takes-a-lot-to-know-a-man",
+    "audio": "assets/films-music/it-takes-a-lot-to-know-a-man.mp3",
+    "cover": "assets/films-music/it-takes-a-lot-to-know-a-man.jpg",
+    "notes": [],
+    "coverSource": "0743a5f38c5a44648e16cdcac0085991.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "久别之后的回归之作",
+          "body": "它是 Damien Rice 沉寂多年后最长的一首；早年组过 Juniper，因合约问题离开，辗转托斯卡纳与都柏林，靠一张自制 Demo 重新出发。",
+          "stars": 5
+        },
+        {
+          "title": "用对立意象拼出人的复杂",
+          "body": "歌词反复吟唱读懂一个人有多难：男人身上并存战士与智者，也藏着愤怒的小男孩；女人的一侧是蜜蜂和它的刺，另一侧是长着翅膀的小女孩。",
+          "stars": 5
+        }
+      ],
+      "detail": "《It Takes a Lot to Know a Man》由爱尔兰民谣歌手 Damien Rice 包揽词曲并演唱，2014年11月3日随专⁠辑《My Favourite Faded Fantasy》发行。它落在C⁠小⁠调、每⁠分⁠钟75拍，钢⁠琴与人⁠声之间留出大量呼吸的缝隙，情绪不靠堆叠而靠停顿，适合在放松的时刻从头听到尾。"
+    }
+  },
+  {
+    "title": "All alright",
+    "artist": "Sigur Rós",
+    "album": "Með suð í eyrum við spilum endalaust",
+    "duration": "06:17",
+    "slug": "all-alright",
+    "audio": "assets/films-music/all-alright.mp3",
+    "cover": "assets/films-music/all-alright.jpg",
+    "notes": [],
+    "reading": {
+      "sections": [
+        {
+          "title": "冰岛地貌写成的声场",
+          "body": "Jónsi 用大提琴弓摩擦吉⁠他琴弦，音色失去明确的起止边缘，像冰岛的雾贴着地面流动；全曲建立在D⁠大⁠调与约每⁠分⁠钟六十五拍上。",
+          "stars": 4.5
+        },
+        {
+          "title": "不落一字也说得尽温柔",
+          "body": "Jónsi 以冰岛语和自创的非语义音素吟唱，让嗓音本身承担语义；层叠与留白并置，最终留下的是一种近乎停滞的安宁。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《All Alright》是冰岛后⁠摇乐队 Sigur Rós 于2008年6月23日发行的作品，收录在专⁠辑《Með suð í eyrum við spilum endalaust》中，由乐队四位成员共同谱写。它不讲述具体事件，只把冰岛自然里难以言明的灵性还原成一段可被听见的气压。"
+    }
+  },
+  {
+    "title": "Stockholmsvy",
+    "artist": "Hannes, Waterbaby",
+    "album": "Stockholmsvy",
+    "duration": "02:41",
+    "slug": "stockholmsvy",
+    "audio": "assets/films-music/stockholmsvy.mp3",
+    "cover": "assets/films-music/stockholmsvy.jpg",
+    "notes": [],
+    "coverSource": "e66dbd0d35840c1e1ae4e50f9c4699f2.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "城市记忆凝成的歌曲",
+          "body": "两人把身处斯德哥尔摩的体验写进旋⁠律；歌词在 westside 与 Stockholmsvy 之间对位，地理位置成了记忆与矛盾交叠的象征。",
+          "stars": 4
+        },
+        {
+          "title": "化敌为爱的坦诚告白",
+          "body": "「Made a lover of an enemy」写出关系从亲密走向对峙；开篇反复强调坦诚，试图在破碎的关系里重新确认自我。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Stockholmsvy》由瑞典音乐人 Hannes 与 Waterbaby 联袂演唱，Marcus White 参与作曲，2022年4月29日发行，收录于同名专⁠辑。它被 Netflix 剧集《青春王室》第二季选为插曲，冷冽又温柔的北欧独⁠立⁠流⁠行气质，恰好贴合剧中少年们的情感拉扯。"
+    }
+  },
+  {
+    "title": "The Little Mess You Made",
+    "artist": "The Favors, FINNEAS, Ashe",
+    "album": "The Dream",
+    "duration": "03:21",
+    "slug": "the-little-mess-you-made",
+    "audio": "assets/films-music/the-little-mess-you-made.mp3",
+    "cover": "assets/films-music/the-little-mess-you-made.png",
+    "notes": [],
+    "reading": {
+      "sections": [
+        {
+          "title": "恋人之间的“小麻烦”",
+          "body": "歌名里的“小麻烦”带着一点嗔怪。听两个人把这句话唱出来，像是拌嘴之后谁也没走远，回头还想听听对方怎么说。"
+        },
+        {
+          "title": "让摩擦落在轻盈的节拍上",
+          "body": "节奏轻快地往前走，Ashe 的声音却在句尾留了一点迟疑。旋律越轻，越能听清亲密关系里那些同时存在的情绪：有点委屈，也还有眷恋。"
+        }
+      ],
+      "detail": "继 2021 年合作《Till Forever Falls Apart》后，FINNEAS 和 Ashe 以 The Favors 的名字再度携手。两人共同写下《The Little Mess You Made》，由 FINNEAS 制作。单曲于 2025 年 6 月 6 日发行，收录于专辑《The Dream》。"
+    }
+  },
+  {
+    "title": "Post Humorous",
+    "artist": "Gus Dapperton",
+    "album": "Post Humorous",
+    "duration": "04:39",
+    "slug": "post-humorous",
+    "audio": "assets/films-music/post-humorous.mp3",
+    "cover": "assets/films-music/post-humorous.jpg",
+    "notes": [],
+    "coverSource": "f1ee3861bb314bd4248af2b6dc9eb3d7.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "用原声吉他和跳跃和弦铺出明亮底色",
+          "body": "全曲为D⁠大⁠调，每⁠分⁠钟120拍，原声吉⁠他让整首歌轻快又略带粗糙；主⁠歌在1645与4156间切换，副⁠歌落到456，听感从游移走向舒展。",
+          "stars": 4.5
+        },
+        {
+          "title": "从西瓜头少年到纽约独立唱作人",
+          "body": "他本名 Brendan Rice，标志是绿色西瓜头与黑色眼线；2015年起在 SoundCloud 与 YouTube 发作品，养分里有 King Krule。",
+          "stars": 4
+        }
+      ],
+      "detail": "美国纽约唱作人 Gus Dapperton 本名 Brendan Rice，2020年7月1日发行《Post Humorous》，收录于同名专⁠辑，词曲均由他一人完成。歌名把 posthumous 与 humorous 并置，像在严肃与玩笑之间留出暧昧空间。他还为剧集《13 Reasons Why》写下《Of Lacking Spectacle》，被收入电视原声带。"
+    }
+  },
+  {
+    "title": "Radio Wave",
+    "artist": "By The Coast",
+    "album": "Radio Wave",
+    "duration": "04:24",
+    "slug": "radio-wave",
+    "audio": "assets/films-music/radio-wave.mp3",
+    "cover": "assets/films-music/radio-wave.jpg",
+    "notes": [],
+    "coverSource": "f7919706998d51d3bee6bfae61f287f2.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "以波频命名的独立流行小品",
+          "body": "《Radio Wave》与同名专⁠辑同步推出，是 By The Coast 辨识度颇高的一首；编⁠曲倚重不插电乐器，旋⁠律清晰易记，约每⁠分⁠钟89拍。",
+          "stars": 4
+        },
+        {
+          "title": "浪漫与抒情交织的情绪底色",
+          "body": "和⁠声与节⁠奏传递温和的积极情绪，甜度克制，像深夜电台里的低声呢喃；情绪以平静为主，副⁠歌简单却耐听，几遍之后自会回响。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "《Radio Wave》由独立音乐人 By The Coast 于2021年4月23日发行，收录于同名专⁠辑，以英语演唱，风格归入独⁠立⁠流⁠行，代表作还有《Always》。它轻盈的配器不会盖过谈话声，适合午后小坐，也适合把音量调低独自听完。"
+    }
+  },
+  {
+    "title": "在我成为井井有条的大人之前",
+    "artist": "郭采洁",
+    "album": "在我成为井井有条的大人之前",
+    "duration": "03:35",
+    "slug": "jing-jing-you-tiao",
+    "audio": "assets/films-music/jing-jing-you-tiao.mp3",
+    "cover": "assets/films-music/jing-jing-you-tiao.jpg",
+    "notes": [],
+    "coverSource": "647545b52c3d979e9960f40bf21d3e0c.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "深夜偶遇催生的一次合作",
+          "body": "郭采洁在深夜听见阿肆自弹自唱这首原创曲，被撼动着迷，久久不愿离去；她决定与草莓救星、康士坦的变化球吉⁠他手 ARNY 再度携手，共同完成这首作品的编⁠曲。",
+          "stars": 4.5
+        },
+        {
+          "title": "一把吉他托起笨重的长大",
+          "body": "歌曲以降⁠B⁠大⁠调写成，速度八十七，编⁠曲几乎只留一把原声吉⁠他，温柔而包容；主⁠歌与副⁠歌以反复的固定和⁠弦铺陈，踩出的是一步一步执着而笨重的成长。",
+          "stars": 5
+        }
+      ],
+      "detail": "《在我成为井井有条的大人之前》由郭采洁演唱，阿肆包揽词曲，2019年12月25日随同名专⁠辑发行，也是她出道十二年的生日单曲。歌名本身就是一道温柔的前提：在成为井井有条的大人之前，不必急着哭，也不必急着回头望。"
+    }
+  },
+  {
+    "title": "Peoples",
+    "artist": "Cheers Elephant",
+    "album": "Like Wind Blows Fire",
+    "duration": "03:19",
+    "slug": "peoples",
+    "audio": "assets/films-music/peoples.mp3",
+    "cover": "assets/films-music/peoples.jpg",
+    "notes": [],
+    "coverSource": "e0265d99401773f7f94438aa7d407866.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "复古舞曲包裹的青春气息",
+          "body": "乐队常在另类摇滚与梦幻流行的边界游走，一听就有辨识度；这首歌带着60年代舞曲的惬意旋⁠律，欢快、甜蜜而浪漫，像能看见当年的城市街头。",
+          "stars": 5
+        },
+        {
+          "title": "反复咏唱的爱与自由宣言",
+          "body": "歌词反复唱「某一天我们将会爱上一个人」，以近乎祈祷的重复把人际羁绊推向前台；「远离枯燥的日常，用光给我照亮另一条道路」又直白宣告对自由的坚持。",
+          "stars": 4.5
+        }
+      ],
+      "detail": "Cheers Elephant 是一支美国独立摇滚乐队，2012年5月8日推出单曲《Peoples》，收录于专⁠辑《Like Wind Blows Fire》，由乐队作曲。歌曲弥漫浪漫又抒情的气息，也充满少年般的欢快，鲜明的节⁠奏让它格外适合驾车途中播放。"
+    }
+  },
+  {
+    "title": "Broken Brights",
+    "artist": "Angus Stone",
+    "album": "Broken Brights",
+    "duration": "04:12",
+    "slug": "broken-brights",
+    "audio": "assets/films-music/broken-brights.mp3",
+    "cover": "assets/films-music/broken-brights.jpg",
+    "notes": [],
+    "coverSource": "32033b586ca520f23ecb99a9e6baf7bd.jpg",
+    "reading": {
+      "sections": [
+        {
+          "title": "原声吉他铺开的降G大调静谧空间",
+          "body": "歌曲以原声吉⁠他为核心，调式落在降⁠G⁠大⁠调，音色温暖而朴素；每⁠分⁠钟八十拍的速度让旋⁠律不慌不忙，整体安静克制，适合独处时慢慢听。",
+          "stars": 4.5
+        },
+        {
+          "title": "同名专辑与澳大利亚唱作人的独立底色",
+          "body": "Angus Stone 是澳大利亚的民间唱作人，也担任制⁠作⁠人与工程师；这首收在2012年的同名专⁠辑里，保留民谣的质朴，又带独⁠立⁠流⁠行的松弛。",
+          "stars": 4
+        }
+      ],
+      "detail": "Angus Stone 是澳大利亚民间创作歌手、唱片制⁠作⁠人与工程师，2012年7月16日推出同名专⁠辑《Broken Brights》，由 Discograph 发行，这首歌曲由他本人作曲。作品没有过度修饰，把民谣的质朴与独⁠立⁠流⁠行的松弛感放在一起。"
+    }
+  }
+]

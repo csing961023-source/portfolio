@@ -1,0 +1,215 @@
+@font-face {
+    font-family: 'Ignition';
+    src: url('/lottery-case/michroma.ttf') format('truetype');
+    font-display: swap;
+}
+
+/* Keep the shared three-column stage, including its mobile stacking and progress ring. */
+.project-stage--centered:has(.lottery-case) {
+    --font-display: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --accent: #ffb76e;
+    --muted: #b7b7bc;
+    color-scheme: dark;
+}
+.project-stage--centered:has(.lottery-case) .project-stage__card { background: #101012; }
+.project-stage--centered:has(.lottery-case) :is(.project-stage__title, .project-stage__ring, .case-delivery p, .case-details p) { color: #f6f6f8; }
+.project-stage--centered:has(.lottery-case) :is(.case-delivery h3, .case-details h3) { color: var(--muted); }
+.project-stage--centered:has(.lottery-case) .project-stage__ring-track { stroke: #828286; }
+.project-stage--centered:has(.lottery-case) .project-stage__year { color: #eee; background: #28282a; }
+.project-stage--centered:has(.lottery-case) .project-stage__link { color: #eee; border-color: #777; }
+@media (min-width: 861px) and (max-width: 1480px) {
+    .project-stage--centered:has(.lottery-case) .project-stage__meta { flex-direction: column-reverse; align-items: flex-start; }
+}
+.project-stage--centered:has(.lottery-case) .case-details { border-color: #313135; }
+@media (min-width: 900px) {
+    .project-stage--centered:has(.lottery-case) .case-details p { white-space: pre-line; }
+}
+.project-stage--centered:has(.lottery-case) .project-stage__close { background: #eee; color: #161617; }
+.project-stage--centered .project-stage__viewer:has(.lottery-case) {
+    background: #040405;
+    border-color: #2c2c2e;
+    container-type: size;
+}
+.project-stage__scroll:has(.lottery-case):focus-visible { outline: 1px solid var(--accent); outline-offset: -2px; }
+
+.lottery-case {
+    --surface: #101012;
+    --edge: clamp(20px, 7cqi, 86px);
+    width: 100%;
+    min-width: 0;
+    color: #f3f3f4;
+    font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.lottery-case ::selection { background: #ffbe85; color: #171210; }
+.lottery-case :is(button, video):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lottery-case img, .lottery-case video { display: block; width: 100%; height: auto; }
+.lottery-case :is(h3, h4, p, ol, ul) { margin: 0; }
+.lottery-case :is(ol, ul) { list-style: none; padding: 0; }
+.lottery-spread { padding: clamp(56px, 11cqi, 118px) var(--edge); }
+.lottery-spread h3 {
+    font-size: clamp(26px, 5.6cqi, 56px);
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    line-height: 1.22;
+}
+.lottery-spread p { max-width: 29em; margin-top: 1rem; color: var(--muted); font-size: clamp(14px, 1.9cqi, 18px); line-height: 1.65; }
+.lottery-spread h4 { font-size: 0.94rem; margin-bottom: 12px; font-weight: 500; }
+
+
+.lottery-wordmark { display: block; text-align: center; font: 400 8.4cqi/1.35 Ignition, sans-serif; letter-spacing: 0.24em; text-indent: 0.24em; }
+.lottery-motion header { display: flex; align-items: baseline; justify-content: space-between; margin: 8cqi 0 1em; }
+.lottery-motion h4 { margin: 0; }
+.lottery-motion header span { color: var(--accent); }
+.lottery-motion ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65cqi; }
+.lottery-motion li { border-top: 1px solid #67676b; color: var(--muted); font: 0.76rem/2.6 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+
+
+.lottery-interface { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 6cqi; }
+.lottery-interface h3 { font-size: clamp(24px, 5.2cqi, 56px); }
+.lottery-case .lottery-banner { margin-top: 4cqi; }
+.lottery-banner figcaption { margin-bottom: 8px; }
+.lottery-live { width: min(100%, 300px); justify-self: center; }
+.lottery-live video { aspect-ratio: 720 / 1566; }
+
+.lottery-guide, .lottery-results, .lottery-process, .lottery-feedback { background: var(--surface); }
+.lottery-guide { padding-block: 8cqi 4cqi; }
+.lottery-guide__map {
+    display: grid;
+    grid-template-columns: 50% 46%;
+    gap: 0 4%;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+    margin-top: 6cqi;
+}
+.lottery-guide__map svg { grid-area: 1 / 1 / 4 / 2; display: block; width: 100%; }
+.lottery-guide__map path { fill: none; stroke: var(--accent); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.lottery-guide__map circle { fill: var(--accent); stroke: #161617; stroke-width: 3; }
+.lottery-guide h4, .lottery-process h4 { color: #fff; margin: 0; font-size: clamp(16px, 3cqi, 28px); }
+.lottery-guide p, .lottery-process p { margin-top: .45em; line-height: 1.55; text-wrap: balance; }
+.lottery-process p span { white-space: nowrap; }
+.lottery-hud > div { margin-top: 1em; position: relative; aspect-ratio: 680 / 180; overflow: hidden; }
+.lottery-hud img { position: absolute; max-width: none; width: 110.294%; left: -5.147%; top: -224.44%; }
+.lottery-motion p { max-width: none; margin-top: 1.2em; }
+
+.lottery-results__lead {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 7cqi;
+    align-items: center;
+}
+.lottery-results__lead { grid-template-rows: auto auto; }
+.lottery-results__lead header { align-self: end; }
+.lottery-results__overlay {
+    isolation: isolate;
+    display: grid;
+    grid-area: 1 / 1 / 3 / 2;
+    width: min(100%, 336px);
+    justify-self: center;
+}
+.lottery-results__overlay > * { grid-area: 1 / 1; }
+.lottery-results__overlay > img:first-child { filter: brightness(0.24); }
+.lottery-results__overlay > img:last-child { width: 84%; place-self: center; z-index: 1; }
+.lottery-deck { align-self: start; min-width: 0; }
+.lottery-tickets { display: grid; place-items: center; padding: 8cqi 0 6cqi; }
+.lottery-tickets > div {
+    position: relative;
+    overflow: hidden;
+    grid-area: 1 / 1;
+    width: 69%;
+    aspect-ratio: 414 / 178;
+    border-radius: 5% / 11%;
+    transform: translateX(calc(var(--side) * 19%)) rotate(calc(var(--side) * 13deg));
+    box-shadow: 0 12px 22px #0007;
+}
+.lottery-tickets > div:last-child { transform: translateY(-16%); z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .lottery-tickets > div { transition: transform 320ms ease-out; }
+}
+.lottery-tickets img {
+    position: absolute;
+    width: 131.884%;
+    max-width: none;
+    left: -16.184%;
+    top: var(--ticket-top);
+}
+.lottery-deck__controls { display: flex; justify-content: space-between; align-items: center; text-align: center; font-size: clamp(13px, 2cqi, 18px); }
+.lottery-deck__controls small { display: block; margin-top: 4px; color: var(--muted); font: 12px/1.4 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; }
+.lottery-deck__controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #757577;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+}
+.lottery-deck__controls button:hover { color: var(--accent); border-color: currentColor; }
+.lottery-deck__controls svg { width: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+.lottery-results__lead { padding-bottom: 6cqi; }
+.lottery-case figure { margin: 0; }
+.lottery-case figcaption { margin-top: 14px; font-size: clamp(12px, 1.8cqi, 16px); line-height: 1.55; color: var(--muted); }
+.lottery-process {
+    --model: min(21cqi, 21cqh, 216px);
+    display: grid;
+    grid-template-columns: var(--model) 1fr var(--model);
+    grid-template-rows: auto 1fr 1fr;
+    align-items: center;
+    gap: 3cqi 4cqi;
+    padding-block: min(6cqi, 5cqh);
+}
+.lottery-process h3 { grid-column: 1 / -1; margin-bottom: 3cqi; }
+.lottery-process figure { display: contents; }
+.lottery-process figure > img { grid-area: 2 / 1 / 4 / 2; align-self: start; transform: rotate(-5deg); }
+.lottery-process figcaption { position: relative; grid-column: 2; margin: 0; }
+.lottery-process figcaption::before {
+    content: "";
+    position: absolute;
+    top: 1em;
+    height: 1px;
+    background: var(--accent);
+    width: 5cqi;
+    right: calc(100% + 1.4cqi);
+}
+.lottery-process figure:last-child figcaption { margin-left: 5cqi; }
+.lottery-process figure:last-child figcaption::before { left: calc(100% + 1cqi); right: auto; }
+.lottery-draft {
+    grid-area: 2 / 3 / 4 / 4;
+    align-self: end;
+    margin-top: min(8cqi, 8cqh);
+    transform: rotate(4deg);
+    background: var(--surface);
+}
+.lottery-draft img { width: 90%; mix-blend-mode: lighten; }
+.lottery-draft svg { display: block; width: 100%; }
+.lottery-feedback dl {
+    margin: 6cqi 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2cqi;
+}
+.lottery-feedback dt { font-size: clamp(12px, 2.2cqi, 18px); }
+.lottery-feedback dd { margin: 6px 0 0; font: clamp(26px, 6cqi, 56px)/1.3 Ignition, sans-serif; color: var(--accent); }
+.lottery-feedback dd span { margin-left: 0.45em; font: 400 clamp(12px, 1.9cqi, 16px)/1.4 'PingFang SC', 'Microsoft YaHei', sans-serif; white-space: nowrap; }
+.lottery-feedback figure { max-width: 1005px; }
+@container (max-width: 536px) {
+    .lottery-interface, .lottery-results__lead { grid-template-columns: 1fr; gap: 32px; }
+    .lottery-guide__map p, .lottery-process p { font-size: 13px; line-height: 1.45; }
+    .lottery-guide__map h4 { font-size: 15px; }
+    .lottery-process { --model: min(31cqi, 16cqh); grid-template-columns: var(--model) 1fr var(--model); gap: 3cqh 6cqi; }
+    .lottery-process figure > img { grid-area: 2 / 1; }
+    .lottery-process figure:first-of-type figcaption { grid-area: 2 / 2 / 3 / 4; }
+    .lottery-process figure:last-child figcaption { margin: 0; grid-area: 3 / 1 / 4 / 3; }
+    .lottery-draft { grid-area: 3 / 3; margin: 0; }
+    .lottery-results__lead { gap: 20px; }
+    .lottery-results__overlay, .lottery-deck { grid-area: auto; width: min(100%, 310px); justify-self: center; }
+    .lottery-results__overlay > img:first-child { height: 0; min-height: 100%; object-fit: cover; }
+    .lottery-tickets { display: none; }
+    .lottery-feedback dd span { display: block; margin: 5px 0 0; }
+}
+@container (max-width: 695px) {
+    .lottery-hud > div { display: none; }
+}

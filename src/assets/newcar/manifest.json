@@ -1,0 +1,548 @@
+{
+  "project": "新车海报",
+  "generatedFrom": "E:/BaiduNetdiskDownload/新车海报/新建文件夹",
+  "card": {
+    "width": 900,
+    "height": 1200,
+    "aspect": 0.75
+  },
+  "atlas": {
+    "file": "atlas/atlas.webp",
+    "width": 4096,
+    "height": 2732,
+    "cell": [
+      512,
+      683
+    ],
+    "cols": 8,
+    "rows": 4,
+    "kb": 2317
+  },
+  "atlasHD": {
+    "file": "atlas/atlas-hd.webp",
+    "width": 5120,
+    "height": 3412,
+    "cell": [
+      640,
+      853
+    ],
+    "cols": 8,
+    "rows": 4,
+    "kb": 3668
+  },
+  "totalKb": 7378,
+  "items": [
+    {
+      "index": 1,
+      "source": "豹5 1.png",
+      "car": "豹5 1",
+      "rgb": [
+        102,
+        108,
+        92
+      ],
+      "luminance": 105.5,
+      "detail": 17.18,
+      "kb": 245,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 2,
+      "source": "比亚迪海狮06.png",
+      "car": "比亚迪海狮06",
+      "rgb": [
+        120,
+        126,
+        125
+      ],
+      "luminance": 124.4,
+      "detail": 13.63,
+      "kb": 149,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 3,
+      "source": "别克GL8.png",
+      "car": "别克GL8",
+      "rgb": [
+        165,
+        136,
+        100
+      ],
+      "luminance": 139.9,
+      "detail": 10.17,
+      "kb": 138,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 4,
+      "source": "传祺m8.png",
+      "car": "传祺m8",
+      "rgb": [
+        143,
+        128,
+        108
+      ],
+      "luminance": 129.5,
+      "detail": 13.83,
+      "kb": 189,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 5,
+      "source": "大众途岳.png",
+      "car": "大众途岳",
+      "rgb": [
+        134,
+        145,
+        137
+      ],
+      "luminance": 141.9,
+      "detail": 9.82,
+      "kb": 122,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 6,
+      "source": "方程豹 钛7 1.png",
+      "car": "方程豹 钛7 1",
+      "rgb": [
+        115,
+        105,
+        89
+      ],
+      "luminance": 106.3,
+      "detail": 15.06,
+      "kb": 210,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 7,
+      "source": "丰田卡罗拉锐放.png",
+      "car": "丰田卡罗拉锐放",
+      "rgb": [
+        124,
+        127,
+        116
+      ],
+      "luminance": 125.7,
+      "detail": 11.77,
+      "kb": 146,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 8,
+      "source": "吉利星愿.jpg",
+      "car": "吉利星愿",
+      "rgb": [
+        129,
+        133,
+        104
+      ],
+      "luminance": 130.3,
+      "detail": 18.24,
+      "kb": 211,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 9,
+      "source": "吉利银河星舰7.png",
+      "car": "吉利银河星舰7",
+      "rgb": [
+        118,
+        121,
+        99
+      ],
+      "luminance": 118.7,
+      "detail": 12.55,
+      "kb": 148,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 10,
+      "source": "吉利银河E5.png",
+      "car": "吉利银河E5",
+      "rgb": [
+        72,
+        80,
+        85
+      ],
+      "luminance": 78.7,
+      "detail": 12.15,
+      "kb": 116,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 11,
+      "source": "吉利银河v900.png",
+      "car": "吉利银河v900",
+      "rgb": [
+        140,
+        99,
+        67
+      ],
+      "luminance": 105.3,
+      "detail": 14.08,
+      "kb": 223,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 12,
+      "source": "捷途旅行者.png",
+      "car": "捷途旅行者",
+      "rgb": [
+        66,
+        69,
+        88
+      ],
+      "luminance": 69.6,
+      "detail": 11.71,
+      "kb": 162,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 13,
+      "source": "岚图泰山X8.png",
+      "car": "岚图泰山X8",
+      "rgb": [
+        128,
+        136,
+        142
+      ],
+      "luminance": 134.8,
+      "detail": 8.67,
+      "kb": 124,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 14,
+      "source": "零跑C10.png",
+      "car": "零跑C10",
+      "rgb": [
+        116,
+        115,
+        95
+      ],
+      "luminance": 114.1,
+      "detail": 18.58,
+      "kb": 167,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 15,
+      "source": "帕萨特.png",
+      "car": "帕萨特",
+      "rgb": [
+        121,
+        104,
+        77
+      ],
+      "luminance": 105.5,
+      "detail": 14.55,
+      "kb": 144,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 16,
+      "source": "瑞虎9X.png",
+      "car": "瑞虎9X",
+      "rgb": [
+        113,
+        113,
+        79
+      ],
+      "luminance": 110.8,
+      "detail": 16.58,
+      "kb": 226,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 17,
+      "source": "深蓝G318.png",
+      "car": "深蓝G318",
+      "rgb": [
+        128,
+        128,
+        111
+      ],
+      "luminance": 126.8,
+      "detail": 14.32,
+      "kb": 174,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 18,
+      "source": "深蓝S07.png",
+      "car": "深蓝S07",
+      "rgb": [
+        94,
+        72,
+        73
+      ],
+      "luminance": 76.9,
+      "detail": 15.19,
+      "kb": 201,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 19,
+      "source": "坦克300 4.png",
+      "car": "坦克300 4",
+      "rgb": [
+        157,
+        110,
+        69
+      ],
+      "luminance": 117.2,
+      "detail": 9.52,
+      "kb": 156,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 20,
+      "source": "特斯拉Model Y L.png",
+      "car": "特斯拉Model Y L",
+      "rgb": [
+        117,
+        129,
+        134
+      ],
+      "luminance": 127,
+      "detail": 9.91,
+      "kb": 103,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 21,
+      "source": "途观LPro.png",
+      "car": "途观LPro",
+      "rgb": [
+        148,
+        153,
+        149
+      ],
+      "luminance": 151.5,
+      "detail": 11.07,
+      "kb": 121,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 22,
+      "source": "蔚来ES8.png",
+      "car": "蔚来ES8",
+      "rgb": [
+        95,
+        105,
+        93
+      ],
+      "luminance": 102,
+      "detail": 15.28,
+      "kb": 197,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 23,
+      "source": "问界M6.png",
+      "car": "问界M6",
+      "rgb": [
+        127,
+        133,
+        127
+      ],
+      "luminance": 131.7,
+      "detail": 11.9,
+      "kb": 134,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 24,
+      "source": "问界M7.png",
+      "car": "问界M7",
+      "rgb": [
+        108,
+        116,
+        118
+      ],
+      "luminance": 114.2,
+      "detail": 10.46,
+      "kb": 136,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 25,
+      "source": "问界M8.png",
+      "car": "问界M8",
+      "rgb": [
+        80,
+        93,
+        116
+      ],
+      "luminance": 91.9,
+      "detail": 14.61,
+      "kb": 142,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 26,
+      "source": "小鹏G7.png",
+      "car": "小鹏G7",
+      "rgb": [
+        97,
+        98,
+        128
+      ],
+      "luminance": 100.2,
+      "detail": 9.43,
+      "kb": 120,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 27,
+      "source": "小鹏P7+.png",
+      "car": "小鹏P7+",
+      "rgb": [
+        96,
+        97,
+        108
+      ],
+      "luminance": 97.6,
+      "detail": 14.67,
+      "kb": 134,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 28,
+      "source": "影豹.png",
+      "car": "影豹",
+      "rgb": [
+        82,
+        83,
+        70
+      ],
+      "luminance": 81.8,
+      "detail": 12.48,
+      "kb": 142,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 29,
+      "source": "智己LS6.png",
+      "car": "智己LS6",
+      "rgb": [
+        127,
+        134,
+        136
+      ],
+      "luminance": 132.4,
+      "detail": 11.36,
+      "kb": 112,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 30,
+      "source": "纵横.png",
+      "car": "纵横",
+      "rgb": [
+        116,
+        106,
+        101
+      ],
+      "luminance": 107.7,
+      "detail": 12.02,
+      "kb": 166,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 31,
+      "source": "su7 2.png",
+      "car": "su7 2",
+      "rgb": [
+        121,
+        128,
+        131
+      ],
+      "luminance": 126.7,
+      "detail": 10.9,
+      "kb": 139,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    },
+    {
+      "index": 32,
+      "source": "YU7 2.png",
+      "car": "YU7 2",
+      "rgb": [
+        111,
+        113,
+        97
+      ],
+      "luminance": 111.2,
+      "detail": 12.72,
+      "kb": 164,
+      "region": "",
+      "desc": "",
+      "tag": ""
+    }
+  ]
+}

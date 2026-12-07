@@ -1,0 +1,4 @@
+/* GradualBlur (react-bits) — the overlay must never eat scroll gestures. */
+.gradual-blur {
+  pointer-events: none;
+}

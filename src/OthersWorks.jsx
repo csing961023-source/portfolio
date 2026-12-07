@@ -1,0 +1,73 @@
+import { useCallback, useRef, useState } from 'react';
+import AccordionGallery from './AccordionGallery';
+import DesignIntroModal from './DesignIntroModal';
+import { chapterTitles } from './chapter-titles';
+import FoldText from './FoldText';
+import LotteryCase from './LotteryCase';
+import ParkingGameCase from './ParkingGameCase';
+import lotteryCover from './assets/screen3/others.jpg';
+import parkingCover from './assets/screen3/parking-cover.jpg';
+import './OthersWorks.css';
+
+// Both entries open the shared project stage (`centeredSheet`): the case sheet
+// fills the middle column, the brief stays in the left rail, 项目介绍 in the right.
+// The cover and the project name are the whole entry — no extra affordance copy.
+const projects = [{
+    label: '积分抽奖界面换新',
+    image: lotteryCover,
+    centeredSheet: true,
+    introContent: LotteryCase,
+    award: '活动页 · 胶囊入口 · 抽奖动效 · 弹窗',
+    introHeading: '设计说明',
+    desc: '后视镜下的橙色香片，是租客对一嗨的品牌记忆点。抽奖时，香片变成了奖券。\n\n滚动的中奖消息借用了汽车抬头显示（HUD）的形式，浮在挡风玻璃上。\n\n积分与奖品仅供演示。',
+    year: '2026',
+}, {
+    label: '泊车游戏',
+    image: parkingCover,
+    centeredSheet: true,
+    introContent: ParkingGameCase,
+    award: '主视觉 · 八关场景 · 游戏界面 · 角色反馈',
+    introHeading: '设计说明',
+    desc: '在一嗨的泊车游戏里，玩家要在限时内避开障碍，按指定朝向停进车位。\n\n八关换车也换路。俯视视角和固定在两侧的按键，让玩家把注意力留给路况。嗨小兔从道闸旁一路陪到过关。',
+    year: '2026',
+}];
+
+const galleryItems = projects.map(({ label, image }) => ({ label, image, compactLabel: label }));
+
+export default function OthersWorks() {
+    const [openIndex, setOpenIndex] = useState(null);
+    const openerRef = useRef(null);
+    const open = useCallback((index, control) => {
+        openerRef.current = control;
+        setOpenIndex(index);
+    }, []);
+
+    const close = useCallback(() => {
+        setOpenIndex(null);
+        requestAnimationFrame(() => openerRef.current?.focus({ preventScroll: true }));
+    }, []);
+
+    const step = useCallback((delta) => {
+        setOpenIndex((current) => (current === null
+            ? current
+            : (current + delta + projects.length) % projects.length));
+    }, []);
+
+    return (
+        <div className="others-works">
+            <h2 className="others-works__title" id="others-title">
+                <FoldText text={chapterTitles.miscellaneous} trigger="scroll" fontSize="inherit"
+                    fontWeight={700} color="inherit" stagger={0.032} />
+            </h2>
+            <div className="others-works__gallery" data-moment="project-accordion">
+                <AccordionGallery items={galleryItems} onActivate={open} ariaLabel="其他项目"
+                    defaultIndex={1} expandRatio={0.68} mediaAspect={0.75} gap={8} radius={11}
+                    parallax={0} tilt={0} grayscale={false} showLabels={false}
+                    accentColor="#343832" imageLoading="lazy" />
+            </div>
+            {openIndex !== null && (
+                <DesignIntroModal items={projects} index={openIndex} onClose={close} onStep={step} />
+            )}
+        </div>
+    );
+}

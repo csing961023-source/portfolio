@@ -1,0 +1,59 @@
+.project-stage--centered:has(.season-posters) {
+    --font-display: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+.project-stage--centered .project-stage__viewer:has(.season-posters) { container-type: size; }
+@media (min-width: 861px) {
+    .project-stage--centered:has(.season-posters) .case-details p { white-space: pre-line; }
+}
+.season-posters {
+    width: 100%;
+    min-width: 0;
+    color: #18243a;
+    font-family: var(--font-display);
+    background: linear-gradient(#d7e6f4 4%, #f6e5d5 21%, #f2ddb9 34%, #e6edcf 49%, #d1deea 64%, #dfd7ef 77%, #f6f4ed 89%);
+}
+.season-posters figure {
+    --print: min(60cqi, 62cqh, 710px);
+    display: grid;
+    align-items: center;
+    justify-content: center;
+    grid-template-columns: var(--print) 23%;
+    gap: 6%;
+    margin: 0;
+    padding: min(8cqi, 8cqh) 0;
+}
+.season-posters figure:nth-child(even) { grid-template-columns: 23% var(--print); }
+.season-posters figure:nth-child(even) figcaption { grid-area: 1 / 1; }
+.season-posters img {
+    width: 100%;
+    display: block;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: contain;
+    box-shadow: 0 14px 34px -18px #15243b60;
+}
+.season-posters h3 { font: 700 clamp(22px, 4.7cqi, 46px)/1.25 var(--font-display); margin: 0; }
+.season-posters p { margin: 0.85em 0 0; color: #354355; font-size: clamp(14px, 1.9cqi, 18px); line-height: 1.7; text-wrap: pretty; }
+.season-posters__switch { display: flex; gap: 12px; margin-top: 1em; }
+.season-posters__switch button { background: none; border: none; border-bottom: 2px solid transparent; font: 500 14px var(--font-display); color: #354355; padding: 0; min-height: 42px; cursor: pointer; }
+.season-posters__switch button[aria-pressed="true"] { border-color: currentColor; color: #17243a; font-weight: 700; }
+.season-posters__switch button:focus-visible { outline: 2px solid #17243a; outline-offset: 3px; }
+.season-process { padding: 9cqi 5cqi 11cqi; }
+.season-process .season-posters__switch { margin: 3cqi 0; gap: 4cqi; }
+.season-versions { display: grid; grid-template-columns: repeat(3,1fr); gap: 2cqi; }
+.season-versions svg { display: block; width: 100%; overflow: hidden; }
+.season-versions img { box-shadow: none; }
+.season-versions h4 { margin: 1em 0 0; font-size: clamp(16px,2.5cqi,24px); }
+.season-versions p { margin-top: .4em; font-size: clamp(13px,1.75cqi,17px); }
+@container (max-width: 560px) {
+    .season-posters figure, .season-posters figure:nth-child(even) {
+        grid-template-columns: min(87%, 63cqh);
+        gap: 20px;
+    }
+    .season-posters figure:nth-child(even) figcaption { grid-area: auto; }
+    .season-posters p { margin-top: .45em; }
+    .season-posters__switch { margin: 0; }
+    .season-versions { grid-template-columns: 1fr; gap: 5cqi; }
+    .season-versions > div { display: grid; grid-template-columns: 46% 48%; gap: 6%; align-items: center; }
+    .season-versions h4 { margin: 0; }
+}
