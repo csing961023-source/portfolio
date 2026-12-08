@@ -1,0 +1,11 @@
+.reader-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
+.reader-ink path { fill: none; stroke: var(--ink); stroke-width: 1.65px; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .6px .55px #fff3d9); }
+.reader-ink:not([data-visible=true]) { visibility: hidden; }
+.reader-ink__line { stroke-dasharray: 1; }
+.reader-ink[data-visible=true] .reader-ink__line { animation: reader-draw .64s cubic-bezier(.3,.15,.3,1) .12s backwards; }
+.reader-ink[data-visible=true] .reader-ink__tip { animation: reader-tip .12s ease-out .69s backwards; }
+@keyframes reader-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes reader-tip { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .reader-ink[data-visible=true] path { animation: none; }
+}

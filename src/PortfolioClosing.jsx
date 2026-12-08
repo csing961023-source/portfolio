@@ -85,21 +85,33 @@ export default function PortfolioClosing() {
     const root = useRef(null);
     useEffect(() => {
         if (canJumpFromDirectory()) return;
+        const footerControl = root.current.querySelector('.closing-base a');
+        const events = new AbortController();
         const observer = new IntersectionObserver(([entry]) => {
             if (entry.intersectionRatio < .95 || document.hidden) return;
             unlockDirectory();
             observer.disconnect();
         }, { threshold: .95 });
-        const footerControl = root.current.querySelector('.closing-base a');
-        observer.observe(footerControl);
+        // Scroll restoration and direct anchors can start at the footer.
+        // Arm the observer when the visitor starts navigating above it.
+        function startObserving(event) {
+            if (event.type === 'keydown' && !['Tab', 'ArrowDown', 'PageDown', 'End', ' '].includes(event.key)) return;
+            if (footerControl.getBoundingClientRect().bottom <= window.innerHeight) return;
+            events.abort();
+            observer.observe(footerControl);
+        }
+        for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+            window.addEventListener(name, startObserving, { passive: true, signal: events.signal });
+        }
         const checkOnReturn = () => {
-            if (!document.hidden && !canJumpFromDirectory()) {
+            if (!document.hidden && events.signal.aborted && !canJumpFromDirectory()) {
                 observer.unobserve(footerControl);
                 observer.observe(footerControl);
             }
         };
         document.addEventListener('visibilitychange', checkOnReturn);
         return () => {
+            events.abort();
             observer.disconnect();
             document.removeEventListener('visibilitychange', checkOnReturn);
         };

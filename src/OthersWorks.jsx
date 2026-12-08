@@ -5,11 +5,13 @@ import { chapterTitles } from './chapter-titles';
 import FoldText from './FoldText';
 import LotteryCase from './LotteryCase';
 import ParkingGameCase from './ParkingGameCase';
+import PremiumCarCase, { PremiumCarHighlights, premiumCarViewLabels } from './PremiumCarCase';
+import premiumCarCover from './assets/screen8/premium-car/cover.webp';
 import lotteryCover from './assets/screen3/others.jpg';
 import parkingCover from './assets/screen3/parking-cover.jpg';
 import './OthersWorks.css';
 
-// Both entries open the shared project stage (`centeredSheet`): the case sheet
+// Entries open the shared project stage (`centeredSheet`): the case sheet
 // fills the middle column, the brief stays in the left rail, 项目介绍 in the right.
 // The cover and the project name are the whole entry — no extra affordance copy.
 const projects = [{
@@ -30,6 +32,16 @@ const projects = [{
     introHeading: '设计说明',
     desc: '在一嗨的泊车游戏里，玩家要在限时内避开障碍，按指定朝向停进车位。\n\n八关换车也换路。俯视视角和固定在两侧的按键，让玩家把注意力留给路况。嗨小兔从道闸旁一路陪到过关。',
     year: '2026',
+}, {
+    label: '高端车详情图',
+    image: premiumCarCover,
+    centeredSheet: true,
+    introContent: PremiumCarCase,
+    viewLabels: premiumCarViewLabels,
+    finalHighlights: PremiumCarHighlights,
+    award: '奥迪 A7L 车型详情长图',
+    introHeading: '设计说明',
+    desc: '终稿以山间公路上的奥迪 A7L 正面开场，从整车轮廓逐步移向车灯、座舱与行李厢。\n\n摄影素材收录摄影师拍摄的六张棚拍原片。',
 }];
 
 const galleryItems = projects.map(({ label, image }) => ({ label, image, compactLabel: label }));

@@ -1,3 +1,5 @@
+import InkMark from './InkMark';
+import ArticleCarStage from './ArticleCarStage';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import poster from './assets/screen7/godfather-part-ii.jpg';
 import motif from './assets/screen7/godfather-motif.png';
@@ -11,54 +13,6 @@ function References() {
     <figure><div><img src={motif} width="611" height="491" alt="提线手改绘成嗨小兔的手套" /></div>
       <figcaption>嗨小兔手套改绘</figcaption></figure>
   </div>;
-}
-
-function InkMark({ scroller, index, panel, anchor, expanded }) {
-  const svg = useRef(null);
-  const stroke = useRef(null);
-  const tip = useRef(null);
-
-  useLayoutEffect(() => {
-    const reader = scroller.current;
-    const root = svg.current.parentElement;
-    const picture = reader.children[index];
-    function position() {
-      const box = root.getBoundingClientRect();
-      const image = picture.getBoundingClientRect();
-      const viewport = reader.getBoundingClientRect();
-      const label = anchor.current.getBoundingClientRect();
-      const targetY = image.top + image.height * panel.point[1];
-      const targetX = image.left + image.width * panel.point[0];
-      svg.current.dataset.visible = String(targetY > viewport.top + 6 && targetY < viewport.bottom - 8);
-      svg.current.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-      const x = targetX - box.left;
-      const y = targetY - box.top;
-      const compact = window.matchMedia('(max-width: 860px)').matches;
-      const startX = compact ? Math.min(x + 50, viewport.right - box.left - 5) : label.left - box.left - 8;
-      const startY = compact ? Math.min(y + 41, viewport.bottom - box.top - 4) : label.top - box.top + 16;
-      const span = startX - x;
-      const bend = compact ? 12 : Math.min(62, span * .18);
-      const cx = x + span * .23;
-      const cy = y + bend;
-      stroke.current.setAttribute('d', `M${startX} ${startY} C${startX-span*.32} ${startY+bend*.65} ${cx} ${cy} ${x} ${y}`);
-      tip.current.setAttribute('transform', `translate(${x} ${y}) rotate(${Math.atan2(cy-y,cx-x)*180/Math.PI})`);
-    }
-    const observer = new ResizeObserver(position);
-    [root, reader, picture, anchor.current].forEach(el => observer.observe(el));
-    root.addEventListener('scroll', position, { capture: true, passive: true });
-    root.addEventListener('animationend', position);
-    position();
-    return () => {
-      observer.disconnect();
-      root.removeEventListener('scroll', position, true);
-      root.removeEventListener('animationend', position);
-    };
-  }, [index, panel, expanded, scroller, anchor]);
-
-  return <svg className="reader-ink" aria-hidden="true" ref={svg}>
-    <path ref={stroke} className="reader-ink__line" pathLength="1" />
-    <path ref={tip} className="reader-ink__tip" d="M9 -3.6 Q4 -1.8 0 0 Q4.3 1.6 8 4" />
-  </svg>;
 }
 
 export default function ArticleCase({ item, scrollerRef, onNextProject }) {
@@ -117,7 +71,8 @@ export default function ArticleCase({ item, scrollerRef, onNextProject }) {
           onClick={() => jump(i)}>{c.label}</button>)}</nav>
     </aside>
     <div className="reader-scroll" ref={scrollerRef} role="region" aria-label={item.label+'完整推文'} tabIndex={0}>
-      {panels.map(p => <img key={p.image} src={p.image} alt={p.title} width="750" height={p.height} loading="lazy" />)}
+      {panels.map(p => p.cars ? <ArticleCarStage key={p.image} panel={p} /> :
+        <img key={p.image} src={p.image} alt={p.title} width="750" height={p.height} loading="lazy" />)}
     </div>
     <aside className="reader-right">
       <div className="reader-note">

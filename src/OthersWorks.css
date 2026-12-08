@@ -54,7 +54,67 @@
     backdrop-filter: none;
 }
 
+.premium-car { position: relative; }
+.premium-car img { display: block; width: 100%; height: auto; }
+.premium-car img + img { margin-top: 4px; }
+.case-details .premium-car__caption {
+    margin: clamp(12px, 5vh, 56px) 0 0;
+    font: 400 clamp(17px, 1.4vw, 23px)/1.55 KaiTi, var(--font-display);
+    color: #433a31;
+}
+.premium-car__caption span { display: inline-block; transform: rotate(-2deg); }
+.case-details .reader-ink { --ink: #453b32; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .premium-car__caption span { animation: car-note-write .62s ease-out backwards; }
+    .case-details .reader-ink[data-visible=true] .reader-ink__line {
+        animation-duration: .86s;
+        animation-delay: .35s;
+    }
+    .case-details .reader-ink[data-visible=true] .reader-ink__tip { animation-delay: 1.14s; }
+}
+@keyframes car-note-write {
+    from { opacity: 0; clip-path: inset(0 100% 0 0); translate: -4px 3px; }
+    to { opacity: 1; clip-path: inset(-4px); translate: 0; }
+}
 @media (max-width: 860px) {
+    .case-details:has(.premium-car__caption) { display: flex; gap: 6px; }
+    .case-details .premium-car__caption { order: -1; margin: 0; font-size: 16px; }
+}
+.case-view-picker {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-self: flex-start;
+    gap: 6px;
+    width: min(100%, 164px);
+    margin-top: 22px;
+}
+.case-view-picker button {
+    min-height: 34px;
+    padding: 4px;
+    border: 1px solid #c7c2ba;
+    border-radius: 5px;
+    background: transparent;
+    color: #625d57;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+.case-view-picker button:hover { border-color: #847c73; }
+.case-view-picker button[aria-pressed="true"] {
+    border-color: #544e47;
+    color: #322d29;
+    font-weight: 600;
+}
+.case-view-picker button:focus-visible { outline: 2px solid #544e47; outline-offset: 2px; }
+
+@media (max-width: 860px) {
+    .case-view-picker {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        width: min(100%, 288px);
+        margin-top: 8px;
+        gap: 4px;
+    }
+    .case-view-picker button { padding-inline: 1px; font-size: 12px; }
     .others-works {
         grid-template-rows: auto auto;
         align-content: center;
@@ -71,7 +131,7 @@
     .others-works__gallery { container-type: inline-size; }
     /* In the shared vertical layout the expanded cover takes 68% of the height. */
     .others-works__gallery .accordion-gallery {
-        height: calc(100cqw / 0.75 / 0.68 + var(--ag-gap)) !important;
+        height: calc(100cqw / 0.75 / 0.68 + 2 * var(--ag-gap)) !important;
         max-height: none;
     }
     .others-works__gallery .ag-panel { min-height: 0; }

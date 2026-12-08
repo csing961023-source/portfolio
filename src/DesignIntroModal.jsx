@@ -40,6 +40,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
   const item = items[index];
   const CaseStudy = item.caseStudy;
   const IntroContent = item.introContent;
+  const FinalHighlights = item.finalHighlights;
   const introSheets = Array.isArray(item.intro) ? item.intro : [item.intro];
   const hasNeighbors = items.length > 1;
   const prev = items[(index - 1 + items.length) % items.length];
@@ -49,6 +50,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
   const scrollerRef = useRef(null);
   const ringRef = useRef(null);
   const [closing, setClosing] = useState(false);
+  const [viewIndex, setViewIndex] = useState(0);
   const exitTimer = useRef(null);
 
   // Play the exit animation, then let the parent unmount us.
@@ -119,6 +121,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
 
   // Every work starts at the top of its sheet.
   useEffect(() => {
+    setViewIndex(0);
     scrollerRef.current?.scrollTo({ top: 0 });
   }, [index]);
 
@@ -222,6 +225,20 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
               {item.designIntro && <div className="project-stage__notes"><p className="project-stage__note-label">设计介绍</p><p className="project-stage__note-text">{item.designIntro}</p></div>}
               {item.designNote && <div className="project-stage__notes"><p className="project-stage__note-label">设计说明</p><p className="project-stage__note-text">{item.designNote}</p></div>}
 
+              {item.viewLabels && (
+                <div className="case-view-picker" role="group" aria-label="作品视图">
+                  {item.viewLabels.map((label, i) => (
+                    <button key={label} type="button" aria-pressed={viewIndex === i}
+                      onClick={() => {
+                        setViewIndex(i);
+                        scrollerRef.current?.scrollTo({ top: 0 });
+                      }}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+
               <div className="project-stage__meta">
                 {hasNeighbors && (
                   <button
@@ -262,7 +279,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
                 stepping stays available via the peeks, the ↗ button and ←/→ */}
             <div className="project-stage__viewer">
               <div className="project-stage__scroll" ref={scrollerRef} tabIndex={item.centeredSheet ? 0 : undefined}>
-                {IntroContent ? <IntroContent /> : introSheets.map((sheet, sheetIndex) => (
+                {IntroContent ? <IntroContent viewIndex={viewIndex} /> : introSheets.map((sheet, sheetIndex) => (
                   <img
                     key={`${sheet}-${sheetIndex}`}
                     className="project-stage__sheet"
@@ -282,6 +299,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
             {item.centeredSheet && (
               <aside className="case-details" aria-label="项目信息">
                 <div className="project-stage__intro"><h3>{item.introHeading || '项目介绍'}</h3><p>{item.desc}</p></div>
+                {FinalHighlights && viewIndex === 0 && <FinalHighlights scrollerRef={scrollerRef} />}
 
                 <ProjectFloat compact key={item.label} config={item.folderFloat} />
               </aside>

@@ -81,17 +81,9 @@
 .reader-next { align-self: end; min-height: 44px; margin-top: auto; padding-top: 12px; font-size: .81rem !important; }
 .reader-next:hover, .reader-left nav button:hover { text-decoration: underline; text-underline-offset: 4px; }
 .reader-expand, .reader-mobile-intro { display: none; }
-.reader-ink { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; }
-.reader-ink path { fill: none; stroke: var(--ink); stroke-width: 1.65px; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 .6px .55px #fff3d9); }
-.reader-ink:not([data-visible=true]) { visibility: hidden; }
-.reader-ink__line { stroke-dasharray: 1; }
-.reader-ink[data-visible=true] .reader-ink__line { animation: reader-draw .64s cubic-bezier(.3,.15,.3,1) .12s backwards; }
-.reader-ink[data-visible=true] .reader-ink__tip { animation: reader-tip .12s ease-out .69s backwards; }
 .article-reader :focus-visible { outline: 2px solid #785137; outline-offset: -2px; }
 @keyframes reader-title { from { opacity: 0; transform: translateY(.35em); clip-path: inset(0 0 90%); } to { opacity: 1; transform: none; clip-path: inset(0); } }
 @keyframes reader-text { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes reader-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes reader-tip { from { opacity: 0; } to { opacity: 1; } }
 
 @media(max-width:860px) {
   .project-stage--articles .project-stage__card { inset: 1vh 2vw; border-radius: 13px; }
