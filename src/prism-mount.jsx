@@ -537,7 +537,7 @@ const instationWorks = [
         caseStudy: ChongyangCase,
         caseStudyClassName: "project-stage--editorial cy-case",
         centeredSheet: true,
-        label: "重阳节",
+        label: "一嗨租车 · 节日与开学季",
         alt: "一嗨租车重阳节，两位长辈在山路旁赏秋",
     },
     {

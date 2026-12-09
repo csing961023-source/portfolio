@@ -104,3 +104,59 @@
   .cy-thumbs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; }
   .cy-thumbs button { flex-direction: column; padding: 5px 0; font-size: .72rem; text-align: center; }
 }
+
+.cy-case [data-campaign="school"] { --chapter-accent: #176195; }
+.cy-case [data-campaign="qixi"] { --chapter-accent: #994759; }
+.cy-season {
+  background: #faf8f2;
+  border-top: 1px solid var(--yao-rule);
+  padding: clamp(40px, 6cqi, 76px) clamp(20px, 6cqi, 80px);
+}
+.cy-season > * { max-width: 960px; margin-inline: auto; }
+.cy-season-intro {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 43%);
+  align-items: center;
+  gap: 8%;
+  padding: 2cqi 5% clamp(40px, 7cqi, 84px) 0;
+}
+.cy-season-intro h3 { color: var(--chapter-accent); font-size: clamp(24px, 3.4cqi, 40px); line-height: 1.35; }
+.cy-season-intro .cy-overline { color: var(--chapter-accent); }
+.cy-season[data-campaign="qixi"] .cy-season-intro figure { width: 76%; justify-self: center; }
+.cy-season figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #d5cec4;
+}
+.cy-season figcaption i { font-family: Georgia, serif; white-space: nowrap; }
+.cy-season-spread { border-top: 1px solid var(--yao-rule); padding-block: clamp(24px, 3cqi, 40px) clamp(40px, 6cqi, 72px); }
+.cy-season-spread h4 { font-size: clamp(19px, 2.4cqi, 28px); margin-bottom: clamp(28px, 4cqi, 52px); }
+.cy-season-formats {
+  display: grid;
+  grid-template-columns: 27% 21% 28%;
+  justify-content: space-between;
+  align-items: start;
+}
+.cy-season-share { margin-top: clamp(40px, 9cqi, 108px); }
+.cy-season-samples { display: grid; gap: clamp(40px, 6cqi, 76px); margin-top: clamp(90px, 20cqi, 240px); }
+.cy-season-launch {
+  display: grid;
+  grid-template-columns: minmax(0, 232px) minmax(0, 192px);
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 8%;
+}
+@container yao (max-width: 620px) {
+  .cy-season-intro { grid-template-columns: 1fr; gap: 28px; padding-right: 0; }
+  .cy-season-intro figure { width: 80%; justify-self: end; }
+  .cy-season[data-campaign="qixi"] .cy-season-intro figure { width: 62%; justify-self: end; }
+  .cy-season-formats { grid-template-columns: 44% 43%; grid-template-rows: auto 1fr; row-gap: 32px; }
+  .cy-season-formats > figure { grid-row: 1 / 3; }
+  .cy-season-share { width: 90%; margin-top: 20px; }
+  .cy-season-samples { grid-column: 2; margin: 0; gap: 28px; }
+  .cy-season-launch { grid-template-columns: 43% 35%; }
+}

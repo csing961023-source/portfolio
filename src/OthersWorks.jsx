@@ -6,6 +6,8 @@ import FoldText from './FoldText';
 import LotteryCase from './LotteryCase';
 import ParkingGameCase from './ParkingGameCase';
 import PremiumCarCase, { PremiumCarHighlights, premiumCarViewLabels } from './PremiumCarCase';
+import SocialBrandCase from './SocialBrandCase';
+import socialBrandCover from './assets/screen8/social-brand/cover.webp';
 import premiumCarCover from './assets/screen8/premium-car/cover.webp';
 import lotteryCover from './assets/screen3/others.jpg';
 import parkingCover from './assets/screen3/parking-cover.jpg';
@@ -42,6 +44,15 @@ const projects = [{
     award: '奥迪 A7L 车型详情长图',
     introHeading: '设计说明',
     desc: '终稿以山间公路上的奥迪 A7L 正面开场，从整车轮廓逐步移向车灯、座舱与行李厢。\n\n摄影素材收录摄影师拍摄的六张棚拍原片。',
+}, {
+    label: '社媒品专背景',
+    image: socialBrandCover,
+    centeredSheet: true,
+    introContent: SocialBrandCase,
+    award: '微博、抖音、小红书品专背景与横幅',
+    introHeading: '设计说明',
+    desc: '绿色山坡托住车身，「出行选一嗨」的白色手写字与橙色优惠标签落在左侧。\n\n从微博方形背景到小红书搜索横幅，山景随版位裁切，标题与车身始终分列两侧。',
+    year: '2026',
 }];
 
 const galleryItems = projects.map(({ label, image }) => ({ label, image, compactLabel: label }));
@@ -71,7 +82,8 @@ export default function OthersWorks() {
                 <FoldText text={chapterTitles.miscellaneous} trigger="scroll" fontSize="inherit"
                     fontWeight={700} color="inherit" stagger={0.032} />
             </h2>
-            <div className="others-works__gallery" data-moment="project-accordion">
+            <div className="others-works__gallery" data-moment="project-accordion"
+                style={{ '--gallery-gaps': galleryItems.length - 1 }}>
                 <AccordionGallery items={galleryItems} onActivate={open} ariaLabel="其他项目"
                     defaultIndex={1} expandRatio={0.68} mediaAspect={0.75} gap={8} radius={11}
                     parallax={0} tilt={0} grayscale={false} showLabels={false}

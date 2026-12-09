@@ -6,11 +6,52 @@ const assets = import.meta.glob('./assets/screen5/chongyang/*.webp', { eager: tr
 const src = (id) => assets[`./assets/screen5/chongyang/${id}.webp`];
 
 const chapters = [
-  { id: 'cy-art', title: '秋游主视觉', short: '主视觉', delivery: '场景原画 · 活动主视觉', summary: '两位长辈并肩看山，一枝向日葵点出陪伴的主题。身旁的车、车顶的野餐篮与保温杯交代了他们的来路。', channels: '活动主视觉、小红书封面' },
-  { id: 'cy-page', title: '领券活动页', short: '活动页', delivery: '异地还车 · 活动页原稿', summary: '异地还车券下方，一群毛毡大雁结伴南飞。雁群沿用主视觉的材质，也呼应了这张券的行程方向。', channels: '站内活动页' },
-  { id: 'cy-media', title: '站内与分享', short: '投放位', delivery: '8 张投放图', summary: '竖幅把标题叠在天空中，车和人物落在下半幅。横幅将文字移到左侧，留出右侧的山路和车辆。', channels: '开屏、弹窗、小程序、H5、福利会场、胶囊位及分享入口' },
-  { id: 'cy-posters', title: '小红书图组', short: '小红书', delivery: '4 张海报 · 3∶4', summary: '封面以秋游场景引入活动。翻到内页，嗨老兔、飞雁和券面依次引出长辈优惠、异地还车与分享规则。', channels: '小红书' },
+  { id: 'chongyang', title: '重阳节', short: '重阳', delivery: '秋游主视觉 · 领券活动', summary: '从长辈并肩赏秋，到雁群结伴南飞，毛毡质感把出游场景和异地还车优惠串在一起。', channels: '活动页、开屏、弹窗、分享图、小红书等' },
+  { id: 'school', title: '开学季', short: '开学季', delivery: '高校大学生专属券包', summary: '绿色车身融入草地，蓝天给标题留出空间。缩到分享卡片和横幅时，456 元券包仍是画面中最大的数字。', channels: '活动页、H5、小程序、分享图、胶囊位',
+    headline: '开学券包免费领', hero: ['landscape', '场景原画', 2912, 1664], landingHeight: 3438,
+  },
+  { id: 'qixi', title: '七夕', short: '七夕', delivery: '七夕租车 · 限时优惠', summary: '云海中的桥托起车和恋人。竖幅沿桥塔展开云景，横幅把标题移到左侧，右侧保留桥上的相会。', channels: '活动页、开屏、弹窗、H5、小程序、微信及企微分享、胶囊位',
+    headline: '情定七夕，更在朝夕', hero: ['keyart', '企微分享图', 750, 750], landingHeight: 3342,
+  },
 ];
+
+const seasonalAssets = import.meta.glob('./assets/screen5/{school,qixi}/*.webp', { eager: true, import: 'default' });
+const focusFormats = [
+  ['h5', 'H5 焦点图', 750, 342],
+  ['mini', '小程序焦点图', 750, 310],
+  ['capsule', '胶囊位', 704, 158],
+];
+
+function SeasonalFeature({ chapter }) {
+  const { id, title, headline, hero, landingHeight } = chapter;
+  function artwork([file, label, width, height]) {
+    return <figure key={file}>
+      <img src={seasonalAssets[`./assets/screen5/${id}/${file}.webp`]} width={width} height={height} alt={title + label} loading="lazy" decoding="async" />
+      <figcaption><span>{label}</span><i>{width} × {height}</i></figcaption>
+    </figure>;
+  }
+  return <section className="cy-season" data-campaign={id} aria-labelledby={id + '-title'}>
+    <header className="cy-season-intro">
+      <div><p className="cy-overline">一嗨租车 · {title}</p><h3 id={id + '-title'}>{headline}</h3></div>
+      {artwork(hero)}
+    </header>
+    <section className="cy-season-spread">
+      <h4>活动页与投放素材</h4>
+      <div className="cy-season-formats">
+        {artwork(['landing', '完整活动页', 750, landingHeight])}
+        <div className="cy-season-share">{artwork(['share', '活动分享图', 500, 400])}</div>
+        <div className="cy-season-samples">{focusFormats.map(artwork)}</div>
+      </div>
+    </section>
+    {id === 'qixi' && <section className="cy-season-spread">
+      <h4>开屏与弹窗</h4>
+      <div className="cy-season-launch">
+        {artwork(['splash', 'App 开屏', 1170, 2532])}
+        {artwork(['popup', '领券弹窗', 546, 722])}
+      </div>
+    </section>}
+  </section>;
+}
 
 const posters = [
   ['poster', '活动封面'], ['coupons', '长辈专属优惠'], ['return', '异地还车券'], ['rules', '体验分享规则'],
@@ -116,8 +157,11 @@ function Social() {
 }
 
 export default function ChongyangCase(props) {
-  return <EditorialCase {...props} chapters={chapters} brand="重阳节" subtitle="一嗨租车 · 2025" title="重阳节">
-    {() => <><Opening /><Landing /><Formats /><Social /></>}
+  return <EditorialCase {...props} chapters={chapters} brand="一嗨租车" subtitle="节日与开学季" title="一嗨租车 · 节日与开学季">
+    {() => <>
+      <section aria-label="重阳节"><Opening /><Landing /><Formats /><Social /></section>
+      {chapters.slice(1).map(chapter => <SeasonalFeature key={chapter.id} chapter={chapter} />)}
+    </>}
   </EditorialCase>;
 }
 

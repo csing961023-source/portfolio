@@ -55,6 +55,22 @@
 }
 
 .premium-car { position: relative; }
+.social-brand { background: #faf8f2; }
+.social-brand picture { display: block; }
+.social-brand figure {
+    margin: 0 4.5%;
+    padding: 4% 0 7%;
+    border-top: 1px solid #d2cbc0;
+    display: grid;
+    grid-template-columns: 1fr 64%;
+    align-items: start;
+    gap: 5%;
+}
+.social-brand img, .social-brand video { display: block; width: 100%; height: auto; }
+.social-brand figcaption {
+    font: 400 clamp(19px, 1.7vw, 28px)/1.25 var(--font-display);
+    color: #382d27;
+}
 .premium-car img { display: block; width: 100%; height: auto; }
 .premium-car img + img { margin-top: 4px; }
 .case-details .premium-car__caption {
@@ -131,7 +147,7 @@
     .others-works__gallery { container-type: inline-size; }
     /* In the shared vertical layout the expanded cover takes 68% of the height. */
     .others-works__gallery .accordion-gallery {
-        height: calc(100cqw / 0.75 / 0.68 + 2 * var(--ag-gap)) !important;
+        height: calc(100cqw / 0.75 / 0.68 + var(--gallery-gaps) * var(--ag-gap)) !important;
         max-height: none;
     }
     .others-works__gallery .ag-panel { min-height: 0; }
