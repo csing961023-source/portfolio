@@ -2,6 +2,7 @@ import { useCallback, useRef, useState } from 'react';
 import PosterBrowser from './PosterBrowser';
 import DesignIntroModal from './DesignIntroModal';
 import ChannelCase from './ChannelCase';
+import { wandaProject } from './WandaCase';
 import { chapterTitles } from './chapter-titles';
 import FoldText from './FoldText';
 import { offstationWorks } from './offstation-projects';
@@ -12,10 +13,10 @@ const galleryItems = offstationWorks.map((item) => ({
     compactLabel: undefined,
     caseStudy: ChannelCase,
     caseStudyClassName: 'project-stage--offstation',
-}));
+})).concat(wandaProject);
 
 const collections = [
-    { title: '出行与会员权益', indices: [0, 1] },
+    { title: '出行与会员权益', indices: [0, 1, 6] },
     { title: '音乐平台', indices: [2, 5] },
     { title: '音频与视频', indices: [3, 4] },
 ];

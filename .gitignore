@@ -14,7 +14,12 @@ build/
 # QA 与侦察用的一次性脚本、截图目录
 qa-*/
 a24-recon/
-visual-review/
+visual-review/*
+!visual-review/package.json
+!visual-review/package-lock.json
+!visual-review/playwright.config.js
+!visual-review/scenarios/
+!visual-review/README.md
 exports/
 previews/
 docs/
