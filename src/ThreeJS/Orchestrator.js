@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { observeSceneVisibility } from "../observeSceneVisibility.js";
 import Stats from "stats.js";
 
 import Debug from "./Utils/Debug.js";
@@ -50,7 +51,11 @@ export default class Orchestrator {
 
         // Setup the animation loop
         // Always define the animation loop with this method and not manually with requestAnimationFrame() for best compatibility.
-        this.renderer.instance.setAnimationLoop(this.animate.bind(this));
+        const animate = this.animate.bind(this);
+        this.stopObserving = observeSceneVisibility(this.canvas, visible => {
+            if (visible) this.clock.reset();
+            this.renderer.instance.setAnimationLoop(visible ? animate : null);
+        });
     }
 
     resize() {
@@ -77,6 +82,8 @@ export default class Orchestrator {
     }
 
     destroy() {
+        this.stopObserving();
+        this.renderer.instance.setAnimationLoop(null);
         this.clock.disconnect();
         this.clock.dispose();
         this.sizes.emitter.off("resize");

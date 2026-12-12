@@ -3,6 +3,7 @@
 // License: MIT + Commons Clause License Condition v1.0 (kept as-is from upstream)
 'use client';
 
+import { observeSceneVisibility } from "./observeSceneVisibility";
 import { type ElementType, useEffect, useRef, useState, createElement, useMemo, useCallback } from 'react';
 import { gsap } from 'gsap';
 import './TextType.css';
@@ -96,13 +97,18 @@ const TextType = ({
   useEffect(() => {
     if (showCursor && cursorRef.current) {
       gsap.set(cursorRef.current, { opacity: 1 });
-      gsap.to(cursorRef.current, {
+      const blink = gsap.to(cursorRef.current, {
         opacity: 0,
         duration: cursorBlinkDuration,
         repeat: -1,
         yoyo: true,
         ease: 'power2.inOut'
       });
+      const stop = observeSceneVisibility(cursorRef.current, (visible: boolean) => blink.paused(!visible));
+      return () => {
+        stop();
+        blink.kill();
+      };
     }
   }, [showCursor, cursorBlinkDuration]);
 

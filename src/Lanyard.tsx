@@ -47,6 +47,7 @@ const FRONT_UV_RECT = { x: 0, y: 0, w: 0.5, h: 0.755 };
 const BACK_UV_RECT = { x: 0.5, y: 0, w: 0.5, h: 0.757 };
 
 interface LanyardProps {
+  active?: boolean;
   position?: [number, number, number];
   gravity?: [number, number, number];
   fov?: number;
@@ -59,6 +60,7 @@ interface LanyardProps {
 }
 
 export default function Lanyard({
+  active = true,
   position = [0, 0, 30],
   gravity = [0, -40, 0],
   fov = 20,
@@ -85,6 +87,7 @@ export default function Lanyard({
   return (
     <div className="lanyard-wrapper">
       <Canvas
+        frameloop={active ? "always" : "never"}
         camera={{ position, fov }}
         dpr={[1, isMobile ? 1.5 : 2]}
         gl={{ alpha: transparent }}

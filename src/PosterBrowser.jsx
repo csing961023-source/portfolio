@@ -172,7 +172,7 @@ export default function PosterBrowser({
                     <AccordionGallery items={items} activeIndex={active} onActiveChange={setActive}
                         expandRatio={expandRatio} duration={0.55} gap={6} radius={9} parallax={0} tilt={0}
                         showLabels={false} mediaAspect={0.75} onActivate={open}
-                        imageLoading={chapter === '海报设计' ? 'eager' : 'lazy'}
+                        imageLoading="lazy"
                         ariaLabel={chapter + '项目'} />
                 </div>
             )}

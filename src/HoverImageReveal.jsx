@@ -3,7 +3,7 @@
 // Source: Originkit (user-provided), converted TS → JSX.
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { canJumpFromDirectory, subscribeToDirectory } from "./directoryAccess";
 import {
   motion,
@@ -75,6 +75,16 @@ function OriginkitBaseHoverImageReveal({
   style,
 }) {
   const containerRef = useRef(null);
+  const [loadImages, setLoadImages] = useState(false);
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      setLoadImages(true);
+      observer.disconnect();
+    }, { rootMargin: "400px 0px" });
+    observer.observe(containerRef.current);
+    return () => observer.disconnect();
+  }, []);
   const unlocked = useSyncExternalStore(subscribeToDirectory, canJumpFromDirectory);
   const [hovered, setHovered] = useState(null);
 
@@ -173,7 +183,7 @@ function OriginkitBaseHoverImageReveal({
             >
               {src ? (
                 <img
-                  src={src}
+                  src={loadImages ? src : undefined}
                   alt={item.image?.alt || item.text || ""}
                   style={{
                     width: "100%",

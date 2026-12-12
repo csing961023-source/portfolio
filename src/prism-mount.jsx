@@ -2,7 +2,7 @@ import PosterBrowser from "./PosterBrowser";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import Prism from "./Prism";
-import Lanyard from "./Lanyard";
+import { observeSceneVisibility } from "./observeSceneVisibility";
 import { chapterTitles } from './chapter-titles';
 import FoldText from "./FoldText";
 import TextType from "./TextType";
@@ -77,11 +77,31 @@ import annualReportCover from "./assets/screen5/annual-report/social.webp";
 function Screen2() {
     const rootRef = useRef(null);
     const slotRef = useRef(null);
+    const [active, setActive] = useState(false);
+    const [visited, setVisited] = useState(false);
+    const [Lanyard, setLanyard] = useState(null);
     const [revealed, setRevealed] = useState(false);
+
+    useEffect(() => observeSceneVisibility(rootRef.current, visible => {
+        setActive(visible);
+        if (visible) setVisited(true);
+    }), []);
+
+    // Start fetching during the scroll, then animate the slot only once its module is ready.
+    useEffect(() => {
+        if (!active || Lanyard) return;
+        let cancelled = false;
+        import("./Lanyard")
+            .then(module => {
+                if (!cancelled) setLanyard(() => module.default);
+            })
+            .catch(error => console.error("Could not load the lanyard", error));
+        return () => { cancelled = true; };
+    }, [active, Lanyard]);
 
     useEffect(() => {
         const target = rootRef.current;
-        if (!target) return;
+        if (!target || revealed) return;
 
         // Primary trigger: root = a thin strip at the top of the viewport
         // (rootMargin shrinks the root's bottom by 99.5%). Fires when screen
@@ -116,7 +136,7 @@ function Screen2() {
             io.disconnect();
             window.removeEventListener("scroll", onScroll);
         };
-    }, []);
+    }, [revealed]);
 
     // Drop the card in from above the viewport once screen 2 is fully revealed.
     // Bulletproof approach: inline styles + forced reflow + safety timeout.
@@ -139,14 +159,15 @@ function Screen2() {
             el.style.transform = "translateY(0)";
         }, 1500);
         return () => clearTimeout(t);
-    }, [revealed]);
+    }, [Lanyard, revealed]);
 
     return (
         <div
             ref={rootRef}
             className="personal-intro"
         >
-            <Prism
+            {visited && <Prism
+                suspendWhenOffscreen
                 animationType="rotate"
                 timeScale={0.4}
                 height={3.6}
@@ -156,11 +177,12 @@ function Screen2() {
                 colorFrequency={0.75}
                 noise={0.05}
                 glow={0.4}
-            />
+            />}
             <div className="prism-veil" aria-hidden="true" />
-            {revealed && (
+            {Lanyard && revealed && (
                 <div className="lanyard-slot" ref={slotRef}>
                     <Lanyard
+                        active={active}
                         position={[0, 0, 20]}
                         gravity={[0, -40, 0]}
                         backImage={backPhoto}

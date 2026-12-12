@@ -1,6 +1,7 @@
 // Prism — generative 3D prism background (shader-based, ogl).
 // Source: DavidHDev/react-bits — https://github.com/DavidHDev/react-bits
 // License: MIT + Commons Clause License Condition v1.0 (kept as-is from upstream)
+import { observeSceneVisibility } from "./observeSceneVisibility";
 import React, { useEffect, useRef } from 'react';
 import { Renderer, Triangle, Program, Mesh } from 'ogl';
 import './Prism.css';
@@ -294,10 +295,11 @@ const Prism: React.FC<PrismProps> = ({
     };
 
     const NOISE_IS_ZERO = NOISE < 1e-6;
+    let canRender = !suspendWhenOffscreen;
     let raf = 0;
     const t0 = performance.now();
     const startRAF = () => {
-      if (raf) return;
+      if (!canRender || raf) return;
       raf = requestAnimationFrame(render);
     };
     const stopRAF = () => {
@@ -408,35 +410,23 @@ const Prism: React.FC<PrismProps> = ({
       }
     };
 
-    interface PrismContainer extends HTMLElement {
-      __prismIO?: IntersectionObserver;
-    }
-
-    if (suspendWhenOffscreen) {
-      const io = new IntersectionObserver(entries => {
-        const vis = entries.some(e => e.isIntersecting);
-        if (vis) startRAF();
-        else stopRAF();
-      });
-      io.observe(container);
-      startRAF();
-      (container as PrismContainer).__prismIO = io;
-    } else {
-      startRAF();
-    }
+    const stopObserving = suspendWhenOffscreen
+      ? observeSceneVisibility(container, (visible: boolean) => {
+          canRender = visible;
+          if (visible) startRAF();
+          else stopRAF();
+        })
+      : undefined;
+    if (!suspendWhenOffscreen) startRAF();
 
     return () => {
+      stopObserving?.();
       stopRAF();
       ro.disconnect();
       if (animationType === 'hover') {
         if (onPointerMove) window.removeEventListener('pointermove', onPointerMove as EventListener);
         window.removeEventListener('mouseleave', onLeave);
         window.removeEventListener('blur', onBlur);
-      }
-      if (suspendWhenOffscreen) {
-        const io = (container as PrismContainer).__prismIO as IntersectionObserver | undefined;
-        if (io) io.disconnect();
-        delete (container as PrismContainer).__prismIO;
       }
       if (gl.canvas.parentElement === container) container.removeChild(gl.canvas);
     };
