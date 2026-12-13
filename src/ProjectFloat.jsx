@@ -8,11 +8,6 @@
 //     would open the folder right before the tap toggles it shut again);
 //   • it shrinks a little on the stacked mobile layout, where the left column
 //     becomes the top of the card and the widget would otherwise eat the sheet.
-//
-// Size (user feedback, 2026-11-15: 「大小有些太大了」): the widget used to be
-// 196x144 on desktop — ~40% of the brief column's width and heavier than the
-// copy it sits under. It now reads as a footnote to the ring: 156x114 desktop,
-// 138x100 on the stacked layout, 124x90 in the 20% case-details column.
 import { useEffect, useState } from 'react';
 import FolderFloat from './FolderFloat';
 import './FolderFloat.css';
@@ -38,11 +33,12 @@ function useMedia(query) {
 
 export default function ProjectFloat({ config, compact = false }) {
   const hoverable = useMedia('(hover: hover) and (pointer: fine)');
-  const narrow = useMedia('(max-width: 860px)');
+  const narrow = useMedia('(max-width: 860px), (orientation: landscape) and (max-height: 520px) and (max-width: 1024px)');
   const items = config && Array.isArray(config.items) ? config.items : [];
 
   if (!items.length) return null;
   const poster = config.theme === 'poster';
+  const smallPoster = poster && narrow;
   const openHint = hoverable ? '悬停展开' : '点击展开';
 
   return (
@@ -51,11 +47,12 @@ export default function ProjectFloat({ config, compact = false }) {
         items={items}
         label={config.label || '设计关键词'}
         sublabel={poster ? openHint : `${items.length} 个关键词 · ${openHint}`}
+        openSublabel={smallPoster && !hoverable ? '点击收起' : undefined}
         trigger={hoverable ? 'hover' : 'click'}
         closeOnSelect={false}
-        width={compact ? 124 : narrow ? 138 : 156}
-        height={compact ? 90 : narrow ? 100 : 114}
-        radius={narrow ? 11 : 13}
+        width={smallPoster ? 96 : compact ? 124 : narrow ? 138 : 156}
+        height={smallPoster ? 60 : compact ? 90 : narrow ? 100 : 114}
+        radius={smallPoster ? 8 : narrow ? 11 : 13}
         spread={poster ? 96 : compact ? 82 : narrow ? 104 : 124}
         lift={compact ? 19 : 21}
         tilt={7}

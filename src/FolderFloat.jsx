@@ -66,6 +66,7 @@ export default function FolderFloat({
   items = DEFAULT_ITEMS,
   label = 'Design feedback',
   sublabel = '',
+  openSublabel,
   trigger = 'hover',
   defaultOpen = false,
   closeOnSelect = true,
@@ -116,7 +117,7 @@ export default function FolderFloat({
   const liveTimer = useRef(undefined);
   const list = items.map(item => (typeof item === 'string' ? { label: item, value: item } : item));
   const n = list.length;
-  const sub = sublabel || `${n} ${n === 1 ? 'note' : 'notes'}`;
+  const sub = (open && openSublabel) || sublabel || `${n} ${n === 1 ? 'note' : 'notes'}`;
   const pos = layout(list, spread, lift, tilt, sizes);
 
   const labelsKey = list.map(item => item.label).join('|');

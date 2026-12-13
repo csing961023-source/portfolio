@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="blush" x2=".24" y2="1">
+      <stop stop-color="#f6d9d2"/>
+      <stop offset=".48" stop-color="#fcf9f2"/>
+      <stop offset="1" stop-color="#ebc4bb"/>
+    </linearGradient>
+    <g id="fold" stroke="#a44750" stroke-width="1.15">
+      <path fill="url(#blush)" d="M0 0C-9 -16 -13 -35 -29 -43Q-46 -51 -39 -63L-45 -70Q-41 -73 -34 -68L-36 -76L-30 -74Q-29 -86 -22 -81L-17 -90L-11 -84L-9 -93Q-3 -86 2 -91L7 -98L10 -92L18 -94L16 -89Q19 -86 26 -90L24 -83L35 -85L31 -78Q38 -80 41 -71Q47 -66 44 -60C28 -63 24 -52 20 -40Q12 -15 0 0Z"/>
+      <path d="M-2 -7Q-10 -47 -28 -58Q-32 -62 -34 -68M2 -12C8 -35 2 -62 16 -81M5 -17Q18 -67 32 -71M-2 -22C-8 -49 -6 -65 -14 -75M-6 -19Q-16 -48 -36 -55M-20 -78Q-19 -66 -12 -61M-23 -69Q-18 -63 -16 -56M9 -87Q0 -73 3 -55M-8 -84L-5 -73M-4 -83L-2 -77M17 -75L14 -67M26 -74L19 -64M-8 -33Q-13 -50 -18 -54M8 -20L18 -44M30 -61Q34 -65 42 -64" stroke-width=".78"/>
+      <path d="M-26 -78L-23 -73M-17 -83L-14 -79M-1 -86L-1 -82M7 -90L5 -86M21 -83L18 -77M29 -80L25 -77M34 -74L31 -72M-1 -17L-4 -39M0 -24L0 -47M-24 -48Q-14 -39 -13 -33" stroke-width=".55"/>
+    </g>
+    <g id="flower">
+      <use href="#fold" transform="translate(-8 -28) rotate(-74) scale(1.1 1.21)"/>
+      <use href="#fold" transform="translate(-24 -32) rotate(-38) scale(-1.13 1.18)"/>
+      <use href="#fold" transform="translate(-9 -41) rotate(-10) scale(1.3 1.12)"/>
+      <use href="#fold" transform="translate(12 -28) rotate(22) scale(-1.04 1.26)"/>
+      <use href="#fold" transform="translate(29 -24) rotate(53) scale(.84 1.17)"/>
+      <use href="#fold" transform="translate(20 -16) rotate(86) scale(-1.1 1.08)"/>
+      <use href="#fold" transform="translate(-12 -4) rotate(-96) scale(.91 1.11)"/>
+      <use href="#fold" transform="translate(-10 -19) rotate(-56) scale(.91 1.16)"/>
+      <use href="#fold" transform="translate(-5 -24) rotate(-19) scale(-.84 .99)"/>
+      <use href="#fold" transform="translate(9 -27) rotate(18) scale(.97 .97)"/>
+      <use href="#fold" transform="translate(9 -19) rotate(58) scale(-1.08 1.08)"/>
+      <use href="#fold" transform="rotate(91) scale(.78 1.13)"/>
+      <use href="#fold" transform="translate(-9 3) rotate(-87) scale(-.88 .89)"/>
+      <use href="#fold" transform="rotate(-48) scale(.88 1)"/>
+      <use href="#fold" transform="translate(1 -10) rotate(-5) scale(-1 .94)"/>
+      <use href="#fold" transform="translate(6 -3) rotate(45) scale(.84 .91)"/>
+      <use href="#fold" transform="translate(9 0) rotate(74) scale(-.84 .89)"/>
+      <use href="#fold" transform="translate(-6 5) rotate(-70) scale(.74 .82)"/>
+      <use href="#fold" transform="translate(3 6) rotate(-27) scale(-.71 .81)"/>
+      <use href="#fold" transform="translate(6 13) rotate(17) scale(.73 .76)"/>
+      <use href="#fold" transform="translate(0 9) rotate(59) scale(.65 .76)"/>
+      <use href="#fold" transform="translate(-2 10) rotate(-44) scale(.68 .67)"/>
+      <use href="#fold" transform="translate(0 16) rotate(9) scale(-.73 .6)"/>
+      <path fill="#fcf9f2" d="M-6 76C-14 60 -39 53 -42 24Q-45 6 -59 -10L-26 9L-21 -12L-10 0L-4 -19L13 5L29 -14L30 3L54 -12C33 12 53 35 15 61L7 77Z"/>
+      <path d="M-41 14L-18 35L-26 9L-12 22L-10 0L5 24L13 5L17 25L30 3L28 26L41 9M-35 24Q-25 48 -14 52M-30 28L-19 44M-20 25L-6 56M-10 18L0 56M-7 14L4 46M4 21L5 57M14 18L10 51M24 24Q20 45 8 61M34 21L27 39M-6 72L-25 51L-21 64L-4 79L8 76L27 53L14 60"/>
+    </g>
+  </defs>
+  <g stroke="#886258" stroke-width="1.35" opacity=".69">
+    <path d="M-48 688Q-5 489 77 331L87 335Q18 467 -38 688M16 513Q-2 541 -35 575M22 506Q3 536 -28 579M-23 625C56 539 180 519 257 426M-17 628C63 539 184 522 260 430"/>
+    <g fill="#fcf9f2">
+      <path d="M15 513C48 435 109 422 181 362C143 426 64 442 15 513Z"/>
+      <path d="M38 454C19 427 12 352 -32 330C-18 384 8 445 38 454Z"/>
+      <path d="M95 547C105 515 95 468 131 434C117 473 126 512 95 547Z"/>
+      <path d="M103 544C214 488 332 586 443 550C359 613 206 511 103 544Z"/>
+      <path d="M-12 647C68 550 219 568 304 614C149 565 66 629 -12 647Z"/>
+      <path d="M147 633Q247 578 370 636Q271 618 147 633Z"/>
+    </g>
+    <g stroke-width=".78">
+      <path d="M24 498Q61 446 114 421L166 379M55 459L110 419M28 445Q14 423 -9 370M100 537Q109 522 113 488L121 452"/>
+      <path d="M124 538C232 507 338 591 428 557M173 530Q222 530 285 550M311 557Q365 571 403 567M218 541L257 548"/>
+      <path d="M3 632Q118 549 280 605M20 627Q112 572 196 585M70 595L120 581M176 625Q236 603 319 622M34 610L59 597"/>
+    </g>
+    <use href="#flower" transform="translate(112 259) rotate(23) scale(1.19 1.12)"/>
+    <g transform="translate(259 430) rotate(37)">
+      <use href="#fold" transform="translate(1 -35) rotate(-9) scale(.49 .57)"/>
+      <use href="#fold" transform="translate(0 -32) rotate(11) scale(-.46 .5)"/>
+      <path fill="#fcf9f2" d="M-6 0C-25 -13 -36 -38 -23 -69L-12 -51L-6 -74L6 -52L19 -71L19 -54L32 -64Q29 -14 1 1Z"/>
+      <path d="M-7 -4Q-15 -25 -12 -51L0 -34L6 -52L13 -37L19 -54M-17 -51L-17 -28M-10 -43L-6 -17M-3 -34L-2 -11M5 -38L1 -13M14 -33L6 -13M22 -46L16 -28"/>
+    </g>
+  </g>
+  <g opacity=".55">
+    <use href="#fold" transform="translate(903 216) rotate(54) scale(.53 .75)"/>
+    <use href="#fold" transform="translate(855 370) rotate(146) scale(.31 .5)"/>
+    <use href="#fold" transform="translate(1015 465) rotate(-108) scale(.78 .91)"/>
+  </g>
+</svg>

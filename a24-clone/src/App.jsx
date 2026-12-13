@@ -1,3 +1,4 @@
+import Intro from "./Intro.jsx";
 import RecordView from "./RecordView.jsx";
 import CopyLine from "./CopyLine.jsx";
 import { PlaylistControls } from "./PlaylistPanel.jsx";
@@ -22,12 +23,6 @@ function getPortfolioHost() {
 }
 
 const host = getPortfolioHost();
-
-function RollingDigits({ digits }) {
-  return <span className="intro-digit"><span className="intro-reel">
-    {Array.from(digits, (digit, index) => <span key={index}>{digit}</span>)}
-  </span></span>;
-}
 
 function SpeakerIcon({ muted }) {
   return (
@@ -192,11 +187,9 @@ export default function App() {
   const [player] = useState(() => host?.player ?? createPlaylistPlayer(asset));
   const { selection, playing: playingBackground } = useSyncExternalStore(player.subscribe, player.getSnapshot);
   const [enteredSound, setEnteredSound] = useState(false);
-  const [progress, setProgress] = useState(0);
-  const [imagesDone, setImagesDone] = useState(false);
-  const [minElapsed, setMinElapsed] = useState(false);
-  const [preloadDone, setPreloadDone] = useState(false);
-  const [preloaderVisible, setPreloaderVisible] = useState(true);
+  const [preloaderVisible, setPreloaderVisible] = useState(
+    () => !matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
   const { on: soundOn, start: startSound, stop: stopSound } = useAmbientAudio();
 
   const film = films[active];
@@ -257,43 +250,6 @@ export default function App() {
     setIndexOpen(false);
   }, []);
 
-  // preload the disc art behind the loader; the counter is honest, the timeout
-  // guarantees the splash never sticks if a CDN image is slow.
-  useEffect(() => {
-    let alive = true;
-    let loaded = 0;
-    const images = films.map((item) => {
-      const img = new Image();
-      img.src = discArt(item);
-      const done = () => {
-        loaded += 1;
-        if (!alive) return;
-        setProgress(Math.round((loaded / films.length) * 100));
-        if (loaded >= films.length) setImagesDone(true);
-      };
-      if (img.complete) done();
-      else {
-        img.onload = done;
-        img.onerror = done;
-      }
-      return img;
-    });
-    const fallback = setTimeout(() => {
-      if (alive) {
-        setProgress(100);
-        setImagesDone(true);
-      }
-    }, 2800);
-    return () => {
-      alive = false;
-      clearTimeout(fallback);
-      images.forEach((img) => {
-        img.onload = null;
-        img.onerror = null;
-      });
-    };
-  }, []);
-
   useEffect(() => {
     const covers = television ? filmTracks : tracks;
     covers.slice(0, 2).forEach(item => {
@@ -301,24 +257,6 @@ export default function App() {
       image.src = discArt(item);
     });
   }, [television]);
-
-  // keep the splash up for at least 2.2s even when the disc art is cached, then
-  // wait for the images (or the 2.8s fallback) before revealing the stage.
-  useEffect(() => {
-    const timer = setTimeout(() => setMinElapsed(true), television ? (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 3600) : 2200);
-    return () => clearTimeout(timer);
-  }, []);
-
-  useEffect(() => {
-    if (imagesDone && minElapsed) setPreloadDone(true);
-  }, [imagesDone, minElapsed]);
-
-  useEffect(() => {
-    if (!preloadDone) return undefined;
-    setProgress(100);
-    const timer = setTimeout(() => setPreloaderVisible(false), 900);
-    return () => clearTimeout(timer);
-  }, [preloadDone]);
 
   useEffect(() => {
     const onKey = (event) => {
@@ -397,16 +335,20 @@ export default function App() {
       <div className="vignette" aria-hidden="true" />
       <div className="grain" aria-hidden="true" />
 
-      <a className="portfolio-return" href={host?.getUrl(null) ?? "../"} aria-label="返回作品集" onClick={event => {
+      <a className="shelf-link portfolio-return" href={host?.getUrl(null) ?? "../"} aria-label="返回作品集" onClick={event => {
         if (!host || !isPlainClick(event)) return;
         event.preventDefault();
         host.navigate(null);
       }}>
         <span aria-hidden="true">←</span> 返回作品集
       </a>
+      <a className="shelf-link source-credit" href={SOURCE} target="_blank" rel="noopener noreferrer"
+        lang="zh-CN" aria-label="复刻于 A24 原站（在新标签页打开）">
+        复刻于 A24 原站 <span aria-hidden="true">↗</span>
+      </a>
 
       <div className="index-shade" data-open={indexOpen} aria-hidden="true" onPointerDown={() => setIndexOpen(false)} />
-      <nav className={`nav${indexOpen ? " index-expanded" : ""}`} aria-label="A24"
+      <nav inert={preloaderVisible} className={`nav${indexOpen ? " index-expanded" : ""}`} aria-label="A24"
         onPointerLeave={event => { if (event.pointerType === "mouse") setIndexOpen(false); }}
         onBlur={event => {
           if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setIndexOpen(false);
@@ -491,16 +433,7 @@ export default function App() {
 
       <CatalogCopy key={collection} film={film} />
 
-      <div className={`preloader${preloadDone ? " is-done" : ""}`} aria-hidden={preloadDone || preloaderVisible === false} style={{ display: preloaderVisible ? undefined : "none" }}>
-        <div className="preloader__top">
-          <img className="preloader__top-logo" src={asset("assets/logo.svg")} alt="A24" />
-          <span className="preloader__projecting">Projecting</span>
-          <span className="preloader__spinner" aria-hidden="true" />
-        </div>
-        <div className="preloader__side preloader__side--left">A24 {collection}</div>
-        <div className="preloader__side preloader__side--right">{television ? <>20<RollingDigits digits="123456789012" /><RollingDigits digits="67890123456" /></> : "2016"}</div>
-        {television ? <div className="intro-count" aria-hidden="true"><span>A</span><RollingDigits digits="234567890" /><RollingDigits digits="45678901234567890" /></div> : <img className="preloader__bottom" src={asset("assets/logo.svg")} alt="A24" />}
-      </div>
+      {preloaderVisible && <Intro collection={collection} setVisible={setPreloaderVisible} />}
 
       {entryDisc && <RecordView film={film} artwork={localDisc} entryDisc={entryDisc} collection={collection}
         source={SOURCE} player={player} selected={selection.includes(film.slug)} onClose={closeDetail} />}

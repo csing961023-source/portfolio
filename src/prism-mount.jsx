@@ -57,9 +57,8 @@ const jieqiCover = jieqiCoverImg;
 
 // Screen 5: 品牌站内运营 (In-App Marketing Design) campaign covers and sheets.
 import workMothersDay from "./assets/screen5/work-mothersday.jpg";
-import introMothersDay from "./assets/screen5/intro-mothersday.jpg";
+import { MothersDaySheet, SmartDriveSheet } from "./CampaignSheets";
 import workCgw from "./assets/screen5/work-cgw.jpg";
-import introCgw from "./assets/screen5/intro-cgw.jpg";
 import workYuanxiao from "./assets/screen5/work-yuanxiao.jpg";
 import introYuanxiao from "./assets/screen5/intro-yuanxiao.jpg";
 import workYaodongfang from "./assets/screen5/yaodongfang/tailwind-first.webp";
@@ -465,7 +464,7 @@ createRoot(document.getElementById("accordion-root")).render(<Screen4 />);
 const instationWorks = [
     {
         image: workMothersDay,
-        intro: introMothersDay,
+        introContent: MothersDaySheet,
         centeredSheet: true,
         // GradualBlur at the viewer's bottom edge (react-bits GradualBlur).
         // Props are the ones supplied with the component; `container` is wired in
@@ -501,7 +500,7 @@ const instationWorks = [
     },
     {
         image: workCgw,
-        intro: introCgw,
+        introContent: SmartDriveSheet,
         centeredSheet: true,
         stageBlur: { position: "bottom", height: "6rem", strength: 2, layers: 8, curve: "linear", exponential: true, tint: "rgba(246, 243, 236, 0.6)", autoHide: true },
         label: "智驾出行 · 站内延展",
@@ -646,24 +645,25 @@ if (resumeRoot) createRoot(resumeRoot).render(<ResumeApp />);
 const contactRoot = document.getElementById("contact-root");
 if (contactRoot) createRoot(contactRoot).render(<ContactApp />);
 
-// Screen 1 hero: the Chinese intro becomes a typewriter effect (TextType).
-// The three sentences cycle with per-sentence colors (black / black / gray),
-// matching the original two-color design; variableSpeed adapted to the
-// component's { min, max } prop shape.
+// Keep the heading readable from the first frame, independently of the typewriter.
+const heroIntro = [
+    "一名创意视觉设计师，对新鲜事物保持高敏感度。",
+    "用理性推演梳理商业需求，用审美赋予作品艺术质感。",
+    "在不同项目中持续沉淀，拒绝纯粹的感性宣泄，追求逻辑可控、情绪可感的视觉输出。",
+];
 createRoot(document.getElementById("hero-texttype-root")).render(
-    <TextType
-        text={[
-            "一名创意视觉设计师，对新鲜事物保持高敏感度。",
-            "用理性推演梳理商业需求，用审美赋予作品艺术质感。",
-            "在不同项目中持续沉淀，拒绝纯粹的感性宣泄，追求逻辑可控、情绪可感的视觉输出。",
-        ]}
-        textColors={["#000000", "#000000", "#616161"]}
-        typingSpeed={55}
-        pauseDuration={1600}
-        showCursor={true}
-        cursorCharacter="|"
-        variableSpeed={{ min: 50, max: 160 }}
-        cursorBlinkDuration={1}
-        accumulate
-    />
+    <span lang="zh-CN">
+        <span className="fold-text-sr-only">{heroIntro.join("")}</span>
+        <TextType
+            as="span"
+            aria-hidden="true"
+            text={heroIntro}
+            textColors={["#000000", "#000000", "#616161"]}
+            phraseBreak={/(?<=，)/}
+            pauseDuration={1250}
+            variableSpeed={{ min: 40, max: 128 }}
+            cursorBlinkDuration={1}
+            accumulate
+        />
+    </span>
 );

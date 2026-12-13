@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 330" fill="none" stroke="#8b3c40" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <!-- Ruffled petals, drawn from the throat of the flower. -->
+    <g id="petal" fill="#f6f3ec">
+      <path d="M0 0C-9 -14 -14 -32 -28 -35Q-36 -40 -31 -46L-35 -50L-28 -49L-30 -55L-22 -53L-21 -61L-16 -58L-11 -65L-6 -62L-4 -67L1 -63L5 -71L9 -66L15 -69L15 -63L20 -64L18 -57L26 -60L25 -53L31 -51L27 -46Q19 -46 14 -34Q4 -10 0 0Z"/>
+      <path d="M-1 -4Q-9 -37 -22 -48M-3 -7Q-14 -35 -25 -39M2 -13Q0 -42 12 -58M6 -24Q13 -45 22 -51M-2 -25L-7 -48M-14 -55L-9 -46M4 -41L5 -57M-6 -23L-13 -40" stroke-width=".65"/>
+    </g>
+    <g id="bloom">
+      <use href="#petal" transform="translate(-8 -14) rotate(-68) scale(.96 1)"/>
+      <use href="#petal" transform="translate(-6 -18) rotate(-39) scale(1.06 1.1)"/>
+      <use href="#petal" transform="translate(-2 -26) rotate(-12) scale(.85 1.04)"/>
+      <use href="#petal" transform="translate(6 -24) rotate(27) scale(-1 1)"/>
+      <use href="#petal" transform="translate(6 -16) rotate(62) scale(1.12 1.1)"/>
+      <use href="#petal" transform="translate(7 -7) rotate(92) scale(.69 .95)"/>
+      <use href="#petal" transform="translate(-4 -4) rotate(-98) scale(.76 .98)"/>
+      <use href="#petal" transform="translate(3 -6) rotate(-63) scale(-.75 .96)"/>
+      <use href="#petal" transform="translate(-2 -9) rotate(-30) scale(-.9 1.03)"/>
+      <use href="#petal" transform="translate(-2 -12) rotate(3) scale(.76 .9)"/>
+      <use href="#petal" transform="translate(5 -9) rotate(47) scale(-.8 .99)"/>
+      <use href="#petal" transform="translate(8 -2) rotate(75) scale(.82 .83)"/>
+      <use href="#petal" transform="translate(-3 1) rotate(-77) scale(.86 .76)"/>
+      <use href="#petal" transform="translate(-3 2) rotate(-38) scale(.7 .8)"/>
+      <use href="#petal" transform="translate(1 -1) rotate(24) scale(.7 .78)"/>
+      <use href="#petal" transform="translate(3 3) rotate(64) scale(-.65 .68)"/>
+      <use href="#petal" transform="translate(0 9) rotate(-29) scale(-.76 .65)"/>
+      <use href="#petal" transform="translate(0 14) rotate(22) scale(.78 .54)"/>
+      <path fill="#f6f3ec" d="M-4 33C-19 22 -22 8 -30 -6L-17 1L-15 -11L-9 -6L-4 -15L4 -5L14 -12L15 -4L29 -9Q19 2 18 12Q15 24 3 33Z"/>
+      <path d="M-4 31Q-7 12 -17 1M-3 29L-9 -6M1 30L-4 -14M2 29L4 -4M4 27L14 -11M5 29L15 -3M11 18L21 0M-9 20L-19 5M-6 31L-18 16L-15 29L-4 36L6 33L19 16L9 19"/>
+    </g>
+    <g id="bud" fill="#f6f3ec">
+      <path d="M-12 -18L-16 -35L-12 -32L-11 -40L-7 -37L-4 -45L-1 -41L6 -44L7 -37L12 -39L11 -34L16 -36L14 -18"/>
+      <path d="M0 14C-16 2 -21 -9 -17 -31L-7 -23L-3 -35L2 -24L11 -32L11 -22L20 -26Q17 3 0 14ZM0 11Q-3 -14 -7 -23M1 12L2 -24M3 9L11 -22M-5 6L-13 -17M7 4L16 -17"/>
+    </g>
+    <g id="leaf" fill="#f6f3ec">
+      <path d="M0 0C4 -34 7 -104 67 -132C23 -100 31 -39 0 0Z"/>
+      <path d="M3 -7C17 -47 13 -79 43 -111M12 -31L23 -78" stroke-width=".65"/>
+    </g>
+  </defs>
+  <g opacity=".49">
+    <path d="M26 344Q117 243 178 143M32 344Q126 240 182 146M46 327Q103 261 78 168M52 323Q107 251 81 168"/>
+    <use href="#leaf" transform="translate(89 268) rotate(35) scale(.82 .97)"/>
+    <use href="#leaf" transform="translate(92 265) rotate(-49) scale(-.68 1.17)"/>
+    <use href="#leaf" transform="translate(133 209) rotate(-19) scale(-.5 .56)"/>
+    <use href="#leaf" transform="translate(37 337) rotate(52) scale(.89 1.49)"/>
+    <use href="#bud" transform="translate(75 160) rotate(-20) scale(.94)"/>
+    <use href="#bloom" transform="translate(196 117) rotate(32) scale(1.13 1.02)"/>
+    <path d="M1140 343Q998 279 921 205M1132 344Q993 281 919 208M1042 297Q987 234 1005 132M1037 295Q984 233 1002 132"/>
+    <use href="#leaf" transform="translate(998 266) rotate(-46) scale(-.74 1.37)"/>
+    <use href="#leaf" transform="translate(1057 310) rotate(-70) scale(-.9 1.26)"/>
+    <use href="#leaf" transform="translate(1013 255) rotate(19) scale(1.1 1.36)"/>
+    <use href="#leaf" transform="translate(1000 205) rotate(-5) scale(-.68 .68)"/>
+    <use href="#bud" transform="translate(1007 121) rotate(16) scale(1.08)"/>
+    <use href="#bloom" transform="translate(900 190) rotate(-46) scale(-1 .91)"/>
+  </g>
+</svg>

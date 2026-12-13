@@ -312,13 +312,22 @@
     box-shadow: none;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
     .project-stage__float[data-theme="poster"] {
+        margin-top: 12px;
+        padding: 0;
+        justify-content: center;
         transition: padding-top 240ms ease 180ms;
     }
 
+    .project-stage__float[data-theme="poster"] .folder-float { --ff-tab: 8px; }
+    .project-stage__float[data-theme="poster"] .folder-float__front {
+        padding: 7px 10px;
+        justify-content: center;
+    }
+    .project-stage__float[data-theme="poster"] .folder-float__trigger { height: 100%; }
     .project-stage__float[data-theme="poster"]:has(.folder-float[data-open]) {
-        padding-top: 4rem;
+        padding-top: 84px;
         transition-delay: 0ms;
     }
 }
@@ -569,6 +578,40 @@
 @media (min-width: 861px) and (max-height: 560px) {
     .project-stage__float {
         display: none;
+    }
+}
+
+/* Move the close control to the short edge so it doesn't cost a row of artwork. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+    .project-stage:is(.project-stage--offstation, :has(.project-stage__info > [data-theme="poster"])) {
+        & .project-stage__peek, & .project-stage__ring { display: none; }
+        & .project-stage__card {
+            inset: 8px 64px 8px 8px;
+            flex-direction: row;
+            border-radius: 16px;
+        }
+        & .project-stage__close {
+            inset: calc(50% - 22px) 10px auto auto;
+            width: 44px;
+            height: 44px;
+            transform: none;
+        }
+        & .project-stage__info {
+            flex: 0 0 42%;
+            min-width: 0;
+            overflow: hidden auto;
+            padding: 16px;
+        }
+        & .project-stage__title { font-size: 21px; }
+        & .project-stage__desc {
+            display: block;
+            font-size: 13px;
+            line-height: 1.65;
+            margin-top: 10px;
+        }
+        & .project-stage__meta { margin-top: 12px; }
+        & .project-stage__float { display: flex; }
+        & .project-stage__viewer { margin: 8px 8px 8px 0; border-radius: 10px; }
     }
 }
 

@@ -182,19 +182,25 @@
     .poster-browser__rail {
         display: flex;
         align-items: center;
-        min-height: calc(160cqw + 28px);
+        min-height: calc(110cqw + 24px);
         overflow: auto hidden;
         scrollbar-width: none;
     }
     .poster-browser__rail .accordion-gallery {
         flex: none;
         flex-direction: row;
-        width: var(--mobile-rail, calc(190% + 48px));
+        width: calc(190% + 48px);
         max-width: none;
         height: calc(var(--ag-media-size) / .75) !important;
     }
+    .poster-browser__rail .accordion-gallery:where(:has(.ag-panel:nth-child(10))) {
+        width: calc(80% + var(--neighbours) * 50px);
+    }
     .poster-browser__rail .ag-panel__media { height: 100%; }
     .poster-browser__rail .ag-panel { min-height: 0; }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+    #poster-design .screen4-wrap { justify-content: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .poster-browser__rail { scroll-behavior: smooth; }
@@ -258,4 +264,49 @@
         flex: 1;
         grid-template-rows: auto 1fr auto;
     }
+}
+
+/* In phone landscape the rail shares one screen with the title and controls. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+    #poster-design .screen4-wrap, .chapter-browser.screen4-wrap {
+        padding: 60px 0 12px;
+        gap: 0;
+        justify-content: flex-start;
+    }
+    #poster-design .screen4-title, .chapter-browser .screen4-title {
+        position: absolute;
+        inset: 8px calc(5vw + 165px) auto 5vw;
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        margin: 0;
+        font-size: clamp(16px, 2.7vw, 24px);
+    }
+    :is(#poster-design, #in-app, #offstation, #tweet-article) .screen4-title .fold-text {
+        font-size: inherit !important;
+    }
+    .screen4-wrap .poster-browser {
+        --gallery-height: max(140px, 100svh - 122px);
+        width: 90vw;
+        gap: 8px;
+        container-type: normal;
+        flex: none;
+        grid-template-rows: auto auto;
+    }
+    .poster-browser__modes { position: absolute; top: 8px; right: 5vw; gap: 16px; }
+    .poster-browser__rail {
+        height: var(--gallery-height);
+        min-height: 0;
+        overflow: auto hidden;
+        scrollbar-width: none;
+    }
+    .poster-browser__rail .accordion-gallery {
+        width: min(100%, calc(var(--gallery-height) * 3.7 + 36px));
+        /* Leave a 44px touch target plus the gap when height permits. */
+        min-width: calc(var(--gallery-height) * .75 + var(--neighbours) * min(50px, var(--gallery-height) * .25 + 6px));
+        max-width: none;
+        margin-inline: auto;
+        height: 100% !important;
+    }
+    .poster-browser__footer > div { flex-direction: row; align-items: center; gap: 12px; font-size: 14px; }
 }

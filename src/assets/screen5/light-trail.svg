@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 242" fill="none">
+  <defs>
+    <linearGradient id="pencil" x1="0" x2="680" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#699ec2" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#699ec2" stop-opacity=".38"/>
+      <stop offset=".75" stop-color="#335e83" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#658ca7" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="ice" x1="0" x2="675" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#90c8f5" stop-opacity="0"/>
+      <stop offset=".43" stop-color="#68b7f5"/>
+      <stop offset=".82" stop-color="#307cc2"/>
+      <stop offset="1" stop-color="#3672a6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lamp">
+      <stop stop-color="#ff6b65" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#ed454b"/>
+      <stop offset="1" stop-color="#af1131"/>
+    </linearGradient>
+    <path id="spoke" d="M9 -5L32 -24Q36 -19 38 -12L10 0M12 -4L36 -16M7 -3L33 -21"/>
+  </defs>
+  <!-- Construction lines and centre marks -->
+  <g stroke="#6394ba" stroke-width=".65" opacity=".52">
+    <path d="M68 203H692M128 41H421M316 13V216M500 54V232M633 60V205M245 157H702M54 112H668" stroke-dasharray="3 4"/>
+    <path d="M309 41H323M316 34V48M493 205H507M500 198V212M626 112H640M633 105V119M94 157H109M101 150V164"/>
+    <path d="M110 215L704 171M386 17L690 117M339 110L626 77" opacity=".55"/>
+  </g>
+  <!-- Roof, glass, flanks and diffuser -->
+  <g stroke="url(#pencil)" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke-width="1.8" d="M22 95C170 30 296 30 390 47C462 60 518 86 582 89L632 90L621 98L624 113L642 136L641 152L627 161L634 168L557 181C570 74 431 83 444 190L93 194"/>
+    <path d="M26 102Q181 35 319 48Q377 50 422 65L503 89Q360 113 123 112M295 48L318 106M307 49L324 105M319 52L333 106M334 104L483 87Q377 52 319 52M414 66L451 91L447 93L404 64M626 94L565 97L522 90L521 86M282 57L304 106L81 109"/>
+    <path d="M65 120C290 119 485 94 572 95M334 106C322 127 349 152 334 185M463 96Q475 100 457 120M136 188Q344 181 435 161L442 184L179 192M636 151L595 154L613 138L631 132L622 144L602 150M641 155L561 167L587 177M630 161L574 177M625 113L551 120L607 119L634 128M389 119L427 116L421 120L391 122Z"/>
+    <path d="M25 165Q313 170 432 128Q494 82 571 138M126 198L403 191M184 185L425 171L431 179L278 188M351 45Q432 53 536 83M382 41L524 84M365 106L556 86M323 62L337 100L440 93M113 103L306 102M206 38L315 39M392 154Q443 89 522 106" stroke-width=".65"/>
+    <path d="M440 168A61 61 0 0 1 560 153M445 149A56 56 0 0 1 554 148M453 144A49 49 0 0 1 549 157"/>
+  </g>
+  <g transform="translate(500 157)" stroke="#4d799b" opacity=".68">
+    <circle r="48" stroke-width="1.6"/><circle r="44" stroke-width=".6"/>
+    <circle r="40"/><circle r="37"/><circle r="25" stroke-width=".5"/>
+    <circle r="10"/><circle r="5"/>
+    <g stroke-width=".85">
+      <use href="#spoke"/><use href="#spoke" transform="rotate(45)"/>
+      <use href="#spoke" transform="rotate(90)"/><use href="#spoke" transform="rotate(135)"/>
+      <use href="#spoke" transform="rotate(180)"/><use href="#spoke" transform="rotate(225)"/>
+      <use href="#spoke" transform="rotate(270)"/><use href="#spoke" transform="rotate(315)"/>
+    </g>
+  </g>
+  <path fill="url(#ice)" d="M0 165C194 170 359 89 592 98C372 93 209 173 0 165ZM32 146C232 144 414 80 613 96C386 84 266 147 32 146ZM52 180Q197 175 398 128Q230 173 52 180ZM523 100L710 93L538 101Z"/>
+  <path fill="url(#lamp)" d="M485 109Q549 97 630 98L624 101Q559 100 485 109ZM542 111L590 105L581 110L552 113ZM587 109L596 104L619 103L611 107Z"/>
+</svg>

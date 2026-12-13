@@ -30,6 +30,8 @@ interface TextTypeProps {
   /** Type each sentence once and KEEP it (no deleting, no looping); sentences
    *  render as separate spans so per-sentence textColors still apply. */
   accumulate?: boolean;
+  /** In accumulate mode, lay out whole phrases before revealing their letters. */
+  phraseBreak?: RegExp;
 }
 
 const TextType = ({
@@ -52,6 +54,7 @@ const TextType = ({
   startOnVisible = false,
   reverseMode = false,
   accumulate = false,
+  phraseBreak,
   ...props
 }: TextTypeProps & React.HTMLAttributes<HTMLElement>) => {
   const [displayedText, setDisplayedText] = useState('');
@@ -59,8 +62,7 @@ const TextType = ({
   const [isDeleting, setIsDeleting] = useState(false);
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(!startOnVisible);
-  const [completed, setCompleted] = useState<string[]>([]);
-  const cursorRef = useRef<HTMLSpanElement>(null);
+  const [cursor, setCursor] = useState<HTMLSpanElement | null>(null);
   const containerRef = useRef<HTMLElement>(null);
 
   const textArray = useMemo(() => (Array.isArray(text) ? text : [text]), [text]);
@@ -95,22 +97,22 @@ const TextType = ({
   }, [startOnVisible]);
 
   useEffect(() => {
-    if (showCursor && cursorRef.current) {
-      gsap.set(cursorRef.current, { opacity: 1 });
-      const blink = gsap.to(cursorRef.current, {
+    if (cursor) {
+      gsap.set(cursor, { opacity: 1 });
+      const blink = gsap.to(cursor, {
         opacity: 0,
         duration: cursorBlinkDuration,
         repeat: -1,
         yoyo: true,
         ease: 'power2.inOut'
       });
-      const stop = observeSceneVisibility(cursorRef.current, (visible: boolean) => blink.paused(!visible));
+      const stop = observeSceneVisibility(cursor, (visible: boolean) => blink.paused(!visible));
       return () => {
         stop();
         blink.kill();
       };
     }
-  }, [showCursor, cursorBlinkDuration]);
+  }, [cursor, cursorBlinkDuration]);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -154,7 +156,6 @@ const TextType = ({
             // Type-once mode: freeze this sentence, keep typing the next one.
             if (currentTextIndex === textArray.length - 1) return; // all done
             timeout = setTimeout(() => {
-              setCompleted(prev => [...prev, textArray[currentTextIndex]]);
               if (onSentenceComplete) {
                 onSentenceComplete(textArray[currentTextIndex], currentTextIndex);
               }
@@ -199,6 +200,31 @@ const TextType = ({
 
   const shouldHideCursor =
     hideCursorWhileTyping && (currentCharIndex < textArray[currentTextIndex].length || isDeleting);
+  const caret = showCursor && (
+    <span ref={setCursor} aria-hidden="true"
+      className={`text-type__cursor ${cursorClassName} ${shouldHideCursor ? 'text-type__cursor--hidden' : ''}`}>
+      {cursorCharacter}
+    </span>
+  );
+
+  function renderSentence(sentence: string, index: number) {
+    const active = index === currentTextIndex;
+    let remaining = active ? displayedText.length : index < currentTextIndex ? sentence.length : 0;
+    return (
+      <span key={index} style={{ color: textColors[index % textColors.length] || 'inherit' }}>
+        {sentence.split(phraseBreak!).map((phrase, part) => {
+          const count = Math.max(0, remaining);
+          const atCursor = active && (remaining > 0 || part === 0) && remaining <= phrase.length;
+          remaining -= phrase.length;
+          return (
+            <span key={part} className="text-type__phrase" data-rest={phrase.slice(count)}>
+              {phrase.slice(0, count)}{atCursor && caret}
+            </span>
+          );
+        })}
+      </span>
+    );
+  }
 
   return createElement(
     Component,
@@ -207,23 +233,19 @@ const TextType = ({
       className: `text-type ${className}`,
       ...props
     },
-    <span className="text-type__content">
-      {accumulate &&
-        completed.map((sentence, index) => (
+    accumulate && phraseBreak ? (
+      <span className="text-type__content">{textArray.map(renderSentence)}</span>
+    ) : (
+      <span className="text-type__content">
+        {accumulate && textArray.slice(0, currentTextIndex).map((sentence, index) => (
           <span key={index} style={{ color: textColors[index % textColors.length] || 'inherit' }}>
             {sentence}
           </span>
         ))}
-      <span style={{ color: getCurrentTextColor() || 'inherit' }}>{displayedText}</span>
-    </span>,
-    showCursor && (
-      <span
-        ref={cursorRef}
-        className={`text-type__cursor ${cursorClassName} ${shouldHideCursor ? 'text-type__cursor--hidden' : ''}`}
-      >
-        {cursorCharacter}
+        <span style={{ color: getCurrentTextColor() || 'inherit' }}>{displayedText}</span>
       </span>
-    )
+    ),
+    !(accumulate && phraseBreak) && caret
   );
 };
 

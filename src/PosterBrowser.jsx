@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import AccordionGallery from './AccordionGallery';
 import TitlePhrases from './TitlePhrases';
 import './PosterBrowser.css';
@@ -35,8 +35,8 @@ export default function PosterBrowser({
 
     const count = items.length;
 
-    // Desktop uses the available height for the portrait and divides the spare
-    // width among its neighbours. On phones, centre the selection in the rail.
+    // Fixed-height rails fit the artwork vertically. A wider track can still
+    // scroll to centre the selection on phones with many projects.
     useLayoutEffect(() => {
         if (grid) return;
         const el = rail.current;
@@ -44,12 +44,12 @@ export default function PosterBrowser({
             const gallery = el.firstElementChild;
             const gap = parseFloat(getComputedStyle(gallery).columnGap);
             const usable = gallery.clientWidth - gap * (count - 1);
-            if (window.matchMedia('(min-width: 761px)').matches) {
-                setExpandRatio(el.clientHeight * 0.75 / usable);
-                return;
-            }
-            const ratio = count > 9 ? el.clientWidth * .8 / usable : .42;
+            if (usable <= 0) return;
+            const fitHeight = getComputedStyle(el).getPropertyValue('--gallery-height');
+            const ratio = fitHeight ? el.clientHeight * .75 / usable
+                : count > 9 ? el.clientWidth * .8 / usable : .42;
             setExpandRatio(ratio);
+            if (gallery.clientWidth <= el.clientWidth) return;
             const wide = usable * ratio;
             const stride = (usable - wide) / Math.max(1, count - 1) + gap;
             el.scrollLeft = active * stride + (wide - el.clientWidth) / 2;
@@ -60,15 +60,41 @@ export default function PosterBrowser({
         return () => observer.disconnect();
     }, [grid, active, count]);
 
-    useLayoutEffect(() => {
+    // Keep the visible chapter anchored when rotation reflows the sections above it.
+    useEffect(() => {
+        if (grid || modalOpen) return;
+        const section = rail.current.closest('.screen4-wrap');
+        const landscape = window.matchMedia('(orientation: landscape) and (max-height: 520px) and (max-width: 1024px)');
+        let visible = false;
+        const observer = new IntersectionObserver(([entry]) => {
+            visible = entry.intersectionRatio >= .5;
+        }, { threshold: .5 });
+        observer.observe(section);
+        const restore = () => {
+            if (visible) section.scrollIntoView({ behavior: 'instant' });
+        };
+        landscape.addEventListener('change', restore);
+        return () => {
+            observer.disconnect();
+            landscape.removeEventListener('change', restore);
+        };
+    }, [grid, modalOpen]);
+
+    // Run after the dialog's scroll lock cleanup, which restores the old pixel offset.
+    useEffect(() => {
         if (!modalOpen && opener.current) {
-            opener.current.focus({ preventScroll: true });
+            const { element, width } = opener.current;
+            element.focus({ preventScroll: true });
+            if (width !== window.innerWidth) {
+                const target = grid ? element : element.closest('.screen4-wrap');
+                target.scrollIntoView({ behavior: 'instant', block: grid ? 'center' : 'start' });
+            }
             opener.current = null;
         }
-    }, [modalOpen]);
+    }, [modalOpen, grid]);
 
     function open(index, element) {
-        opener.current = element;
+        opener.current = { element, width: window.innerWidth };
         setActive(index);
         onOpen(index);
     }
@@ -168,7 +194,7 @@ export default function PosterBrowser({
                 </div>
             ) : (
                 <div className="poster-browser__rail" ref={rail}
-                    style={count > 9 ? { '--mobile-rail': `calc(80% + ${(count - 1) * 50}px)` } : undefined}>
+                    style={{ '--neighbours': count - 1 }}>
                     <AccordionGallery items={items} activeIndex={active} onActiveChange={setActive}
                         expandRatio={expandRatio} duration={0.55} gap={6} radius={9} parallax={0} tilt={0}
                         showLabels={false} mediaAspect={0.75} onActivate={open}

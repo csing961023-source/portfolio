@@ -12,7 +12,7 @@ function CampaignPicker({ campaigns, campaignIndex, onSelect }) {
                 {campaigns.map((entry, index) => {
                     const current = index === campaignIndex;
                     return (
-                        <button key={entry.id} type="button" aria-pressed={current}
+                        <button key={entry.id} type="button" aria-label={entry.title} aria-pressed={current}
                             onClick={() => onSelect(index)}>
                             <img src={entry.image} alt="" width={900} height={1200} draggable={false} />
                             <span className="off-case__campaign-text">

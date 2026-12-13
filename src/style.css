@@ -339,18 +339,25 @@ body {
     justify-content: flex-start;
 }
 .hero-section .spacer {
-    width: 36%;
+    flex: 0 0 36%;
 }
 .hero-section .spacer-back {
     width: 10%;
 }
 .hero-section h1 {
     font-size: clamp(1.5rem, 2.5vw, 2rem);
-    flex: 1;
+    /* Let the 24-character sentence borrow space from the trailing gutter. */
+    flex: 1 0 min(24.25em, 64%);
+    min-width: 0;
+    line-height: 1.45;
     font-weight: 400;
 }
-.hero-section h1 .secondary {
-    color: var(--secondary-text-color);
+#hero-texttype-root .text-type {
+    display: block;
+    max-width: 25em;
+}
+#hero-texttype-root .text-type__content > span {
+    display: block;
 }
 
 /*
@@ -426,9 +433,9 @@ body {
 
     .hero-section h1 {
         font-size: 1rem;
-        align-items: center;
         text-align: center;
     }
+    #hero-texttype-root .text-type { margin-inline: auto; }
     .hero-section .spacer,
     .hero-section .spacer-back {
         display: none;
@@ -439,5 +446,33 @@ body {
         align-items: flex-end;
         font-size: 12px;
     }
+}
+@media (max-height: 600px) {
+    /* Reserve the navigation's actual height on short screens. */
+    #portfolio-top { height: auto; }
+    #portfolio-top .overlay {
+        position: relative;
+        height: auto;
+        min-height: 100svh;
+        padding: 1rem;
+    }
+    #portfolio-top .top-nav { position: static; padding: 0; }
+    #portfolio-top .hero-section {
+        margin-block: auto;
+        height: auto;
+        padding-block: 12px;
+    }
+}
+@media (max-height: 600px) and (min-width: 769px) {
+    #portfolio-top .hero-section h1 { font-size: min(2.5vw, 1.5rem); }
+}
+@media (max-height: 360px) {
+    #portfolio-top .overlay { padding-block: 8px; }
+    #portfolio-top .top-nav { gap: 8px; }
+    #portfolio-top :is(.nav-links, .nav-socials) { gap: 4px; }
+}
+@media (max-width: 303px) {
+    /* Keep the longest clause together on narrow split-screen layouts. */
+    #portfolio-top .hero-section h1 { font-size: max(.875rem, (100vw - 2rem) / 17.25); }
 }
 .project-title-phrase { display: inline-block; white-space: pre; }

@@ -128,21 +128,29 @@
     .channel-annotation span { writing-mode: vertical-rl; margin-right: 5px; font-size: 11px; transform: rotate(-3deg); }
     .channel-annotation svg { width: 23px; }
 }
-@container channel-reader (max-width: 700px) {
-    .channel-layout { grid-template-columns: minmax(0,1fr); gap: 22px; min-height: 0; padding-block: 28px; }
-    .channel-heading,.channel-intro { justify-self: stretch; }
-    .channel-heading p { margin-bottom: 6px; }
-    .channel-heading h2 { font-size: clamp(27px,7cqi,44px); }
-    .channel-heading-inner { margin-inline: 0; }
-    .channel-heading .fold-text-visual { white-space: normal; }
-    .channel-heading .fold-text-run { display: inline-block; }
-    .channel-heading br { display: none; }
-    .channel-activity { justify-self: center; max-width: 100%; }
-    .channel-main { max-height: min(64svh,660px); max-width: calc(100cqi - 90px); }
-    .channel-intro { max-width: none; }
-    .channel-intro h3 { margin-bottom: 7px; }
-    .channel-strip { gap: 15px 10px; justify-content: flex-start; }
-    .channel-strip img { max-width: 28cqi; height: 80px; }
+@media (orientation: portrait), (min-height: 521px), (max-width: 639px) {
+    @container channel-reader (max-width: 700px) {
+        .channel-layout { grid-template-columns: minmax(0,1fr); gap: 22px; min-height: 0; padding-block: 28px; }
+        .channel-heading,.channel-intro { justify-self: stretch; }
+        .channel-heading p { margin-bottom: 6px; }
+        .channel-heading h2 { font-size: clamp(27px,7cqi,44px); }
+        .channel-heading-inner { margin-inline: 0; }
+        .channel-heading .fold-text-visual { white-space: normal; }
+        .channel-heading .fold-text-run { display: inline-block; }
+        .channel-heading br { display: none; }
+        .channel-activity { justify-self: center; max-width: 100%; }
+        .channel-main { max-height: min(64svh,660px); max-width: calc(100cqi - 90px); }
+        .channel-intro { max-width: none; }
+        .channel-intro h3 { margin-bottom: 7px; }
+        .channel-strip { gap: 15px 10px; justify-content: flex-start; }
+        .channel-strip img { max-width: 28cqi; height: 80px; }
+    }
+}
+@media (orientation: landscape) and (max-height: 520px) and (min-width: 640px) and (max-width: 1024px) {
+    .channel-layout { padding-block: 14px; gap: 3cqi; }
+    .channel-main { max-height: calc(100svh - 134px); }
+    .channel-intro p { font-size: 13px; line-height: 1.65; }
+    .channel-intro h3 { margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
     .channel-copy { opacity: 1; }

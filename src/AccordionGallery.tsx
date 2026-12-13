@@ -182,9 +182,12 @@ const AccordionGallery = ({
     const el = rootRef.current;
     if (!el) return;
 
+    let measuredSize = -1;
     const measure = () => {
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
+      if (total === measuredSize) return;
+      measuredSize = total;
       const usable = Math.max(total - gap * (count - 1), 120);
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
       mediaSizeRef.current = size;
@@ -208,9 +211,18 @@ const AccordionGallery = ({
     };
 
     measure();
-    const ro = new ResizeObserver(measure);
+    // Measuring the artwork can resize the observed gallery itself. Defer the
+    // write beyond the observer callback to avoid a resize loop on rotation.
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(measure);
+    });
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+    };
   }, [applyLayout, gap, count, expandRatio, vertical, mediaAspect]);
 
   useEffect(() => {

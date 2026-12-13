@@ -120,3 +120,32 @@
     .off-case__campaign-text strong { font-size: 0.79rem; }
     .off-case__campaign-text > span { font-size: 0.73rem; }
 }
+
+/* Keep the whole picker in one row, with the group name still available to AT. */
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
+    .off-case__campaigns {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 6px 10px;
+    }
+    .channel-partners,
+    .off-case__campaign-options {
+        width: 100%;
+        grid-template-columns: none;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(0, 1fr);
+        gap: 6px;
+        font-size: 13px;
+    }
+    .channel-partners { padding: 6px 10px; }
+    .off-case__campaigns > p,
+    .off-case__campaigns button svg,
+    .off-case__campaign-text > span { display: none; }
+    .off-case__campaigns button { min-height: 44px; gap: 6px; padding: 3px 6px; }
+    .off-case__campaigns button img { width: 24px; height: 32px; }
+    .off-case__campaign-text strong { font-size: 13px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 699px) {
+    .off-case__campaigns button img { display: none; }
+    .off-case__campaign-text { text-align: center; }
+    .off-case__campaign-text .project-title-phrase { white-space: normal; }
+}

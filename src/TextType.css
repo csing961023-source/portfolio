@@ -13,3 +13,21 @@
   display: none;
 }
 
+/* Reserve the untyped part so a clause never jumps to a new line mid-word. */
+.text-type__phrase {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.text-type__phrase::after {
+  content: attr(data-rest);
+  visibility: hidden;
+}
+
+.text-type__phrase .text-type__cursor {
+  position: absolute;
+  margin-left: 0;
+}
+

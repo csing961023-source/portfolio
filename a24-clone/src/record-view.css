@@ -13,7 +13,7 @@
 }
 .viewing-record .info .meta-row::before { transform-origin: right; transform: scaleX(0); }
 @keyframes catalog-line-exit { to { transform: translateY(-120%); } }
-.viewing-record :is(.nav, .portfolio-return) { animation: record-ui-exit 400ms ease-in both; }
+.viewing-record :is(.nav, .shelf-link) { animation: record-ui-exit 400ms ease-in both; }
 @keyframes record-ui-exit { to { opacity: 0; } }
 
 /* Carry the selected sleeve above the incoming page until its edge disappears. */
@@ -116,7 +116,7 @@
 @media (prefers-reduced-motion: reduce) {
   .record-flight, .record-developing { display: none; }
   .record-page, .record-deck, .viewing-record .tv-stage .disc-turn,
-  .viewing-record :is(.info, .quotes) .copy-line, .viewing-record :is(.nav, .portfolio-return) { animation: none; }
+  .viewing-record :is(.info, .quotes) .copy-line, .viewing-record :is(.nav, .shelf-link) { animation: none; }
   .record-page.catalog-copy .copy-line { transform: none; transition: none; }
   .record-credits::before, .record-credits::after, .record-facts > div::after { transform: scaleX(1); transition: none; }
 }
