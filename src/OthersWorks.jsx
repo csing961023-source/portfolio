@@ -55,6 +55,8 @@ const projects = [{
     year: '2026',
 }];
 
+export { projects as otherProjects };
+
 const galleryItems = projects.map(({ label, image }) => ({ label, image, compactLabel: label }));
 
 export default function OthersWorks() {

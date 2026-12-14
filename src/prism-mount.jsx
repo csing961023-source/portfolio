@@ -9,9 +9,11 @@ import TextType from "./TextType";
 import HoverImageReveal from "./HoverImageReveal";
 import PortfolioDialogue from "./PortfolioDialogue";
 import DesignIntroModal from "./DesignIntroModal";
-import OffstationWorks from "./OffstationWorks";
+import OffstationWorks, { offstationProjects } from "./OffstationWorks";
 import ArticleWorks from "./ArticleWorks";
-import OthersWorks from "./OthersWorks";
+import { articleProjects } from "./article-projects";
+import OthersWorks, { otherProjects } from "./OthersWorks";
+import DriftWall from "./DriftWall";
 import SeasonPosters, { seasonCover } from "./SeasonPosters";
 import YaodongfangCase from "./YaodongfangCase";
 import NewCarStage from "./NewCarStage";
@@ -635,6 +637,22 @@ createRoot(document.getElementById("offstation-root")).render(<OffstationWorks /
 createRoot(document.getElementById("tweet-article-root")).render(<ArticleWorks />);
 createRoot(document.getElementById("others-root")).render(<OthersWorks />);
 createRoot(document.getElementById("contact")).render(<PortfolioClosing />);
+
+const wallColumns = [
+    { title: chapterTitles.posters, items: artworks },
+    { title: chapterTitles.inApp, items: instationWorks },
+    { title: chapterTitles.offPlatform, items: offstationProjects },
+    { title: chapterTitles.editorial, items: articleProjects },
+    { title: chapterTitles.miscellaneous, items: otherProjects },
+];
+const wallDialog = document.getElementById("photo-wall");
+const wallRoot = createRoot(wallDialog);
+document.querySelector("[data-wall-open]").addEventListener("click", event => {
+    event.preventDefault();
+    wallDialog.showModal();
+    wallRoot.render(<DriftWall columns={wallColumns} onClose={() => wallDialog.close()} />);
+});
+wallDialog.addEventListener("close", () => wallRoot.render(null));
 
 // Screen 1: 「简历」opens the résumé stage, 「联系我」opens the contact stage (pull the
 // slingshot, the WeChat code lands). Those links live in index.html (React does

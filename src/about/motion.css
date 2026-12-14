@@ -1,0 +1,90 @@
+.custom-pointer, .custom-pointer * {
+    cursor: none !important;
+}
+
+.project-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 13;
+    width: 150px;
+    height: 150px;
+    display: grid;
+    place-items: center;
+    color: #191616;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: difference;
+}
+
+.custom-pointer .project-cursor {
+    opacity: 1;
+    transition: opacity .2s ease-out;
+}
+
+.project-cursor::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: white;
+    transform: scale(.11333);
+    transition: transform .58s cubic-bezier(.17,.65,.23,1), background-color .28s;
+}
+
+.project-cursor.expanded {
+    mix-blend-mode: normal;
+}
+
+.project-cursor.expanded::before {
+    transform: scale(1);
+    background: rgb(255 255 255 / 50%);
+    backdrop-filter: blur(5px);
+}
+
+.project-cursor span {
+    position: relative;
+    width: 5em;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.17;
+    letter-spacing: -.03em;
+    font-weight: 500;
+    opacity: 0;
+    transform: scale(.65);
+    transition: opacity .09s, transform .18s;
+}
+
+.project-cursor.expanded span {
+    opacity: 1;
+    transform: none;
+    transition: opacity .24s .08s, transform .36s .05s;
+}
+
+.frame {
+    overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .frame > :is(img, [data-placeholder]) {
+        transition: transform .42s cubic-bezier(.22,.68,.25,1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .frame:hover > :is(img, [data-placeholder]) {
+            transform: scale(1.02);
+            transition: transform .66s cubic-bezier(.23,.46,.36,.86);
+        }
+    }
+
+    .frames .in-view {
+        animation: project-arrival .95s cubic-bezier(.22,.68,.22,1) backwards;
+    }
+    @media (min-width: 810px) {
+        .frames .in-view:nth-child(even) { animation-delay: .1s; }
+    }
+
+    @keyframes project-arrival {
+        from { opacity: 0; transform: translateY(min(150px, 14vh)); }
+    }
+}

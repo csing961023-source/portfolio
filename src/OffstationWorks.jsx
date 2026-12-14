@@ -15,6 +15,8 @@ const galleryItems = offstationWorks.map((item) => ({
     caseStudyClassName: 'project-stage--offstation',
 })).concat(wandaProject);
 
+export { galleryItems as offstationProjects };
+
 const collections = [
     { title: '出行与会员权益', indices: [0, 1, 6] },
     { title: '音乐平台', indices: [2, 5] },

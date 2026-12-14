@@ -1,0 +1,117 @@
+html:has(#photo-wall[open]) { overflow: hidden; }
+
+#photo-wall {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    border: 0;
+    overflow: hidden;
+    background: #08080b;
+}
+#photo-wall::backdrop { background: #08080b; }
+
+.drift-wall {
+    --lift: min(64px, 4vw);
+    --zoom: 1.19;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    perspective: max(120vw, 150dvh);
+    mask-image: radial-gradient(ellipse 76% 82% at center, black 49%, transparent 100%),
+        linear-gradient(transparent, black 16%, black 84%, transparent);
+    mask-composite: intersect;
+    touch-action: pinch-zoom;
+    user-select: none;
+}
+
+.drift-wall__plane,
+.drift-wall__col,
+.drift-wall__track,
+.drift-wall__tile {
+    transform-style: preserve-3d;
+}
+
+.drift-wall__plane {
+    display: flex;
+    flex: none;
+    height: 180%;
+    align-self: center;
+    pointer-events: none;
+    will-change: transform;
+}
+
+.drift-wall__col {
+    width: var(--pitch);
+    outline: none;
+}
+
+.drift-wall__track { will-change: transform; }
+
+.drift-wall__tile {
+    position: relative;
+    height: var(--unit);
+    pointer-events: auto;
+}
+
+.drift-wall__inner {
+    position: absolute;
+    inset: calc(var(--gap) / 2);
+    overflow: hidden;
+    border-radius: min(14px, 1vw);
+    background: #16161b;
+    opacity: .72;
+    pointer-events: none;
+    transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .42s, box-shadow .42s;
+}
+
+.drift-wall__tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    -webkit-user-drag: none;
+}
+
+.drift-wall__tile.is-active .drift-wall__inner {
+    opacity: 1;
+    transform: translate3d(var(--shift-x), var(--shift-y), var(--lift)) scale(var(--zoom));
+    box-shadow: 0 24px 60px -18px #000c;
+}
+
+.drift-wall__col:focus-visible .is-active .drift-wall__inner {
+    outline: 2px solid white;
+}
+
+.drift-wall__close {
+    position: absolute;
+    z-index: 1;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: white;
+    background: #151519cc;
+    border: 1px solid #ffffff42;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.drift-wall__close:hover { background: #333338; }
+.drift-wall__close:focus-visible { outline: 2px solid white; }
+
+@media (pointer: coarse) {
+    .drift-wall {
+        --lift: min(54px, 6vw);
+        --zoom: 1.75;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .drift-wall__plane, .drift-wall__track { will-change: auto; }
+    .drift-wall__inner { transition: none; }
+}

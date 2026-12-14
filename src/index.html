@@ -23,10 +23,10 @@
                                 <span class="link-text">项目</span>
                             </span>
                         </a>
-                        <a href="#" class="animated-link">
+                        <a href="./about/" class="animated-link" aria-label="关于我">
                             <span class="link-content">
-                                <span class="link-text">关于</span>
-                                <span class="link-text">关于</span>
+                                <span class="link-text">关于我</span>
+                                <span class="link-text" aria-hidden="true">关于我</span>
                             </span>
                         </a>
                         <a href="#" class="animated-link" data-resume-open aria-haspopup="dialog">
@@ -49,7 +49,8 @@
                                 <span class="link-text">音乐</span>
                             </span>
                         </a>
-                        <a href="#" class="animated-link">
+                        <a href="#photo-wall" class="animated-link" data-wall-open
+                            aria-label="照片墙" aria-haspopup="dialog" aria-controls="photo-wall">
                             <span class="link-content">
                                 <span class="link-text">照片墙</span>
                                 <span class="link-text">照片墙</span>
@@ -132,6 +133,7 @@
         </section>
         <footer id="contact" lang="zh-CN" aria-labelledby="closing-title"></footer>
         <dialog id="music-stage" aria-label="音乐"></dialog>
+        <dialog id="photo-wall" aria-label="照片墙" lang="zh-CN"></dialog>
         <div id="portfolio-bgm"></div>
         <script type="module" src="./music-entry.js"></script>
         <script type="module" src="./script.js"></script>

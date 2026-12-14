@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import restart from "vite-plugin-restart";
 
 // GitHub Pages 部署在子路径下（/repo-name/），由 CI 通过 PUBLIC_BASE 注入；本地默认为根路径
@@ -15,6 +16,12 @@ export default {
         ), // Open if it's not a CodeSandbox
     },
     build: {
+        rolldownOptions: {
+            input: {
+                main: fileURLToPath(new URL("./src/index.html", import.meta.url)),
+                about: fileURLToPath(new URL("./src/about/index.html", import.meta.url)),
+            },
+        },
         outDir: "../dist", // Output in the dist/ folder
         emptyOutDir: true, // Empty the folder first
         sourcemap: true, // Add sourcemap

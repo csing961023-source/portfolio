@@ -1,0 +1,342 @@
+/* Local WOFF2 subsets for the prose and tags. See public/about/fonts/README.txt. */
+@font-face {
+    font-family: "About Mincho";
+    src: url("/about/fonts/huiwen-mincho.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "About WenKai";
+    src: url("/about/fonts/wenkai-regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+.about-page {
+    --gutter: 30px;
+    --ink: #15171b;
+    --paper: #f0f2f5;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.48' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+    overflow: visible;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.opening {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px var(--gutter);
+    color: white;
+    pointer-events: none;
+}
+
+/* 滚过亮色照片时，让固定导航仍可读，渐隐部分不拦截操作。 */
+.opening::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 -2rem;
+    z-index: -1;
+    background: linear-gradient(#15171be6, #15171ba8 42%, transparent);
+}
+
+.opening h1,
+.about-page .back,
+.archive h2 {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+}
+
+.opening h1 span {
+    margin-inline: 1.1em 0;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .085em;
+    opacity: .75;
+}
+
+.about-page .back {
+    --text-color: currentColor;
+    color: inherit;
+    text-decoration: none;
+    pointer-events: auto;
+}
+
+.about {
+    position: relative;
+    z-index: 1;
+    padding: 0 var(--gutter) 100px;
+    color: var(--paper);
+    background: var(--ink);
+}
+
+/* 颗粒仅覆盖底色，不叠在照片和文字上。 */
+.about::before,
+.closing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("./grain.svg");
+    opacity: .036;
+}
+
+.prose {
+    margin-inline: auto;
+    max-width: 635px;
+    text-align: center;
+    font: 400 16px/2.06 "About WenKai", "LXGW WenKai", serif;
+    letter-spacing: .078em;
+    font-synthesis: none;
+    line-break: strict;
+    text-wrap: balance;
+}
+
+.prose p:first-child {
+    font: 400 24px/1.84 "About Mincho", "Huiwen-mincho", serif;
+    letter-spacing: .068em;
+}
+
+.prose p + p {
+    margin-top: 25px;
+}
+
+.prose p:first-child + p {
+    margin-top: 37px;
+}
+
+.prose span {
+    white-space: nowrap;
+}
+
+.introduction {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    max-width: 750px;
+    min-height: 654px;
+    padding: 96px 0 60px;
+}
+
+.introduction p > span {
+    white-space: normal;
+}
+
+@media (min-width: 721px) {
+    .introduction p > span { display: block; }
+}
+
+.introduction p + p {
+    color: #d5d9df;
+}
+
+.interests {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 40px;
+    list-style: none;
+}
+
+.interests li {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 4px 1em;
+    border: 1px solid #5e6167;
+    color: #c7cbd1;
+    font-size: 10px;
+    line-height: 1.6;
+    letter-spacing: .09em;
+    white-space: nowrap;
+}
+
+.interests span:not([lang]) {
+    font: 400 13px/1.4 "About WenKai", "LXGW WenKai", serif;
+}
+
+.interests :where([aria-hidden]) { display: none; }
+
+/* Keep both languages visible without hover. On desktop the frame stays fixed. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .interests li {
+        padding-block: 0;
+        overflow: hidden;
+    }
+    .interests li span {
+        grid-area: 1 / 1;
+        display: flex;
+        align-items: center;
+        height: 23px;
+        transition: transform .32s cubic-bezier(.22,.72,.22,1);
+    }
+    .interests span + span {
+        color: var(--paper);
+        transform: translateY(100%);
+    }
+    .interests li:hover span:first-child { transform: translateY(-100%); }
+    .interests li:hover span + span { transform: translateY(0); }
+    .about-page:has(.interests li:hover) .project-cursor::before {
+        transform: scale(.035);
+        opacity: .6;
+        transition-duration: .15s;
+    }
+}
+
+.archive h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1em;
+    margin-bottom: 23px;
+    font-size: 12px;
+    letter-spacing: .04em;
+    font-weight: 400;
+    color: #bbb;
+}
+
+.archive h2 span {
+    color: #f2f2f2;
+    letter-spacing: .045em;
+    font-weight: 700;
+}
+
+.frames {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 100px 25px;
+}
+
+.frame {
+    aspect-ratio: 35 / 51;
+}
+
+.frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.archive figcaption {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.closing {
+    position: relative;
+    isolation: isolate;
+    background: var(--paper);
+    min-height: 568px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 90px var(--gutter);
+}
+
+.closing::before { opacity: .026; }
+.closing .prose { max-width: 36em; }
+.closing p + p { color: #343a44; }
+
+.closing small {
+    margin-block: 2rem 1rem;
+    color: var(--secondary-text-color);
+    font-size: 12px;
+    letter-spacing: .04em;
+}
+
+@media (max-width: 809px) {
+    .about-page { --gutter: 20px; }
+    .opening h1 span { font-size: 10px; }
+    .introduction { padding: 112px 10px 72px; }
+    .prose p:first-child { font-size: 20px; line-height: 1.7; }
+    .frames { grid-template-columns: 1fr; row-gap: 56px; }
+    .interests { gap: 8px; margin-top: 32px; }
+    .about { padding-bottom: 64px; }
+}
+
+@media (max-width: 360px) {
+    .opening h1 span { display: block; margin: .4em 0 0; }
+    .introduction { padding-inline: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .introduction { animation: arrive .65s ease-out; }
+
+    @keyframes arrive {
+        from { opacity: 0; transform: translateY(12px); }
+    }
+}
+
+/* 短屏和窄屏让结尾随正文滚动，避免较长的段落被顶栏遮住。 */
+@media (prefers-reduced-motion: no-preference) and (min-width: 721px) and (min-height: 740px) {
+    .closing:not(:focus-within) { position: sticky; bottom: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .back .link-content { transition: none; }
+}
+
+/* 仅用于空图位的黑白印刷纹理。 */
+[data-placeholder] {
+    height: 100%;
+    background: #ddd;
+}
+
+[data-placeholder]::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: var(--grain);
+    mix-blend-mode: luminosity;
+}
+
+[data-placeholder="horizon"] {
+    background:
+        linear-gradient(155deg, transparent 63%, #191919 63.2%, #080808),
+        linear-gradient(191deg, transparent 68%, #494949 68.2%, #111),
+        radial-gradient(circle at 66% 35%, #fff 0 7%, transparent 7.2%),
+        linear-gradient(#383838, #eee 75%);
+}
+
+[data-placeholder="fold"] {
+    background:
+        linear-gradient(37deg, #ccc, #fff 43%, transparent 43.2%),
+        repeating-linear-gradient(122deg, #222, #aaa 5%, #eee 11%);
+}
+
+[data-placeholder="orbit"] {
+    background: radial-gradient(circle at 35% 65%, #eee 8%, #111 8.3%, #383838 39%, #111 52%, #eee 52.3%);
+}
+
+[data-placeholder="light"] {
+    background:
+        linear-gradient(116deg, #151515 25%, transparent 25.2% 58%, #171717 58.2%),
+        linear-gradient(25deg, #111 40%, #ddd 40.2%, #fafafa 67%, #666 67.2%);
+}
+
+[data-placeholder="wave"] {
+    background: repeating-radial-gradient(ellipse 80% 150% at 85% 158%, #111, #eee 2%, #eee 2.3%, #111 3%);
+}
+
+[data-placeholder="arc"] {
+    background: radial-gradient(ellipse 120% 75% at 5% 70%, #171717 40%, #aaa 62%, #eee 63%, #eee 65%, #171717 66%);
+}
+
+[data-placeholder="screen"] {
+    background: repeating-linear-gradient(0deg, #1118 0 1px, transparent 1px 5px),
+        radial-gradient(ellipse at 40% 35%, white 15%, silver 26%, #111 56%);
+}
+
+[data-placeholder="steps"] {
+    background: repeating-conic-gradient(from 30deg at 0 100%, #eee, #333 6deg, #111 10deg);
+}
