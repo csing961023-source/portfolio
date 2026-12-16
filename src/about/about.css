@@ -14,7 +14,6 @@
     --gutter: 30px;
     --ink: #15171b;
     --paper: #f0f2f5;
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23n)' opacity='.48' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
     overflow: visible;
     background: var(--paper);
     color: var(--ink);
@@ -209,27 +208,83 @@
 .frames {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 100px 25px;
+    gap: 96.5px 25px;
+}
+
+.photo-panel {
+    display: grid;
+    grid-auto-rows: minmax(0, 1fr);
+    aspect-ratio: 35 / 51;
+    background: #000;
+}
+
+.photo-panel.pair {
+    padding: 8% 9%;
+    row-gap: 5%;
 }
 
 .frame {
-    aspect-ratio: 35 / 51;
+    display: block;
+    position: relative;
+    width: 100%;
+    border: 0;
+    background: transparent;
 }
 
-.frame img {
+.frame.original {
+    justify-self: center;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+}
+
+.frame.original :is(img, video) { object-fit: contain; }
+
+.frame img,
+.frame video {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
+    object-position: var(--position, center);
 }
 
+button.frame { cursor: pointer; }
+button.frame:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; color: var(--paper); }
+button.frame:hover > img,
+.frame.original:hover > img { transform: none; }
+
+.frame video {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.frame[aria-pressed="true"] video { opacity: 1; }
+
 .archive figcaption {
+    display: flex;
+    align-items: center;
+    gap: 9px;
     margin-top: 12px;
     font-size: 14px;
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
+
+.photo-panel:has(video) + figcaption::after {
+    content: "";
+    width: 12px;
+    height: 12px;
+    border: 1px dotted currentColor;
+    border-radius: 50%;
+    background: radial-gradient(circle, currentColor 2px, transparent 2.5px 3.5px, currentColor 4px 4.5px, transparent 5px);
+    opacity: .7;
+}
+
+.photo-panel:has([aria-pressed="true"]) + figcaption::after { color: #ffda68; opacity: 1; }
 
 .closing {
     position: relative;
@@ -259,7 +314,7 @@
     .opening h1 span { font-size: 10px; }
     .introduction { padding: 112px 10px 72px; }
     .prose p:first-child { font-size: 20px; line-height: 1.7; }
-    .frames { grid-template-columns: 1fr; row-gap: 56px; }
+    .frames { grid-template-columns: 1fr; row-gap: 50px; }
     .interests { gap: 8px; margin-top: 32px; }
     .about { padding-bottom: 64px; }
 }
@@ -271,6 +326,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .introduction { animation: arrive .65s ease-out; }
+    .frame video { transition: opacity .18s ease; }
 
     @keyframes arrive {
         from { opacity: 0; transform: translateY(12px); }
@@ -284,59 +340,4 @@
 
 @media (prefers-reduced-motion: reduce) {
     .back .link-content { transition: none; }
-}
-
-/* 仅用于空图位的黑白印刷纹理。 */
-[data-placeholder] {
-    height: 100%;
-    background: #ddd;
-}
-
-[data-placeholder]::after {
-    content: "";
-    display: block;
-    height: 100%;
-    background: var(--grain);
-    mix-blend-mode: luminosity;
-}
-
-[data-placeholder="horizon"] {
-    background:
-        linear-gradient(155deg, transparent 63%, #191919 63.2%, #080808),
-        linear-gradient(191deg, transparent 68%, #494949 68.2%, #111),
-        radial-gradient(circle at 66% 35%, #fff 0 7%, transparent 7.2%),
-        linear-gradient(#383838, #eee 75%);
-}
-
-[data-placeholder="fold"] {
-    background:
-        linear-gradient(37deg, #ccc, #fff 43%, transparent 43.2%),
-        repeating-linear-gradient(122deg, #222, #aaa 5%, #eee 11%);
-}
-
-[data-placeholder="orbit"] {
-    background: radial-gradient(circle at 35% 65%, #eee 8%, #111 8.3%, #383838 39%, #111 52%, #eee 52.3%);
-}
-
-[data-placeholder="light"] {
-    background:
-        linear-gradient(116deg, #151515 25%, transparent 25.2% 58%, #171717 58.2%),
-        linear-gradient(25deg, #111 40%, #ddd 40.2%, #fafafa 67%, #666 67.2%);
-}
-
-[data-placeholder="wave"] {
-    background: repeating-radial-gradient(ellipse 80% 150% at 85% 158%, #111, #eee 2%, #eee 2.3%, #111 3%);
-}
-
-[data-placeholder="arc"] {
-    background: radial-gradient(ellipse 120% 75% at 5% 70%, #171717 40%, #aaa 62%, #eee 63%, #eee 65%, #171717 66%);
-}
-
-[data-placeholder="screen"] {
-    background: repeating-linear-gradient(0deg, #1118 0 1px, transparent 1px 5px),
-        radial-gradient(ellipse at 40% 35%, white 15%, silver 26%, #111 56%);
-}
-
-[data-placeholder="steps"] {
-    background: repeating-conic-gradient(from 30deg at 0 100%, #eee, #333 6deg, #111 10deg);
 }

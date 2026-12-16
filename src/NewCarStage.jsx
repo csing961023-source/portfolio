@@ -78,7 +78,7 @@ export default function NewCarStage({
     useEffect(() => {
         const canvas = canvasRef.current;
         const root = rootRef.current;
-        // The ring renders into the stage's right-hand viewer, so everything is
+        // The ring renders into the stage's upper viewer, so everything is
         // measured and hit-tested against that box.
         const viewer = viewerRef.current;
         if (!canvas || !root || !viewer) return undefined;
@@ -1014,7 +1014,7 @@ export default function NewCarStage({
     const total = items.length;
     const num = (n) => String(n + 1).padStart(2, "0");
     const title = item.region || item.car || "";
-    const sub = item.region ? item.car : "";
+    const sub = item.region ? item.car.replace(/ \d$/, "").replace(/^su7$/i, "小米 SU7").replace(/^YU7$/, "小米 YU7") : "";
     // Drop the outgoing copy once its melt has played, so the heading's text
     // content matches what is on screen (the layer is behind aria-hidden, but a
     // stale duplicate in the DOM is still a lie).
@@ -1027,14 +1027,8 @@ export default function NewCarStage({
         closeRef.current && closeRef.current();
     }, []);
 
-    // The annotation melts rather than fades: two stacked copies inside a blur +
-    // alpha-threshold filter, so the outgoing and incoming words fuse into one
-    // shape for a moment instead of ghosting past each other.
-    const meltKey = front;
-    const showPrev = prevFront !== front;
-
     return (
-        <div className="project-stage project-stage--ring" ref={rootRef} data-ready={ready ? "1" : "0"}>
+        <div className="project-stage project-stage--ring" role="dialog" aria-modal="true" aria-label="新车预告系列海报" ref={rootRef} data-ready={ready ? "1" : "0"}>
             <div className="project-stage__scrim" onClick={onCloseClick} aria-hidden="true" />
 
             {/* the neighbouring projects, same peeks as the other four stages */}
@@ -1062,97 +1056,8 @@ export default function NewCarStage({
             )}
 
             <div className="project-stage__card">
-                <div className="project-stage__info" aria-live="polite">
-                    <span className="ncar__index project-stage__index">
-                        {num(front)}
-                        <i>/</i>
-                        {total}
-                    </span>
-                    <h2 className="project-stage__title">
-                        <span className="ncar-swap" key={meltKey}>
-                            <span className="ncar-swap__item"><TitlePhrases text={title} /></span>
-                            {showPrev && (
-                                <span
-                                    className="ncar-swap__item ncar-swap__item--out"
-                                    aria-hidden="true"
-                                    onAnimationEnd={() => setPrevFront(front)}
-                                >
-                                    <TitlePhrases text={items[Math.min(prevFront, items.length - 1)]?.region ||
-                                        items[Math.min(prevFront, items.length - 1)]?.car ||
-                                        ""} />
-                                </span>
-                            )}
-                        </span>
-                    </h2>
-                    <div className="project-stage__intro">
-                        {sub && <p className="ncar__car">{sub}</p>}
-                        <p className="project-stage__desc" key={meltKey}>
-                            {item.desc || "地域说明待补"}
-                        </p>
-                    </div>
-                    <div className="project-stage__meta">
-                        <button
-                            type="button"
-                            className="project-stage__link"
-                            onClick={() => engineRef.current && engineRef.current.stepBy(1)}
-                            aria-label="下一张海报"
-                        >
-                            <span aria-hidden="true">↗</span>
-                        </button>
-                        <span className="project-stage__year">{item.year || year || "2026"}</span>
-                        <span
-                            className="project-stage__award"
-                            role="img"
-                            aria-label={award || "系列海报"}
-                        >
-                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                <path
-                                    d="M7 4h10v3.5a5 5 0 0 1-10 0V4Z"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinejoin="round"
-                                />
-                                <path
-                                    d="M7 5.5H4.6a2.4 2.4 0 0 0 2.4 4M17 5.5h2.4a2.4 2.4 0 0 1-2.4 4"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinecap="round"
-                                />
-                                <path
-                                    d="M12 12.5V16m-3 3.2h6"
-                                    stroke="currentColor"
-                                    strokeWidth="1.6"
-                                    strokeLinecap="round"
-                                />
-                            </svg>
-                        </span>
-                    </div>
-                    {/* Same ring as the other projects, but here it reports the
-                        position in the series instead of a scroll offset. */}
-                    <div
-                        className="project-stage__ring"
-                        role="progressbar"
-                        aria-label="海报系列进度"
-                        aria-valuemin={1}
-                        aria-valuemax={total}
-                        aria-valuenow={front + 1}
-                        style={{ "--progress": (front + 1) / total }}
-                    >
-                        <svg viewBox="0 0 36 36" aria-hidden="true">
-                            <circle className="project-stage__ring-track" cx="18" cy="18" r="15.5" />
-                            <circle className="project-stage__ring-progress" cx="18" cy="18" r="15.5" />
-                        </svg>
-                    </div>
-
-                    {/* the project's own keyword folder, same widget as the other stages */}
-                    <ProjectFloat config={folderFloat} />
-                </div>
-
                 <div className="project-stage__viewer ncar__viewer" ref={viewerRef}>
                     <canvas className="ncar__canvas" ref={canvasRef} aria-hidden="true" />
-                    <p className="ncar__hint">
-                        滚轮 / 拖拽 转动海报环 · 点击卡片转到正面 · ← → 切换
-                    </p>
                     {failed && (
                         <div className="ncar__fallback">
                             <strong>{failed}</strong>
@@ -1169,15 +1074,48 @@ export default function NewCarStage({
                     )}
                 </div>
 
-                <button
-                    type="button"
-                    className="project-stage__close"
-                    onClick={onCloseClick}
-                    aria-label="关闭项目"
-                >
-                    <span aria-hidden="true">✕</span>
-                </button>
+                <section className="others__brief ncar__brief">
+                    <header aria-live="polite" aria-atomic="true">
+                        <div
+                            className="project-stage__ring"
+                            role="progressbar"
+                            aria-label="海报系列进度"
+                            aria-valuemin={1}
+                            aria-valuemax={total}
+                            aria-valuenow={front + 1}
+                            style={{ "--progress": (front + 1) / total }}
+                        >
+                            <svg viewBox="0 0 36 36" aria-hidden="true">
+                                <circle className="project-stage__ring-track" cx="18" cy="18" r="15.5" />
+                                <circle className="project-stage__ring-progress" cx="18" cy="18" r="15.5" />
+                            </svg>
+                        </div>
+                        <h2>
+                            <span className="ncar-swap" key={front}>
+                                <span className="ncar-swap__item"><TitlePhrases text={title} /></span>
+                                {prevFront !== front && (
+                                    <span
+                                        className="ncar-swap__item ncar-swap__item--out"
+                                        aria-hidden="true"
+                                        onAnimationEnd={() => setPrevFront(front)}
+                                    >
+                                        <TitlePhrases text={items[prevFront].region || items[prevFront].car} />
+                                    </span>
+                                )}
+                            </span>
+                        </h2>
+                        <p>{[item.year || year, sub, num(front) + " / " + total].filter(Boolean).join(" · ")}</p>
+                    </header>
+                    <div>
+                        <p className="others__note" key={front}>{item.desc || award}</p>
+                        {!failed && <p className="others__hint">滚轮或拖动转盘，点击海报转到正面</p>}
+                    </div>
+                    <ProjectFloat compact config={folderFloat} />
+                </section>
             </div>
+            <button type="button" className="project-stage__close" autoFocus onClick={onCloseClick} aria-label="关闭项目">
+                <span aria-hidden="true">✕</span>
+            </button>
         </div>
     );
 }

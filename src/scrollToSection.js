@@ -1,6 +1,6 @@
 let cancelScroll;
 
-// Opt in only the directory and return link. Modal scrollers keep their own behavior.
+// Only page navigation opts in. Modal scrollers keep their own behavior.
 export function scrollToSection(event) {
     const link = event.currentTarget;
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey ||
@@ -18,7 +18,7 @@ export function scrollToSection(event) {
     const start = window.scrollY;
     const home = hash === '#portfolio-top';
     const duration = Math.min(2400, 600 + 160 * distance / window.innerHeight);
-    // Save the directory position before moving so Back returns to the link.
+    // Save the current position before moving so Back returns to the link.
     if (!home && location.hash !== hash) history.pushState(history.state, '', hash);
 
     const events = new AbortController();

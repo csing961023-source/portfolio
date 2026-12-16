@@ -1,6 +1,11 @@
 import "./style.css";
 import Orchestrator from "./ThreeJS/Orchestrator.js";
 import gsap from "gsap";
+import { scrollToSection } from "./scrollToSection.js";
+
+for (const link of document.querySelectorAll('#portfolio-top a[href="#personal-introduction"]')) {
+    link.addEventListener("click", scrollToSection);
+}
 
 const orchestrator = new Orchestrator(document.querySelector("canvas.webgl"));
 
