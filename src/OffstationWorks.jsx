@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import PosterBrowser from './PosterBrowser';
-import DesignIntroModal from './DesignIntroModal';
+import ProjectStage from './ProjectStage';
 import ChannelCase from './ChannelCase';
 import { wandaProject } from './WandaCase';
 import { chapterTitles } from './chapter-titles';
@@ -55,7 +55,7 @@ export default function OffstationWorks() {
             <PosterBrowser chapter="品牌站外运营" items={galleryItems} collections={collections}
                 onOpen={setOpenIndex} modalOpen={openIndex !== null} />
             {openIndex !== null && (
-                <DesignIntroModal items={galleryItems} index={openIndex} onClose={close} onStep={step} />
+                <ProjectStage items={galleryItems} index={openIndex} onClose={close} onStep={step} />
             )}
         </div>
     );

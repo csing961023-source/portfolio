@@ -71,6 +71,15 @@ export default function Lanyard({
   lanyardImage = null,
   lanyardWidth = 1
 }: LanyardProps) {
+  // Start the independent requests together when the card is revealed.
+  // Otherwise each suspended hook waits for the preceding asset to resolve.
+  useEffect(() => {
+    useGLTF.preload(cardGLB);
+    useTexture.preload(lanyardImage || lanyard);
+    if (frontImage) useTexture.preload(frontImage);
+    if (backImage) useTexture.preload(backImage);
+  }, [frontImage, backImage, lanyardImage]);
+
   const [isMobile, setIsMobile] = useState<boolean>(() => typeof window !== 'undefined' && window.matchMedia('(orientation: portrait)').matches);
 
   useEffect(() => {
@@ -253,6 +262,9 @@ function Band({
     () =>
       new THREE.CatmullRomCurve3([new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()])
   );
+  const divisions = isMobile ? 16 : 32;
+  const samples = useMemo(() => new Float32Array((divisions + 1) * 3), [divisions]);
+  const sample = useMemo(() => new THREE.Vector3(), []);
   const [dragged, drag] = useState<false | THREE.Vector3>(false);
   const [hovered, hover] = useState(false);
 
@@ -288,14 +300,27 @@ function Band({
     if (fixed.current) {
       [j1, j2].forEach(ref => {
         const lerped = getLerped(ref.current);
-        const clampedDistance = Math.max(0.1, Math.min(1, lerped.distanceTo(ref.current.translation())));
-        lerped.lerp(ref.current.translation(), delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed)));
+        const position = ref.current.translation();
+        const clampedDistance = Math.max(0.1, Math.min(1, lerped.distanceTo(position)));
+        lerped.lerp(position, Math.min(1, delta * (minSpeed + clampedDistance * (maxSpeed - minSpeed))));
       });
       curve.points[0].copy(j3.current.translation());
       curve.points[1].copy(getLerped(j2.current));
       curve.points[2].copy(getLerped(j1.current));
       curve.points[3].copy(fixed.current.translation());
-      band.current.geometry.setPoints(curve.getPoints(isMobile ? 16 : 32));
+      // Reuse the sampled path and skip mesh uploads when the rope settles.
+      let changed = false;
+      for (let i = 0; i <= divisions; i++) {
+        curve.getPoint(i / divisions, sample);
+        const offset = i * 3;
+        if (Math.abs(samples[offset] - sample.x) > 0.00001 ||
+            Math.abs(samples[offset + 1] - sample.y) > 0.00001 ||
+            Math.abs(samples[offset + 2] - sample.z) > 0.00001) {
+          changed = true;
+          sample.toArray(samples, offset);
+        }
+      }
+      if (changed) band.current.geometry.setPoints(samples);
       ang.copy(card.current.angvel());
       rot.copy(card.current.rotation());
       card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z }, true);

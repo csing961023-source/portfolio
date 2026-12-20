@@ -5,6 +5,9 @@ import { OTHERS } from "./folderCollections";
 import ProjectFloat from "./ProjectFloat";
 import "./FolderGalleryStage.css";
 
+// Rotating the ring only moves the wrappers. Keep the glass surfaces stable.
+const RingFolder = React.memo(Folder);
+
 /* -------------------------------------------------------------------------
    The folder-ring stage, shared by two screen-4 projects:
 
@@ -71,6 +74,18 @@ export default function FolderGalleryStage({
     const ring = useRef({ rot: 0, target: null, vel: 0, dragging: false, lastX: 0, moved: 0, raf: 0, painted: 0 });
     const [tick, setTick] = useState(0);
 
+    const openHandlers = React.useMemo(() => groups.map((_, i) => (open) => {
+        if (open) {
+            const r = ring.current;
+            const base = Math.round(r.rot);
+            r.target = base + slotOffset(i, base);
+            r.wake();
+            setOpenIndex(i);
+        } else {
+            setOpenIndex(current => current === i ? null : current);
+        }
+    }), [groups, slotOffset]);
+
     // A new dataset means a new ring: reset the folder/sizes views too.
     useEffect(() => {
         setSelected(null);
@@ -84,7 +99,12 @@ export default function FolderGalleryStage({
     /* ---------------------------------------------------- ring animation */
     useEffect(() => {
         const r = ring.current;
-        let last = performance.now();
+        let last;
+        r.wake = () => {
+            if (r.raf) return;
+            last = performance.now();
+            r.raf = requestAnimationFrame(frame);
+        };
         const frame = (now) => {
             const dt = Math.min(0.05, (now - last) / 1000);
             last = now;
@@ -122,9 +142,10 @@ export default function FolderGalleryStage({
                 r.painted = r.rot;
                 setTick((n) => (n + 1) % 1000000);
             }
-            r.raf = requestAnimationFrame(frame);
+            // No idle loop. During a drag, pointer events schedule the paint.
+            const moving = r.target != null || r.vel !== 0 || !Number.isInteger(r.rot);
+            r.raf = !r.dragging && moving ? requestAnimationFrame(frame) : 0;
         };
-        r.raf = requestAnimationFrame(frame);
         return () => cancelAnimationFrame(r.raf);
     }, []);
 
@@ -151,11 +172,14 @@ export default function FolderGalleryStage({
         // a slot per ~140px of travel
         const d = dx / 140;
         r.rot -= d;
+        r.wake();
         r.vel = Math.max(-2, Math.min(2, -d / 0.016));
     }, []);
 
     const onPointerUp = useCallback(() => {
+        if (!ring.current.dragging) return;
         ring.current.dragging = false;
+        ring.current.wake();
         // clear the drag distance so the next click is read as a click
         window.setTimeout(() => {
             ring.current.moved = 0;
@@ -173,6 +197,7 @@ export default function FolderGalleryStage({
         const steps = Math.abs(delta) >= 40 ? Math.sign(delta) : delta / 40;
         const base = r.target != null ? r.target : Math.round(r.rot);
         r.target = base - steps;
+        r.wake();
         r.vel = 0;
     }, []);
 
@@ -189,6 +214,7 @@ export default function FolderGalleryStage({
         setOpenIndex(null);
         const base = Math.round(r.target ?? r.rot);
         r.target = base + dir;
+        r.wake();
         setSelected(current => current === null ? null : (current + dir + count) % count);
     }, [count]);
 
@@ -299,6 +325,9 @@ export default function FolderGalleryStage({
                                     // only three folders are ever on screen: the front
                                     // one and its two neighbours; the rest slide in
                                     const hidden = Math.abs(o) > 1.35;
+                                    // Prepare glass just beyond the visible slots. Retain the folder
+                                    // contents and drag state without a GL context on the far side.
+                                    const near = Math.abs(o) < 1.95;
                                     const rad = o * stepAngle;
                                     const x = Math.sin(rad) * xRadius;
                                     const y = (1 - Math.cos(rad)) * yRadius;
@@ -340,13 +369,14 @@ export default function FolderGalleryStage({
                                                 // a slot short
                                                 const base = Math.round(r.target != null ? r.target : r.rot);
                                                 r.target = base + slotOffset(i, base);
+                                                r.wake();
                                             }}
                                         >
                                             <div className="others__open">
                                                 {/* the folder owns its own open/close: clicking
                                                     it flaps the four sheets out in place, so
                                                     nothing is unmounted mid-animation */}
-                                                <Folder
+                                                <RingFolder
                                                     label={g.label || ""}
                                                     ariaLabel={isFront ? g.label + "海报文件夹" : "切换到" + g.label}
                                                     items={g.folderItems}
@@ -355,19 +385,13 @@ export default function FolderGalleryStage({
                                                     layout="row"
                                                     intro={false}
                                                     color="#d9d5cc"
-                                                    variant="glass"
+                                                    variant={near ? "glass" : "solid"}
                                                     frost={0.1}
                                                     theme="light"
                                                     openOn="click"
                                                     zoomOnClick
                                                     peek
-                                                    onOpenChange={(v) => {
-                                                        if (v) {
-                                                            ring.current.target = Math.round(rot) + slotOffset(i, Math.round(rot));
-                                                            setOpenIndex(i);
-                                                        }
-                                                        else setOpenIndex((cur) => (cur === i ? null : cur));
-                                                    }}
+                                                    onOpenChange={openHandlers[i]}
                                                 />
                                             </div>
                                         </div>

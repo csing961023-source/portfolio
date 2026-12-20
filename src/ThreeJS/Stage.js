@@ -101,7 +101,6 @@ export default class Stage {
                 uniform float     uWaveSpeed;
                 uniform float     uWaveFreq;
                 uniform float     uWaveWidth;
-                uniform float     uFadeTime;
                 uniform float     uAmplitude;
                 uniform float     uJitter;
                 uniform float     uMaxHeight;
@@ -129,7 +128,7 @@ export default class Stage {
                     float totalWeight = 0.0;
 
                     for ( int i = 0; i < uTrailCount; i++ ) {
-                        // texel layout: (worldX, worldZ, age, distDelta)
+                        // texel layout: (worldX, worldZ, age, faded distance)
                         vec4 td = texture2D(
                             uTrailTexture,
                             vec2( ( float(i) + 0.5 ) / 128.0, 0.5 )
@@ -140,10 +139,9 @@ export default class Stage {
 
                         // Gaussian envelope centred on the expanding wavefront
                         float window = exp( -( relDist * relDist ) / ( uWaveWidth * uWaveWidth ) );
-                        // Exponential time-fade + distance attenuation
-                        float fade   = exp( -td.b / uFadeTime );
+                        // The per-point time fade is already in td.a.
                         float atten  = 1.0 / ( 1.0 + dist * 0.1 );
-                        float weight = fade * window * atten * td.a; // td.a is distDelta, used to weaken waves from closely spaced trail points
+                        float weight = window * atten * td.a;
 
                         waveHeight  += weight * cos( uWaveFreq * relDist );
                         totalWeight += weight;
@@ -183,7 +181,6 @@ export default class Stage {
             const mu = this.mouseTrail.uniforms;
             shader.uniforms.uTrailTexture = mu.uTrailTexture;
             shader.uniforms.uTrailCount = mu.uTrailCount;
-            shader.uniforms.uFadeTime = mu.uFadeTime;
             shader.uniforms.uWaveSpeed = { value: this.params.waveSpeed };
             shader.uniforms.uWaveFreq = { value: this.params.waveFrequency };
             shader.uniforms.uWaveWidth = { value: this.params.waveWidth };
@@ -226,7 +223,6 @@ export default class Stage {
             const mu = this.mouseTrail.uniforms;
             shader.uniforms.uTrailTexture = mu.uTrailTexture;
             shader.uniforms.uTrailCount = mu.uTrailCount;
-            shader.uniforms.uFadeTime = mu.uFadeTime;
             shader.uniforms.uWaveSpeed = { value: this.params.waveSpeed };
             shader.uniforms.uWaveFreq = { value: this.params.waveFrequency };
             shader.uniforms.uWaveWidth = { value: this.params.waveWidth };
@@ -350,14 +346,10 @@ export default class Stage {
         // ── Trail wave controls ───────────────────────────────────────────────
         const trailFolder = this.gui.addFolder("Trail");
         const mw = this.mouseTrail;
-        const mu = mw.uniforms;
 
         trailFolder
             .add(mw.params, "fadeTime", 0.2, 6, 0.1)
-            .name("Fade Time")
-            .onChange((v) => {
-                mu.uFadeTime.value = v;
-            });
+            .name("Fade Time");
 
         trailFolder
             .add(mw.params, "trailSpacing", 0.1, 3, 0.05)

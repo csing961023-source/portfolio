@@ -13,9 +13,9 @@ const MAX_TRAIL = 128;
  *   .r = world X
  *   .g = world Z
  *   .b = age (seconds since the point was created)
- *   .a = unused
+ *   .a = distance travelled × time fade
  *
- * The vertex shader in World.js reads this texture and, for every cube,
+ * The vertex shader in Stage.js reads this texture and, for every cube,
  * sums the wave contributions from each live trail point:
  *   - an outward-expanding Gaussian envelope centred on the wavefront
  *   - cosine oscillation relative to the wavefront position
@@ -25,9 +25,7 @@ const MAX_TRAIL = 128;
  * ----------
  *   uniforms  – object whose entries can be directly assigned to
  *               shader.uniforms inside onBeforeCompile
- *   params    – tweak { fadeTime, trailSpacing };
- *               GUI onChange handlers should also update
- *               the corresponding uniform.value (see World.js setGUI)
+ *   params    – tweak { fadeTime, trailSpacing }
  *   update(delta)  – call once per frame with delta in seconds
  *   dispose()      – removes event listeners and frees the texture
  */
@@ -77,12 +75,11 @@ export default class MouseTrail {
         );
         this.trailTexture.needsUpdate = true;
 
-        // Uniform objects — assigned by reference in World.js onBeforeCompile
+        // Uniform objects — assigned by reference in Stage.js onBeforeCompile
         // so mutations here are automatically reflected in the shader each frame.
         this._uniforms = {
             uTrailTexture: { value: this.trailTexture },
             uTrailCount: { value: 0 },
-            uFadeTime: { value: this.params.fadeTime },
         };
 
         // Pointer event rect caching
@@ -135,7 +132,8 @@ export default class MouseTrail {
             }
         }
 
-        // Upload the latest MAX_TRAIL live points to the texture
+        // Age attenuation is identical for every vertex and both render passes.
+        // Evaluate it once per point instead of inside the shader loop.
         const count = Math.min(this.trail.length, MAX_TRAIL);
 
         if (count > 0 || this._uniforms.uTrailCount.value > 0) {
@@ -144,7 +142,8 @@ export default class MouseTrail {
                 this.trailData[ti] = this.trail[i].x;
                 this.trailData[ti + 1] = this.trail[i].z;
                 this.trailData[ti + 2] = this.trail[i].age;
-                this.trailData[ti + 3] = this.trail[i].distDelta;
+                this.trailData[ti + 3] = this.trail[i].distDelta *
+                    Math.exp(-this.trail[i].age / this.params.fadeTime);
             }
             this.trailTexture.needsUpdate = true;
             this._uniforms.uTrailCount.value = count;

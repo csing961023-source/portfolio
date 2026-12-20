@@ -962,6 +962,7 @@ export default function NewCarStage({
 
         return () => {
             disposed = true;
+            atlasImg.onload = atlasImg.onerror = null;
             cancelAnimationFrame(raf);
             ro.disconnect();
             viewer.removeEventListener("pointermove", onMove);
@@ -973,6 +974,7 @@ export default function NewCarStage({
             gl.deleteBuffer(quad);
             gl.deleteTexture(atlasTex);
             gl.deleteTexture(asciiTex);
+            if (!canvas.isConnected) gl.getExtension("WEBGL_lose_context")?.loseContext();
             if (window.__ncar === engine) delete window.__ncar;
             engineRef.current = null;
         };

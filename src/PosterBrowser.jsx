@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import AccordionGallery from './AccordionGallery';
 import TitlePhrases from './TitlePhrases';
 import './PosterBrowser.css';
@@ -32,8 +32,14 @@ export default function PosterBrowser({
     const touchPreview = useRef(false);
     const rail = useRef(null);
     const opener = useRef(null);
+    const track = useRef(null);
 
     const count = items.length;
+    const centerSelection = useEffectEvent(() => {
+        if (!track.current) return;
+        const { stride, start } = track.current;
+        rail.current.scrollLeft = active * stride + start;
+    });
 
     // Fixed-height rails fit the artwork vertically. A wider track can still
     // scroll to centre the selection on phones with many projects.
@@ -49,16 +55,24 @@ export default function PosterBrowser({
             const ratio = fitHeight ? el.clientHeight * .75 / usable
                 : count > 9 ? el.clientWidth * .8 / usable : .42;
             setExpandRatio(ratio);
-            if (gallery.clientWidth <= el.clientWidth) return;
+            if (gallery.clientWidth <= el.clientWidth) {
+                track.current = null;
+                return;
+            }
             const wide = usable * ratio;
             const stride = (usable - wide) / Math.max(1, count - 1) + gap;
-            el.scrollLeft = active * stride + (wide - el.clientWidth) / 2;
+            track.current = { stride, start: (wide - el.clientWidth) / 2 };
+            centerSelection();
         };
         align();
         const observer = new ResizeObserver(align);
         observer.observe(el);
         return () => observer.disconnect();
-    }, [grid, active, count]);
+    }, [grid, count]);
+
+    useLayoutEffect(() => {
+        if (!grid) centerSelection();
+    }, [grid, active]);
 
     // Keep the visible chapter anchored when rotation reflows the sections above it.
     useEffect(() => {

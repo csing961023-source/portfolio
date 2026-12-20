@@ -1,14 +1,14 @@
 import PosterBrowser from "./PosterBrowser";
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useState } from "react";
 import { createRoot } from "react-dom/client";
-import Prism from "./Prism";
-import { observeSceneVisibility } from "./observeSceneVisibility";
+import ScrollExpand from "./ScrollExpand";
+import CopyLine from "../a24-clone/src/CopyLine";
 import { chapterTitles } from './chapter-titles';
 import FoldText from "./FoldText";
 import TextType from "./TextType";
 import HoverImageReveal from "./HoverImageReveal";
 import PortfolioDialogue from "./PortfolioDialogue";
-import DesignIntroModal from "./DesignIntroModal";
+import ProjectStage from "./ProjectStage";
 import OffstationWorks, { offstationProjects } from "./OffstationWorks";
 import ArticleWorks from "./ArticleWorks";
 import { articleProjects } from "./article-projects";
@@ -16,14 +16,11 @@ import OthersWorks, { otherProjects } from "./OthersWorks";
 import DriftWall from "./DriftWall";
 import SeasonPosters, { seasonCover } from "./SeasonPosters";
 import YaodongfangCase from "./YaodongfangCase";
-import NewCarStage from "./NewCarStage";
-import FolderGalleryStage from "./FolderGalleryStage";
-import { COLLECTIONS } from "./folderCollections";
 import { ResumeApp } from "./ResumeModal";
 import { ContactApp } from "./ContactModal";
 import PortfolioClosing from "./PortfolioClosing";
-import { ITEMS as NEWCAR_ITEMS, CARD as NEWCAR_CARD } from "./newcar/items";
-import backPhoto from "./assets/lanyard/back-photo.png";
+import { ITEMS as NEWCAR_ITEMS } from "./newcar/items";
+import sailboat from "./assets/intro-sailboat-2x.webp";
 import workKol from "./assets/screen4/work-01-kol.jpg";
 import workChristmas from "./assets/screen4/work-02-christmas.jpg";
 import workArmy from "./assets/screen4/work-03-army.jpg";
@@ -73,150 +70,32 @@ import NewYear2027Case from "./NewYear2027Case";
 import AnnualReportCase from "./AnnualReportCase";
 import annualReportCover from "./assets/screen5/annual-report/social.webp";
 
-// Screen 2: full-screen generative Prism background + Lanyard card (drops in
-// when screen 2 is fully in view) + center-right FoldText intro block.
-function Screen2() {
-    const rootRef = useRef(null);
-    const slotRef = useRef(null);
-    const [active, setActive] = useState(false);
-    const [visited, setVisited] = useState(false);
-    const [Lanyard, setLanyard] = useState(null);
-    const [revealed, setRevealed] = useState(false);
-
-    useEffect(() => observeSceneVisibility(rootRef.current, visible => {
-        setActive(visible);
-        if (visible) setVisited(true);
-    }), []);
-
-    // Start fetching during the scroll, then animate the slot only once its module is ready.
-    useEffect(() => {
-        if (!active || Lanyard) return;
-        let cancelled = false;
-        import("./Lanyard")
-            .then(module => {
-                if (!cancelled) setLanyard(() => module.default);
-            })
-            .catch(error => console.error("Could not load the lanyard", error));
-        return () => { cancelled = true; };
-    }, [active, Lanyard]);
-
-    useEffect(() => {
-        const target = rootRef.current;
-        if (!target || revealed) return;
-
-        // Primary trigger: root = a thin strip at the top of the viewport
-        // (rootMargin shrinks the root's bottom by 99.5%). Fires when screen
-        // 2's top reaches the viewport top — i.e. screen 2 is fully revealed.
-        // threshold 0 + a non-zero strip avoids the threshold:1.0
-        // fractional-pixel dead zone (where 100vh never exactly equals the
-        // viewport, so the observer would NEVER fire).
-        const io = new IntersectionObserver(
-            (entries) => {
-                for (const entry of entries) {
-                    if (entry.isIntersecting) {
-                        setRevealed(true);
-                        io.disconnect();
-                    }
-                }
-            },
-            { rootMargin: "0px 0px -99.5% 0px", threshold: 0 }
-        );
-        io.observe(target);
-
-        // Fallback trigger: a plain scroll check (screen 2 sits exactly one
-        // viewport-height down in this layout). Guarantees the reveal even if
-        // the observer misbehaves in some browser.
-        const onScroll = () => {
-            if (window.scrollY >= window.innerHeight - 60) {
-                setRevealed(true);
-            }
-        };
-        window.addEventListener("scroll", onScroll, { passive: true });
-
-        return () => {
-            io.disconnect();
-            window.removeEventListener("scroll", onScroll);
-        };
-    }, [revealed]);
-
-    // Drop the card in from above the viewport once screen 2 is fully revealed.
-    // Bulletproof approach: inline styles + forced reflow + safety timeout.
-    // The element's DEFAULT style is visible (no CSS transform), so the card
-    // can never be stuck hidden — the drop is purely an enhancement.
-    useEffect(() => {
-        if (!revealed || !slotRef.current) return;
-        const el = slotRef.current;
-        // 1. Jump to the hidden position with transitions disabled
-        el.style.transition = "none";
-        el.style.transform = "translateY(-95vh)";
-        // 2. Force a reflow so the browser records the hidden state as base
-        void el.offsetHeight;
-        // 3. Re-enable the transition and animate down
-        el.style.transition = "transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1)";
-        el.style.transform = "translateY(0)";
-        // 4. Safety net: guarantee the final state no matter what
-        const t = setTimeout(() => {
-            el.style.transition = "none";
-            el.style.transform = "translateY(0)";
-        }, 1500);
-        return () => clearTimeout(t);
-    }, [Lanyard, revealed]);
-
-    return (
-        <div
-            ref={rootRef}
-            className="personal-intro"
-        >
-            {visited && <Prism
-                suspendWhenOffscreen
-                animationType="rotate"
-                timeScale={0.4}
-                height={3.6}
-                baseWidth={5.4}
-                scale={4.4}
-                hueShift={-0.79}
-                colorFrequency={0.75}
-                noise={0.05}
-                glow={0.4}
-            />}
-            <div className="prism-veil" aria-hidden="true" />
-            {Lanyard && revealed && (
-                <div className="lanyard-slot" ref={slotRef}>
-                    <Lanyard
-                        active={active}
-                        position={[0, 0, 20]}
-                        gravity={[0, -40, 0]}
-                        backImage={backPhoto}
-                    />
+// Screen 2: the introduction opens as the photograph fills the viewport.
+createRoot(document.getElementById("intro-root")).render(
+    <ScrollExpand src={sailboat} title="hello！">
+        <div className="intro-notes" lang="zh-CN">
+            <h2 id="personal-introduction-title" lang="en"><CopyLine>Personal Introduction</CopyLine></h2>
+            <p className="intro-notes__credit"><CopyLine>陈国炜 · 视觉设计师</CopyLine></p>
+            <dl>
+                <div>
+                    <dt><CopyLine>常驻城市</CopyLine></dt>
+                    <dd><CopyLine>上海</CopyLine></dd>
                 </div>
-            )}
-            <div className="foldtext-block" lang="zh-CN">
-                <FoldText
-                    text="Personal Introduction"
-                    splitBy="char"
-                    hinge="top"
-                    trigger="scroll"
-                    duration={0.65}
-                    stagger={0.045}
-                    ease="power3.out"
-                    perspective={700}
-                    creaseShading={0.55}
-                    fontSize="clamp(1.3rem, 8.6cqi, 3.6rem)"
-                    fontWeight={800}
-                    color="#333333"
-                />
-                <h2 id="personal-introduction-title" className="foldtext-cn">个人介绍</h2>
-                <div className="foldtext-body">
-                    <p>你好，我是一名<span>常驻上海的视觉设计师，</span><span>本科就读于产品设计专业，</span><span>目前主要从事</span><span>互联网品牌运营</span><span>与营销视觉设计。</span></p>
-                    <p><span>从产品设计到视觉设计，</span><span>我逐渐找到了</span><span>自己感兴趣的方向。</span><span>工作之外，</span><span>也喜欢折腾一些</span><span>新的工具、媒介</span>和<span>表达方式，</span><span>尝试拓宽自己的设计边界。</span></p>
-                    <p><span>这个网站记录了</span><span>我现阶段的设计实践，</span><span>也收纳了一些</span><span>尚在进行中的探索。</span></p>
+                <div>
+                    <dt><CopyLine>设计方向</CopyLine></dt>
+                    <dd><CopyLine>互联网品牌运营与营销视觉</CopyLine></dd>
                 </div>
-            </div>
+            </dl>
+            <p className="intro-notes__bio">
+                <CopyLine>我本科读产品设计，后来转向视觉设计。</CopyLine>
+                <CopyLine>工作之外，我喜欢折腾新工具，</CopyLine>
+                <CopyLine>尝试不同的媒介和表达方式。</CopyLine>
+                <CopyLine>这里记录了我的设计实践，</CopyLine>
+                <CopyLine>也收纳了一些还在进行中的探索。</CopyLine>
+            </p>
         </div>
-    );
-}
-
-createRoot(document.getElementById("prism-root")).render(<Screen2 />);
+    </ScrollExpand>
+);
 
 // Screen 3: Originkit Hover Image Reveal (hover a row → image follows cursor).
 createRoot(document.getElementById("hover-reveal-root")).render(
@@ -226,9 +105,7 @@ document.querySelectorAll(".portfolio-dialogue").forEach((section) => {
     createRoot(section.firstElementChild).render(<PortfolioDialogue id={section.id} />);
 });
 
-// Screen 1 logo: "Franky.dev" replaced with 个人视觉作品集, folded in with the
-// same FoldText animation as screen 2. Font sized to fit the 36% logo column
-// (7 full-width CJK glyphs), bold like the original logo.
+// Screen 1: folded portfolio wordmark.
 createRoot(document.getElementById("logo-fold-root")).render(
     <FoldText
         text="个人视觉作品集"
@@ -421,38 +298,10 @@ function Screen4() {
                 />
             </h2>
             <PosterBrowser items={artworks} onOpen={setOpenIndex} modalOpen={openIndex !== null} />
-            {openIndex !== null &&
-                (artworks[openIndex] && artworks[openIndex].kind === "posterRing" ? (
-                    <NewCarStage
-                        items={NEWCAR_ITEMS}
-                        year={artworks[openIndex].year}
-                        award={artworks[openIndex].award}
-                        folderFloat={artworks[openIndex].folderFloat}
-                        prevProject={
-                            artworks[(openIndex - 1 + artworks.length) % artworks.length]
-                        }
-                        nextProject={artworks[(openIndex + 1) % artworks.length]}
-                        onStepProject={step}
-                        onClose={() => setOpenIndex(null)}
-                    />
-                ) : artworks[openIndex] && artworks[openIndex].kind === "folderGallery" ? (
-                    <FolderGalleryStage
-                        collection={
-                            COLLECTIONS[artworks[openIndex].collection] || COLLECTIONS.others
-                        }
-                        year={artworks[openIndex].year}
-                        award={artworks[openIndex].award}
-                        folderFloat={artworks[openIndex].folderFloat}
-                        onClose={() => setOpenIndex(null)}
-                    />
-                ) : (
-                    <DesignIntroModal
-                        items={artworks}
-                        index={openIndex}
-                        onClose={() => setOpenIndex(null)}
-                        onStep={step}
-                    />
-                ))}
+            {openIndex !== null && (
+                <ProjectStage items={artworks} index={openIndex}
+                    onClose={() => setOpenIndex(null)} onStep={step} />
+            )}
         </div>
     );
 }
@@ -621,7 +470,7 @@ function Screen5() {
             <PosterBrowser chapter="品牌站内运营" items={instationWorks} collections={inAppCollections}
                 onOpen={setOpenIndex} modalOpen={openIndex !== null} />
             {openIndex !== null && instationWorks[openIndex] && (
-                <DesignIntroModal
+                <ProjectStage
                     items={instationWorks}
                     index={openIndex}
                     onClose={() => setOpenIndex(null)}

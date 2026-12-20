@@ -1,7 +1,6 @@
 // Folder (react-bits).
 // Source: DavidHDev/react-bits — https://github.com/DavidHDev/react-bits
-// Vendored unchanged apart from dropping the Next.js "use client" directive; it has no
-// external dependencies.
+// Release detached WebGL contexts when closing a gallery or switching views.
 import { Children, isValidElement, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import './Folder.css';
 
@@ -576,6 +575,8 @@ const createGlass = canvas => {
       gl.deleteProgram(paint.program);
       gl.deleteProgram(blur.program);
       gl.deleteProgram(glass.program);
+      // Waiting for GC can evict the homepage canvases on the next open.
+      if (!canvas.isConnected) gl.getExtension('WEBGL_lose_context')?.loseContext();
     }
   };
 };

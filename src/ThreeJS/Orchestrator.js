@@ -106,8 +106,8 @@ export default class Orchestrator {
             }
         });
 
-        this.camera.controls.dispose();
-        this.renderer.instance.dispose();
+        this.stage.mouseTrail.dispose();
+        this.renderer.dispose();
 
         if (this.debug.active) this.debug.ui.destroy();
     }

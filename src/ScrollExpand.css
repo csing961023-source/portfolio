@@ -1,0 +1,208 @@
+@font-face {
+    font-family: "Intro Script";
+    src: url("./assets/fonts/italianno-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Intro Eiko";
+    src: url("../a24-clone/src/assets/fonts/PPEiko-Regular.woff2") format("woff2");
+    font-display: swap;
+}
+
+.scroll-expand {
+    position: relative;
+    isolation: isolate;
+    /* One viewport to open, then hold the introduction before scrolling on. */
+    height: calc(200dvh + 65svh);
+}
+
+.scroll-expand__stage {
+    --closed: 1;
+    --fade: 0;
+    --crop-x: 29%;
+    --crop-y: 21%;
+    container-type: size;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.scroll-expand__stage[data-pin="fixed"] { position: fixed; }
+.scroll-expand__stage[data-pin="end"] { inset: auto 0 0; }
+
+.scroll-expand__frame,
+.scroll-expand__scrim,
+.scroll-expand__overlay {
+    position: absolute;
+    inset: 0;
+}
+
+.scroll-expand__frame {
+    background: #284b5e;
+    clip-path: inset(calc(var(--crop-y) * var(--closed)) calc(var(--crop-x) * var(--closed)) round calc(24px * var(--closed)));
+}
+
+/* The photograph stores the horizon vertically, with the sea on the left. */
+.scroll-expand__media {
+    /* Keep the boat above the heading on short screens. */
+    --lift: clamp(0px, 185px - 30cqh, 22cqh);
+    position: absolute;
+    left: 50%;
+    top: calc(50% - var(--lift) * (1 - var(--closed)));
+    width: calc(100cqh + 2 * var(--lift));
+    height: 100cqw;
+    object-fit: cover;
+    object-position: 50% 51%;
+    /* Expand the frame without magnifying the pixels inside it. */
+    transform: translate(-50%, -50%) rotate(-90deg);
+    user-select: none;
+}
+
+.scroll-expand__title {
+    position: absolute;
+    top: 33%;
+    width: 100%;
+    text-align: center;
+    color: #102838;
+    font: 400 min(12cqw, 14cqh)/1 "Intro Script", cursive;
+    opacity: calc(1 - var(--fade));
+    transform: translateY(calc(-50% - 28px * var(--fade))) scale(calc(1 + .06 * var(--fade)));
+    pointer-events: none;
+}
+
+.scroll-expand__scrim {
+    background: linear-gradient(transparent 44%, rgb(1 19 33 / 35%) 64%, rgb(1 14 26 / 56%));
+    opacity: calc(1 - var(--closed));
+}
+
+.scroll-expand__overlay {
+    display: grid;
+    align-items: center;
+    padding-top: 54cqh;
+    color: #fff;
+    text-align: center;
+    /* A fast scroll can close the frame before the exit transitions finish. */
+    opacity: var(--fade);
+    pointer-events: none;
+}
+
+.scroll-expand__stage[data-expanded] .scroll-expand__overlay {
+    pointer-events: auto;
+}
+
+.intro-notes {
+    --reveal-ease: cubic-bezier(.32, .72, 0, 1);
+    font-family: "Noto Serif SC", "Source Han Serif CN", "Songti SC", SimSun, serif;
+}
+
+.intro-notes h2 {
+    font: 400 min(6.25cqw, 10cqh, 96px)/.94 "Intro Eiko", Georgia, serif;
+    text-transform: uppercase;
+    letter-spacing: -.045em;
+    margin-bottom: min(1.6cqh, 14px);
+}
+
+.intro-notes__credit {
+    --text-delay: .12s;
+    --rule-delay: .14s;
+    border-block: 1px solid transparent;
+    padding-block: min(1.1cqh, 10px);
+    font-size: clamp(15px, 1.18cqw, 21px);
+    line-height: 1.2;
+}
+
+.intro-notes dl > div {
+    --text-delay: .15s;
+    --rule-delay: .2s;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: min(.65cqh, 5px) max(16px, 1cqw);
+    border-bottom: 1px solid transparent;
+}
+
+.intro-notes dl > div + div { --text-delay: .18s; --rule-delay: .26s; }
+.intro-notes dt { font-size: 12px; letter-spacing: .12em; }
+.intro-notes dd { font-size: clamp(15px, 1.15cqw, 21px); }
+
+.intro-notes__bio {
+    --text-delay: .48s;
+    margin: min(1.8cqh, 16px) auto 0;
+    padding-inline: 5%;
+    font-size: 16px;
+    line-height: 1.75;
+    text-wrap: balance;
+}
+
+/* A24 record-view timing starts when the photograph finishes opening. */
+.intro-notes .copy-mask { display: block; overflow: hidden; }
+.intro-notes h2 .copy-mask { padding-block: .12em; margin-block: -.12em; }
+.intro-notes__bio .copy-mask { display: inline-block; vertical-align: top; }
+.intro-notes .copy-line {
+    display: block;
+    transform: translateY(120%);
+    transition: transform .36s cubic-bezier(.55, 0, .32, 1);
+}
+
+.intro-notes__credit,
+.intro-notes dl > div { position: relative; }
+
+.intro-notes__credit::before,
+.intro-notes__credit::after,
+.intro-notes dl > div::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .48s cubic-bezier(.55, 0, .32, 1);
+}
+
+.intro-notes__credit::before { inset: -1px 0 auto; --rule-delay: .08s; }
+.intro-notes dl > div::after { opacity: .75; }
+
+[data-expanded] .intro-notes .copy-line {
+    transform: translateY(0);
+    transition: transform .7s var(--reveal-ease) var(--text-delay, 0s);
+}
+
+[data-expanded] .intro-notes__credit::before,
+[data-expanded] .intro-notes__credit::after,
+[data-expanded] .intro-notes dl > div::after {
+    transform: scaleX(1);
+    transition: transform .9s var(--reveal-ease) var(--rule-delay);
+}
+
+@media (orientation: portrait) {
+    .scroll-expand__stage { --crop-x: 11%; --crop-y: 22%; }
+    .scroll-expand__title { font-size: min(22cqw, 14cqh); }
+    .intro-notes__bio { font-size: 15px; }
+}
+
+@media (orientation: portrait) and (max-height: 760px) {
+    .scroll-expand__media { --lift: 5cqh; }
+    .scroll-expand__overlay { padding-top: 51cqh; }
+    .intro-notes__bio { line-height: 1.55; }
+}
+
+@media (max-height: 650px) {
+    .scroll-expand__overlay { padding-top: min(51cqh, 100cqh - 195px); }
+    .scroll-expand__scrim { background: linear-gradient(transparent 24%, rgb(1 15 26 / 62%) 51%); }
+    .intro-notes__bio { font-size: 14px; line-height: 1.5; }
+}
+
+@media (max-height: 480px) {
+    .scroll-expand__title { top: 30%; font-size: 12cqh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-expand { height: 100dvh; }
+    [data-expanded] .intro-notes .copy-line,
+    [data-expanded] .intro-notes__credit::before,
+    [data-expanded] .intro-notes__credit::after,
+    [data-expanded] .intro-notes dl > div::after { transition: none; }
+}

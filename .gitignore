@@ -10,6 +10,7 @@ build/
 .claude/
 .dsh-acl-recovery/
 .dsh-vision-router/
+output/
 
 # QA 与侦察用的一次性脚本、截图目录
 qa-*/

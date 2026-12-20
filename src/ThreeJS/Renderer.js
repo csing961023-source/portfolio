@@ -1,9 +1,6 @@
 import * as THREE from "three";
 import Orchestrator from "./Orchestrator.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { VignetteRGBShiftShader } from "./Effects/VignetteRGBShiftShader.js";
 
 export default class Renderer {
@@ -22,7 +19,10 @@ export default class Renderer {
     setInstance() {
         this.instance = new THREE.WebGLRenderer({
             canvas: this.canvas,
-            antialias: true,
+            // The canvas only receives a full-screen triangle. Geometry and
+            // depth testing live in the offscreen scene target.
+            antialias: false,
+            depth: false,
         });
         this.instance.toneMapping = THREE.ACESFilmicToneMapping;
         this.instance.toneMappingExposure = 1.95;
@@ -34,18 +34,15 @@ export default class Renderer {
     }
 
     setPostProcessing() {
-        this.composer = new EffectComposer(this.instance);
-        this.renderPass = new RenderPass(this.scene, this.camera.instance);
-        this.composer.addPass(this.renderPass);
+        this.sceneTarget = new THREE.WebGLRenderTarget(this.canvas.width, this.canvas.height, {
+            type: THREE.HalfFloatType,
+        });
 
         this.vignetteRGBShiftPass = new ShaderPass(VignetteRGBShiftShader);
         this.vignetteRGBShiftPass.uniforms.shiftAmount.value = 0.005; // Adjust the intensity of the RGB shift
         this.vignetteRGBShiftPass.uniforms.vignetteRadius.value = 0.3; // Adjust where the effect starts (0.0 to 1.0)
         this.vignetteRGBShiftPass.uniforms.vignetteSoftness.value = 0.3; // Adjust the falloff smoothness of the effect
-        this.composer.addPass(this.vignetteRGBShiftPass);
-
-        this.outputPass = new OutputPass();
-        this.composer.addPass(this.outputPass);
+        this.vignetteRGBShiftPass.renderToScreen = true;
     }
 
     setGUI() {
@@ -85,13 +82,19 @@ export default class Renderer {
     resize() {
         this.instance.setSize(this.sizes.width, this.sizes.height);
         this.instance.setPixelRatio(this.sizes.pixelRatio);
-        this.composer.setSize(this.sizes.width, this.sizes.height);
-        this.composer.setPixelRatio(this.sizes.pixelRatio);
+        this.sceneTarget.setSize(this.canvas.width, this.canvas.height);
     }
 
     update() {
-        // render via composer when you have post-processing effects, otherwise use the renderer directly
-        this.composer.render();
-        // this.instance.render(this.scene, this.camera.instance);
+        this.instance.setRenderTarget(this.sceneTarget);
+        this.instance.render(this.scene, this.camera.instance);
+        // Apply ACES and the display color transform in the vignette pass.
+        this.vignetteRGBShiftPass.render(this.instance, null, this.sceneTarget);
+    }
+
+    dispose() {
+        this.sceneTarget.dispose();
+        this.vignetteRGBShiftPass.dispose();
+        this.instance.dispose();
     }
 }

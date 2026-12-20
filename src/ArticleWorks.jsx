@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import DesignIntroModal from './DesignIntroModal';
+import ProjectStage from './ProjectStage';
 import PosterBrowser from './PosterBrowser';
 import { chapterTitles } from './chapter-titles';
 import FoldText from './FoldText';
@@ -40,7 +40,7 @@ export default function ArticleWorks() {
             </h2>
             <PosterBrowser chapter="推文设计" items={articles} collections={collections}
                 onOpen={setIndex} modalOpen={index !== null} />
-            {index !== null && <DesignIntroModal items={articles} index={index} onClose={close} onStep={step} />}
+            {index !== null && <ProjectStage items={articles} index={index} onClose={close} onStep={step} />}
         </div>
     );
 }

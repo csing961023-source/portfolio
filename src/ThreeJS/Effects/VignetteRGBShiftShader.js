@@ -1,5 +1,3 @@
-import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
-
 const VignetteRGBShiftShader = {
     uniforms: {
         tDiffuse: { value: null },
@@ -47,6 +45,8 @@ const VignetteRGBShiftShader = {
       float darken = 1.0 - vignetteFactor * 0.5; // Adjust 0.5 to change darkness
 
       gl_FragColor = vec4(vec3(r, g, b) * darken, 1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
     }
   `,
 };

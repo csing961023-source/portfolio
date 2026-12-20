@@ -1,7 +1,8 @@
 // AccordionGallery — hover/click accordion image gallery (react-bits).
 // Source: DavidHDev/react-bits — https://github.com/DavidHDev/react-bits
 // License: MIT + Commons Clause License Condition v1.0 (kept as-is from upstream)
-import { useRef, useEffect, useState, useCallback, CSSProperties, KeyboardEvent, MouseEvent } from 'react';
+import { useRef, useEffect, useEffectEvent, useState, useCallback, CSSProperties, KeyboardEvent, MouseEvent } from 'react';
+import { preloadProjectStage } from './ProjectStage';
 import { gsap } from 'gsap';
 
 import './AccordionGallery.css';
@@ -101,6 +102,22 @@ const AccordionGallery = ({
     onActiveChange?.(index);
   };
 
+  // Native lazy loading can start requests before the preceding chapters
+  // have their final height. Wait for the rail, then load the entire row.
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (imageLoading !== 'lazy' || nearby) return;
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearby(true);
+        preloadProjectStage();
+        observer.disconnect();
+      }
+    }, { rootMargin: '1200px 0px' });
+    observer.observe(rootRef.current!);
+    return () => observer.disconnect();
+  }, [imageLoading, nearby]);
+
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -178,6 +195,9 @@ const AccordionGallery = ({
     ]
   );
 
+  // A selection change only needs the tween. Keep the size observer mounted
+  // and read the current selection when a resize actually changes geometry.
+  const onResize = useEffectEvent(() => applyLayout(false));
   useEffect(() => {
     const el = rootRef.current;
     if (!el) return;
@@ -187,6 +207,7 @@ const AccordionGallery = ({
       const rect = el.getBoundingClientRect();
       const total = vertical ? rect.height : rect.width;
       if (total === measuredSize) return;
+      const initial = measuredSize < 0;
       measuredSize = total;
       const usable = Math.max(total - gap * (count - 1), 120);
       const size = Math.max(140, usable * Math.min(Math.max(expandRatio, 0.2), 0.9) * 1.22);
@@ -207,7 +228,7 @@ const AccordionGallery = ({
         mediaSizeRef.current = Math.round(activeWidth);
       }
 
-      applyLayout(!firstRunRef.current);
+      if (!initial) onResize();
     };
 
     measure();
@@ -223,12 +244,12 @@ const AccordionGallery = ({
       ro.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [applyLayout, gap, count, expandRatio, vertical, mediaAspect]);
+  }, [gap, count, expandRatio, vertical, mediaAspect]);
 
   useEffect(() => {
     applyLayout(!firstRunRef.current);
     firstRunRef.current = false;
-  }, [applyLayout]);
+  }, [applyLayout, gap, mediaAspect]);
 
   useEffect(
     () => () => {
@@ -317,7 +338,8 @@ const AccordionGallery = ({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img src={item.image} alt={item.alt || item.label || ''} loading={imageLoading} draggable={false} />
+                <img src={imageLoading !== 'lazy' || nearby ? item.image : undefined}
+                  alt={item.alt || item.label || ''} loading={imageLoading} decoding="async" draggable={false} />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

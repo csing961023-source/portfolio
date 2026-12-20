@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import AccordionGallery from './AccordionGallery';
-import DesignIntroModal from './DesignIntroModal';
+import ProjectStage from './ProjectStage';
 import { chapterTitles } from './chapter-titles';
 import FoldText from './FoldText';
 import LotteryCase from './LotteryCase';
@@ -92,7 +92,7 @@ export default function OthersWorks() {
                     accentColor="#343832" imageLoading="lazy" />
             </div>
             {openIndex !== null && (
-                <DesignIntroModal items={projects} index={openIndex} onClose={close} onStep={step} />
+                <ProjectStage items={projects} index={openIndex} onClose={close} onStep={step} />
             )}
         </div>
     );
