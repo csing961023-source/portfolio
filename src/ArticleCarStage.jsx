@@ -45,7 +45,7 @@ export default function ArticleCarStage({ panel }) {
   return <section className="car-stage" aria-label={panel.title} onKeyDown={onKeyDown}>
     <div className="car-stage__controls" role="group" aria-label={panel.title + '车型切换'}>
       <div className="car-stage__status" aria-live="polite" aria-atomic="true">
-        <span className="car-stage__hint">滑动换车 <span>{index + 1} / {panel.cars.length}</span></span>
+        <span>{index + 1} / {panel.cars.length}</span>
         <strong>{panel.cars[index].name}</strong>
       </div>
       {[-1, 1].map(direction => <button type="button" key={direction}
@@ -71,7 +71,7 @@ export default function ArticleCarStage({ panel }) {
         {panel.cars.map(car => <img key={car.name} src={car.image} alt="" draggable={false}
           width="750" height={panel.height} loading="lazy" />)}
       </div>
-      <img className="car-stage__light" src={panel.light} alt="" width="750" height={panel.height} loading="lazy" />
+      <img className="car-stage__foreground" src={panel.foreground} alt="" width="750" height={panel.height} loading="lazy" />
     </div>
   </section>;
 }

@@ -1,6 +1,6 @@
 .car-stage { position: relative; background: #000; user-select: none; }
-.car-stage__track, .car-stage__light { position: absolute; inset: 0; }
-.car-stage__light { pointer-events: none; }
+.car-stage__track, .car-stage__foreground { position: absolute; inset: 0; }
+.car-stage__foreground { pointer-events: none; }
 .car-stage__track {
   display: flex;
   overflow-x: auto;
@@ -13,31 +13,34 @@
 .car-stage__track[data-dragging] { scroll-snap-type: none; cursor: grabbing; }
 .car-stage__track img { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .car-stage__art { position: relative; }
+/* Keep the long artwork continuous, with navigation in the dark space between stages. */
 .car-stage__controls {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 10px clamp(12px, 2vw, 22px);
-  color: var(--ink);
-  background: var(--paper);
+  position: absolute;
+  z-index: 1;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #f9f3e6;
 }
-.car-stage__status { display: grid; gap: 2px; margin-right: auto; }
-.car-stage__hint { font-size: .78rem; color: var(--mute); }
-.car-stage__hint span { margin-left: .45em; font-variant-numeric: tabular-nums; }
-.car-stage__status strong { font-size: 1rem; font-weight: 600; }
+.car-stage__prev { order: -1; }
+.car-stage__status { font-size: .78rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.car-stage__status strong { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
 .article-reader .car-stage__controls button {
   display: grid;
   place-items: center;
-  flex: 0 0 44px;
+  width: 44px;
   height: 44px;
   padding: 0;
-  border-radius: 50%;
-  color: var(--paper);
-  background: var(--ink);
+  color: inherit;
+}
+.article-reader .car-stage__controls button:focus-visible {
+  outline-color: currentColor;
+  outline-offset: 2px;
 }
 .article-reader .car-stage__controls button[aria-disabled="true"] {
-  color: #928d85;
-  background: #e7e3db;
+  opacity: .4;
   cursor: default;
 }
-.article-reader .car-stage__controls button:focus-visible { outline-offset: 2px; }

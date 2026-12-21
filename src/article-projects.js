@@ -11,14 +11,67 @@ function panel(file, height, title, note, point, caption) {
 function carStage(number, height, title, models, note, point, caption) {
   return {
     ...panel('spring-cars/' + number, height, title, note, point, caption),
-    light: images[`./assets/screen7/spring-cars/light-${number}.webp`],
+    foreground: images[`./assets/screen7/spring-cars/light-${number}.webp`],
     cars: models.map((name, i) => ({
       name, image: images[`./assets/screen7/spring-cars/car-${number}-${i + 1}.webp`],
     })),
   };
 }
 
+const yearEndImage = file => images[`./assets/screen7/year-end/${file}.webp`];
+
+function awardStage(number, height, title, models, note, point, caption) {
+  const cars = models.map((name, i) => ({
+    name, image: yearEndImage(`car-${number}-${i + 1}`),
+  }));
+  return {
+    ...panel('year-end/' + number, height, title, note, point, caption),
+    foreground: yearEndImage('curtain-' + number),
+    cars,
+    final: {
+      image: yearEndImage('final-' + number),
+      // The final ES8 sits closer to the host. The other car layers are shared.
+      cars: cars.map((car, i) => ({
+        ...car, image: yearEndImage(`final-car-${number}-${i + 1}`) ?? car.image,
+      })),
+    },
+  };
+}
+
 export const articleProjects = [
+  {
+    label: '一嗨车圈年终小赏', lines: ['一嗨车圈', '年终小赏'], image: yearEndImage('cover'),
+    chapters: [
+      {
+        label: '开场',
+        text: '年底盘点车库里的新面孔，我把九款车请上了红毯。嗨小兔拿着提词板，给每辆车念一句颁奖词。',
+        panels: [{
+          ...panel('year-end/1', 1360, '红毯上的主持人', '两侧的车头虚化，红毯一直铺到拱门下。嗨小兔戴着羊羔帽，围巾的一角扬起来，像是刚走到了台前。', [.53, .47], '两只长耳朵从帽顶探出来'),
+          final: {
+            image: yearEndImage('final-1'),
+            note: '终稿里，嗨小兔换上了黑西服，领口留一点红。拱门上的 OSCARS 多了一撇，成了 O’S CARS。',
+            point: [.53, .52],
+            caption: '黑西服配红领结',
+          },
+        }],
+      },
+      {
+        label: '年度奖项',
+        text: '四条缎带写着四个奖名。左右滑动时，车、名牌和嗨小兔的点评一起换，前景的帷幕始终挡住一截车尾。',
+        panels: [
+          awardStage(2, 901, '最强互联网显眼包', ['小米 YU7', '极氪 9X'], '这一组讲的是回头率。车一登场，背后就有一颗灯泡围成的星星，从对话框里透出来。', [.54, .45], '星光透过半透明的气泡'),
+          awardStage(3, 976, '人类高质量家庭', ['小米澎程 N70', '理想 i6', '乐道 L90'], '这次布景像一本翻开的立体书。房子和树丛沿着小路排开，车顶上方刚好露出一家人的目的地。', [.4, .52], '把小屋搭在车顶上方'),
+          awardStage(4, 974, '大佬出街', ['蔚来 ES8', '别克 GL8'], '为了配合「大佬」出场，连念颁奖词的嗨小兔都戴上了墨镜。舞台也从暖橙色转到深酒红。', [.21, .575], '主持人也戴上了墨镜'),
+          awardStage(5, 976, '顶级去班味', ['方程豹 钛7', '特斯拉 Model Y L'], '嗨小兔放下笔，伸手指向山里。公路在群山间拐了几道弯，路的尽头刚好放下一座奖杯。', [.6, .5], '把奖杯放在山路尽头'),
+        ],
+      },
+      {
+        label: '互动',
+        text: '最后一个奖留给读者。四组车走完红毯，轮到大家在评论区说出自己的年度爱车。',
+        panels: [panel('year-end/closing', 1390, '落幕后的追光', '元旦新车的预告留在暗场里。前面只遮住车尾的红帷幕在这里合拢，一束光从正上方打下来，照亮最后的问题。', [.5, .48], '追光落在幕布中央')],
+      },
+    ],
+  },
   {
     label: '这车开着不烧心', lines: ['这车开着', '不烧心！'], image: images['./assets/screen7/cover.webp'],
     chapters: [

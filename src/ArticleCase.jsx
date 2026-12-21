@@ -19,8 +19,10 @@ export default function ArticleCase({ item, scrollerRef, onNextProject }) {
   const anchor = useRef(null);
   const [index, setIndex] = useState(0);
   const [expanded, setExpanded] = useState(false);
+  const [showFinal, setShowFinal] = useState(false);
   const panels = useMemo(() => item.chapters.flatMap((chapter, group) =>
-    chapter.panels.map(panel => ({ ...panel, group }))), [item]);
+    chapter.panels.map(panel => ({ ...panel, ...(showFinal ? panel.final : null), group, id: panel.image }))),
+    [item, showFinal]);
   const panel = panels[index];
   const chapter = item.chapters[panel.group];
 
@@ -65,14 +67,22 @@ export default function ArticleCase({ item, scrollerRef, onNextProject }) {
       <header><div className="reader-brand">一嗨租车 · 推文设计</div>
         <h2 id="project-stage-title" aria-label={item.label}>{item.lines.map(line => <span key={line}>{line}</span>)}</h2>
       </header>
+      {panels.some(p => p.final) && <div className="reader-editions" role="radiogroup" aria-label="作品版本"
+        onKeyDown={event => { if (event.key.startsWith('Arrow')) event.stopPropagation(); }}>
+        {[false, true].map(final => <label key={String(final)}>
+          <input type="radio" name="article-edition" checked={showFinal === final}
+            onChange={() => setShowFinal(final)} />
+          <span>{final ? '实际终稿' : '设计成稿'}</span>
+        </label>)}
+      </div>}
       <p className="reader-intro reader-copy" key={chapter.label}>{chapter.text}</p>
       <nav aria-label="推文章节">{item.chapters.map((c, i) =>
         <button type="button" key={c.label} aria-current={panel.group === i ? 'location' : undefined}
           onClick={() => jump(i)}>{c.label}</button>)}</nav>
     </aside>
     <div className="reader-scroll" ref={scrollerRef} role="region" aria-label={item.label+'完整推文'} tabIndex={0}>
-      {panels.map(p => p.cars ? <ArticleCarStage key={p.image} panel={p} /> :
-        <img key={p.image} src={p.image} alt={p.title} width="750" height={p.height} loading="lazy" />)}
+      {panels.map(p => p.cars ? <ArticleCarStage key={p.id} panel={p} /> :
+        <img key={p.id} src={p.image} alt={p.title} width="750" height={p.height} loading="lazy" />)}
     </div>
     <aside className="reader-right">
       <div className="reader-note">
