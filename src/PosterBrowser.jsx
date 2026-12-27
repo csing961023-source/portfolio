@@ -8,7 +8,7 @@ const number = value => String(value).padStart(2, '0');
 // Keep the original project indices for the detail dialogs and footer navigation.
 const posterCollections = [
     { title: '主题活动', indices: [0, 3, 7], front: 7 },
-    { title: '节日与节气', indices: [1, 2, 8] },
+    { title: '节日与节气', indices: [1, 2, 8, 9] },
     { title: '新车系列', indices: [4, 5, 6], front: 6 },
 ];
 

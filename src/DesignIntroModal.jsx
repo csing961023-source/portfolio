@@ -222,8 +222,8 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
                 <div className="case-delivery"><h3>设计交付</h3><p>{item.award}</p></div>
               )}
               {!item.centeredSheet && item.desc && <p className="project-stage__desc">{item.desc}</p>}
-              {item.designIntro && <div className="project-stage__notes"><p className="project-stage__note-label">设计介绍</p><p className="project-stage__note-text">{item.designIntro}</p></div>}
-              {item.designNote && <div className="project-stage__notes"><p className="project-stage__note-label">设计说明</p><p className="project-stage__note-text">{item.designNote}</p></div>}
+              {item.designIntro && <div className="project-stage__notes"><p className="project-stage__note-label">{item.introHeading || "设计介绍"}</p><p className="project-stage__note-text">{item.designIntro}</p></div>}
+              {item.designNote && <div className="project-stage__notes"><p className="project-stage__note-label">{item.noteHeading || "设计说明"}</p><p className="project-stage__note-text">{item.designNote}</p></div>}
 
               {item.viewLabels && (
                 <div className="case-view-picker" role="group" aria-label="作品视图">

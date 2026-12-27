@@ -62,29 +62,15 @@ body {
     justify-content: center;
 }
 
-/* Screen 3: Originkit Hover Image Reveal fills the viewport. */
+/* Screen 3: chapter directory. */
 .screen-3 {
     position: relative;
-    height: 100vh;
+    height: 100svh;
 }
 
 #hover-reveal-root {
     width: 100%;
     height: 100%;
-    --directory-size: min(61px, 4.15vw, 9svh);
-}
-
-#hover-reveal-root nav a { display: block; }
-#hover-reveal-root nav a:focus-visible {
-    outline: 2px solid #483a98;
-    outline-offset: -2px;
-}
-
-@media (max-width: 720px) and (orientation: portrait) {
-    #hover-reveal-root {
-        --directory-wrap: pre;
-        --directory-size: min(5.4vw, 5svh);
-    }
 }
 
 /* Shared chapter and grid styles. */

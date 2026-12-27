@@ -25,6 +25,10 @@ import workKol from "./assets/screen4/work-01-kol.jpg";
 import workChristmas from "./assets/screen4/work-02-christmas.jpg";
 import workArmy from "./assets/screen4/work-03-army.jpg";
 import workSpring88 from "./assets/screen4/work-04-spring88.jpg";
+import newYearSocial from "./assets/screen4/newyear-2027/social.webp";
+import newYearSplash from "./assets/screen4/newyear-2027/splash.webp";
+import newYearShare from "./assets/screen4/newyear-2027/share.webp";
+import newYearTV from "./assets/screen4/newyear-2027/tv.webp";
 import introKol from "./assets/screen4/intro-01-kol.jpg";
 import introChristmas from "./assets/screen4/intro-02-christmas.jpg";
 import introArmy from "./assets/screen4/intro-03-army.jpg";
@@ -97,10 +101,6 @@ createRoot(document.getElementById("intro-root")).render(
     </ScrollExpand>
 );
 
-// Screen 3: Originkit Hover Image Reveal (hover a row → image follows cursor).
-createRoot(document.getElementById("hover-reveal-root")).render(
-    <HoverImageReveal />
-);
 document.querySelectorAll(".portfolio-dialogue").forEach((section) => {
     createRoot(section.firstElementChild).render(<PortfolioDialogue id={section.id} />);
 });
@@ -150,6 +150,17 @@ const posterKeywords = (items, accent) => ({
     itemTextColor: "#24272b",
     labelColor: "#24272b",
 });
+function NewYearPosters() {
+    return (
+        <div className="new-year-posters">
+            <img className="project-stage__sheet" src={newYearSocial} width="2250" height="3000" alt="小红书版，红幕上的 2027 与幕下的银色汽车" />
+            <img className="project-stage__sheet" src={newYearSplash} width="1170" height="2532" alt="开屏版，车前的光延伸到画面底部" />
+            <img className="project-stage__sheet" src={newYearShare} width="1170" height="2532" alt="刷屏版，底部附租车信息与二维码" />
+            <img className="project-stage__sheet" src={newYearTV} width="1900" height="1080" alt="电视横版，数字错落在左侧，汽车从右侧的幕布后驶出" />
+        </div>
+    );
+}
+
 const artworks = [
     {
         image: workKol,
@@ -265,6 +276,16 @@ const artworks = [
         folderFloat: posterKeywords(
             ["节气竖排", "斜切留白", "物候场景", "IP 换装"], "#8a7649",
         ),
+    },
+    {
+        image: newYearSocial,
+        label: "2027 元旦海报",
+        alt: "红色幕布上投映着 2027，汽车从幕布后驶出",
+        introContent: NewYearPosters,
+        introHeading: "项目介绍",
+        designIntro: "红幕掀起一角，银色汽车从光里驶出。这组元旦海报把舞台开幕和新年的第一次出发放在了同一瞬间。",
+        noteHeading: "创作说明",
+        designNote: "我让「2027」像灯光一样落在红幕上，笔画随褶皱忽明忽暗。竖版里，「20」和「27」上下叠放。横版将「27」向右错开，视线也随之落到车旁。",
     },
 ];
 
@@ -487,19 +508,24 @@ createRoot(document.getElementById("tweet-article-root")).render(<ArticleWorks /
 createRoot(document.getElementById("others-root")).render(<OthersWorks />);
 createRoot(document.getElementById("contact")).render(<PortfolioClosing />);
 
-const wallColumns = [
-    { title: chapterTitles.posters, items: artworks },
-    { title: chapterTitles.inApp, items: instationWorks },
-    { title: chapterTitles.offPlatform, items: offstationProjects },
-    { title: chapterTitles.editorial, items: articleProjects },
-    { title: chapterTitles.miscellaneous, items: otherProjects },
+// The directory previews four covers from each photo-wall column, in reading order.
+const chapters = [
+    { title: chapterTitles.posters, href: '#poster-design', items: artworks, preview: [0, 3, 9, 2] },
+    { title: chapterTitles.inApp, href: '#in-app', items: instationWorks, preview: [1, 6, 0, 3] },
+    { title: chapterTitles.offPlatform, href: '#offstation', items: offstationProjects, preview: [5, 6, 3, 2] },
+    { title: chapterTitles.editorial, href: '#tweet-article', items: articleProjects, preview: [0, 1, 3, 2] },
+    { title: chapterTitles.miscellaneous, href: '#others', items: otherProjects, preview: [3, 1, 0, 2] },
 ];
+createRoot(document.getElementById("hover-reveal-root")).render(
+    <HoverImageReveal chapters={chapters} />
+);
+
 const wallDialog = document.getElementById("photo-wall");
 const wallRoot = createRoot(wallDialog);
 document.querySelector("[data-wall-open]").addEventListener("click", event => {
     event.preventDefault();
     wallDialog.showModal();
-    wallRoot.render(<DriftWall columns={wallColumns} onClose={() => wallDialog.close()} />);
+    wallRoot.render(<DriftWall columns={chapters} onClose={() => wallDialog.close()} />);
 });
 wallDialog.addEventListener("close", () => wallRoot.render(null));
 

@@ -1,298 +1,148 @@
-// Hover Image Reveal — Originkit
-// Originkit preset `custom-style` — props baked into the default export.
-// Source: Originkit (user-provided), converted TS → JSX.
-"use client";
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { gsap } from 'gsap';
+import { canJumpFromDirectory, subscribeToDirectory } from './directoryAccess';
+import { scrollToSection } from './scrollToSection';
+import './HoverImageReveal.css';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { canJumpFromDirectory, subscribeToDirectory } from "./directoryAccess";
-import {
-  motion,
-  useMotionValue,
-  useSpring,
-} from "framer-motion";
-// Local portfolio images (resized to 900×1200 JPEG from F:\deepseek\three).
-import posterDesign from "./assets/screen3/poster-design.jpg";
-import inStation from "./assets/screen3/in-station.jpg";
-import offStation from "./assets/screen3/off-station.jpg";
-import tweetArticle from "./assets/screen3/tweet-article.jpg";
-import others from "./assets/screen3/others.jpg";
-import { chapterTitles } from "./chapter-titles";
-import { scrollToSection } from "./scrollToSection";
-
-const MAX_ITEMS = 6;
-
-const DEFAULT_ITEMS = {
-  itemCount: 5,
-  item1: { text: chapterTitles.posters, image: { src: posterDesign }, link: "#poster-design" },
-  item2: { text: chapterTitles.inApp, image: { src: inStation }, link: "#in-app" },
-  item3: { text: chapterTitles.offPlatform, image: { src: offStation }, link: "#offstation" },
-  item4: { text: chapterTitles.editorial, image: { src: tweetArticle }, link: "#tweet-article" },
-  item5: { text: chapterTitles.miscellaneous, image: { src: others }, link: "#others" },
-};
-
-const DEFAULT_FONT = {
-  fontFamily: "Inter",
-  fontWeight: 400,
-  fontSize: 61,
-  lineHeight: "1.25em",
-  letterSpacing: "-0.05em",
-  textAlign: "left",
-};
-
-const DEFAULT_TRANSITION = {
-  type: "spring",
-  stiffness: 400,
-  damping: 40,
-  mass: 1,
-};
-
-const alignToFlex = {
-  left: "flex-start",
-  center: "center",
-  right: "flex-end",
-};
-const alignToText = {
-  left: "left",
-  center: "center",
-  right: "right",
-};
-
-function OriginkitBaseHoverImageReveal({
-  items = DEFAULT_ITEMS,
-  font = DEFAULT_FONT,
-  textColor = "#FFFFFF",
-  dimColor = "#51565A",
-  align = "center",
-  rowGap = 30,
-  imageWidth = 300,
-  imageHeight = 400,
-  rounded = 16,
-  offsetX = 200,
-  offsetY = 0,
-  followStrength = 0,
-  transition = DEFAULT_TRANSITION,
-  backgroundColor = "#000000",
-  style,
-}) {
-  const containerRef = useRef(null);
-  const [loadImages, setLoadImages] = useState(false);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      setLoadImages(true);
-      observer.disconnect();
-    }, { rootMargin: "400px 0px" });
-    observer.observe(containerRef.current);
-    return () => observer.disconnect();
-  }, []);
-  const unlocked = useSyncExternalStore(subscribeToDirectory, canJumpFromDirectory);
-  const [hovered, setHovered] = useState(null);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const stiffness = 60 + followStrength * 5;
-  const springCfg = { stiffness, damping: 28, mass: 0.5 };
-  const x = useSpring(rawX, springCfg);
-  const y = useSpring(rawY, springCfg);
-
-  const data = items || DEFAULT_ITEMS;
-  const count = Math.max(1, Math.min(MAX_ITEMS, data.itemCount || 5));
-  const list = [];
-  for (let i = 1; i <= count; i++) {
-    const it = data[`item${i}`];
-    list.push({
-      text: it?.text ?? `Item ${i}`,
-      image: it?.image,
-      link: it?.link,
-    });
-  }
-  const anyActive = hovered != null;
-
-  const onMove = (e) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    rawX.set(e.clientX - rect.left + offsetX);
-    rawY.set(e.clientY - rect.top + offsetY);
-  };
-
-  return (
-    <div
-      ref={containerRef}
-      onMouseMove={onMove}
-      onMouseLeave={() => setHovered(null)}
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        overflow: "hidden",
-        backgroundColor,
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: alignToFlex[align],
-        gap: `${rowGap}px`,
-        padding: 24,
-        boxSizing: "border-box",
-        cursor: "default",
-        ...font,
-        ...style,
-      }}
-    >
-      <motion.div
-        style={{
-          position: "absolute",
-          top: 0,
-          left: 0,
-          x,
-          y,
-          translateX: "-50%",
-          translateY: "-50%",
-          width: imageWidth,
-          height: imageHeight,
-          borderRadius: rounded,
-          overflow: "hidden",
-          pointerEvents: "none",
-          zIndex: 2,
-        }}
-        animate={{ opacity: anyActive ? 1 : 0 }}
-        transition={transition}
-      >
-        {list.map((item, i) => {
-          const src = item.image?.src;
-          const yPos =
-            hovered == null
-              ? "100%"
-              : i < hovered
-                ? "-100%"
-                : i > hovered
-                  ? "100%"
-                  : "0%";
-          return (
-            <motion.div
-              key={i}
-              initial={false}
-              animate={{ y: yPos }}
-              transition={transition}
-              style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                overflow: "hidden",
-              }}
-            >
-              {src ? (
-                <img
-                  src={loadImages ? src : undefined}
-                  alt={item.image?.alt || item.text || ""}
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "cover",
-                    display: "block",
-                  }}
-                />
-              ) : (
-                <div
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    background: "linear-gradient(135deg,#333,#111)",
-                  }}
-                />
-              )}
-            </motion.div>
-          );
-        })}
-      </motion.div>
-
-      <nav aria-label="作品目录"
-        onMouseLeave={() => setHovered(null)}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: alignToFlex[align],
-          gap: `min(${rowGap}px, 4svh)`,
-        }}
-      >
-        {list.map((item, i) => {
-          const isHovered = hovered === i;
-          const color = anyActive ? (isHovered ? textColor : dimColor) : textColor;
-          const copyStyle = {
-            display: "block",
-            color,
-            transition: "color 0.2s ease",
-            whiteSpace: "var(--directory-wrap, nowrap)",
-            textAlign: alignToText[align],
-          };
-          const inner = (
-            <motion.div
-              style={{ position: "relative" }}
-              animate={{ y: isHovered ? "-100%" : "0%" }}
-              transition={transition}
-            >
-              <span style={copyStyle}>{item.text}</span>
-              <span
-                aria-hidden
-                style={{
-                  ...copyStyle,
-                  position: "absolute",
-                  top: "100%",
-                  left: 0,
-                  width: "100%",
-                }}
-              >
-                {item.text}
-              </span>
-            </motion.div>
-          );
-          return (
-            <div
-              key={i}
-              onPointerEnter={e => { if (e.pointerType === "mouse") setHovered(i); }}
-              style={{
-                overflow: "hidden",
-                cursor: unlocked && item.link ? "pointer" : "default",
-              }}
-            >
-              {unlocked && item.link ? (
-                <a href={item.link} onClick={scrollToSection} style={{ textDecoration: "none", color: "inherit" }}>
-                  {inner}
-                </a>
-              ) : (
-                inner
-              )}
-            </div>
-          );
-        })}
-      </nav>
-    </div>
-  );
+function letters(text) {
+    return Array.from(text, (letter, i) => <span key={i}>{letter}</span>);
 }
 
-const originkitPresetProps = {
-  font: {
-    variant: "Semibold",
-    fontSize: "var(--directory-size, 61px)",
-    textAlign: "left",
-    fontFamily: "Inter",
-    fontWeight: 600,
-    lineHeight: "1.25em",
-    letterSpacing: "-0.05em",
-  },
-  textColor: "#483A98",
-  dimColor: "#1D1D1D",
-  transition: {
-    mass: 1,
-    type: "spring",
-    damping: 40,
-    stiffness: 371,
-  },
-  backgroundColor: "#ECECEC",
-};
+function openDirectory(list, onComplete) {
+    const timeline = gsap.timeline({ onComplete });
+    Array.from(list.children).forEach((entry, row) => {
+        const [number, name, caption] = entry.children;
+        const consonants = [];
+        const inserts = [];
+        const gaps = [];
+        let removedWidth = 0;
+        // Collapse the actual widths of the missing glyphs around the line centre.
+        // The row itself keeps its final size throughout the animation.
+        for (const letter of name.children) {
+            if (/[aeiou -]/i.test(letter.textContent)) {
+                removedWidth += letter.getBoundingClientRect().width;
+                if (letter.textContent !== ' ') inserts.push(letter);
+            } else {
+                consonants.push(letter);
+                gaps.push(removedWidth);
+            }
+        }
+        const start = row * .05;
+        // The Chinese caption takes more space than its number. Centre the
+        // compact line until both annotations have space to appear.
+        const offset = (caption.offsetWidth - number.offsetWidth) / 2;
+        timeline
+            .from(name, { scaleX: .7, duration: .6, ease: 'expo.out' }, start)
+            .from(consonants, { opacity: 0, duration: .6, ease: 'power1.out' }, start)
+            .from(consonants, {
+                x: i => offset + removedWidth / 2 - gaps[i], duration: 1.2, ease: 'expo.out',
+            }, start + .54)
+            .from(inserts, {
+                opacity: 0, duration: .8, ease: 'power2.out', stagger: { each: .02, from: 'center' },
+            }, start + .83)
+            .from(number.children, { opacity: 0, duration: .05, stagger: -.05 }, start + 1)
+            .from(caption.children, { opacity: 0, duration: .05, stagger: .05 }, start + 1);
+    });
+    return timeline;
+}
 
-export default function HoverImageReveal(props) {
-  return (
-    <OriginkitBaseHoverImageReveal {...originkitPresetProps} {...props} />
-  );
+export default function HoverImageReveal({ chapters }) {
+    const root = useRef(null);
+    const list = useRef(null);
+    const [intro, setIntro] = useState('waiting');
+    const [nearby, setNearby] = useState(false);
+    const [active, setActive] = useState(null);
+    const unlocked = useSyncExternalStore(subscribeToDirectory, canJumpFromDirectory);
+    const previewIndex = intro === 'done' ? active : null;
+
+    useLayoutEffect(() => {
+        if (intro === 'done') return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const finish = () => setIntro('done');
+        if (reduced.matches || unlocked) {
+            finish();
+            return;
+        }
+        if (intro === 'waiting') {
+            const threshold = .6;
+            const observer = new IntersectionObserver(([entry]) => {
+                if (entry.intersectionRatio >= threshold) setIntro('playing');
+            }, { threshold });
+            observer.observe(list.current);
+            return () => observer.disconnect();
+        }
+        const timeline = openDirectory(list.current, finish);
+        reduced.addEventListener('change', finish);
+        return () => {
+            reduced.removeEventListener('change', finish);
+            timeline.revert();
+        };
+    }, [intro, unlocked]);
+
+    useEffect(() => {
+        // Warm the four-image sets as the directory approaches the viewport.
+        const observer = new IntersectionObserver(([entry]) => {
+            setNearby(entry.isIntersecting);
+            if (!entry.isIntersecting) setActive(null);
+        }, { rootMargin: '480px 0px' });
+        observer.observe(root.current);
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div className="work-index" ref={root}
+            onPointerDown={event => {
+                if (event.target.closest('.work-index__entry')) setIntro('done');
+                else setActive(null);
+            }}
+            onFocusCapture={() => setIntro('done')}
+            onKeyDown={event => {
+                if (event.key === 'Escape') setActive(null);
+            }}
+        >
+            {nearby && (
+                <div className="work-index__art" aria-hidden="true">
+                    {chapters.map(({ href, items, preview }, index) => (
+                        <div key={href} className="work-index__set" data-active={previewIndex === index}>
+                            {preview.map(i => (
+                                <img key={i} src={items[i].image} alt="" decoding="async" draggable="false" />
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            )}
+            <nav ref={list} aria-label="作品目录" className="work-index__list"
+                data-intro={intro} data-previewing={previewIndex !== null}>
+                {chapters.map(({ title, href }, index) => {
+                    const [english, chinese] = title.split('\n');
+                    const name = english.replace(' Marketing Design', ' Marketing');
+                    const Entry = unlocked ? 'a' : 'button';
+                    return (
+                        <Entry key={href} className="work-index__entry" data-active={previewIndex === index}
+                            {...(unlocked ? { href, onClick: scrollToSection, 'aria-label': title.replace('\n', ' ') } : {
+                                type: 'button',
+                                'aria-label': `预览${chinese}`,
+                                'aria-pressed': previewIndex === index,
+                                onClick: () => setActive(current => current === index ? null : index),
+                            })}
+                            onPointerEnter={event => {
+                                if (event.pointerType !== 'touch') setActive(index);
+                            }}
+                            onPointerLeave={event => {
+                                if (event.pointerType !== 'touch') setActive(null);
+                            }}
+                            onFocus={event => {
+                                if (event.currentTarget.matches(':focus-visible')) setActive(index);
+                            }}
+                            onBlur={() => setActive(null)}
+                        >
+                            <sup aria-hidden="true">{letters(`(${String(index + 1).padStart(2, '0')})`)}</sup>
+                            <span lang="en" className="work-index__name">{letters(name)}</span>
+                            <sup lang="zh-CN">{letters(`(${chinese})`)}</sup>
+                        </Entry>
+                    );
+                })}
+            </nav>
+        </div>
+    );
 }

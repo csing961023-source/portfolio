@@ -381,6 +381,14 @@
     height: auto;
 }
 
+.new-year-posters {
+    flex: 0 0 100%;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
+    background: #fff;
+}
+
 /* close pill — inside the card's top-right corner
    (reference centre ≈ 92.6% x / 6.9% y, diameter ≈ 48px) */
 .project-stage__close {
@@ -583,7 +591,7 @@
 
 /* Move the close control to the short edge so it doesn't cost a row of artwork. */
 @media (orientation: landscape) and (max-height: 520px) and (max-width: 1024px) {
-    .project-stage:is(.project-stage--offstation, :has(.project-stage__info > [data-theme="poster"])) {
+    .project-stage:is(.project-stage--offstation, :has(.project-stage__info > [data-theme="poster"], .new-year-posters)) {
         & .project-stage__peek, & .project-stage__ring { display: none; }
         & .project-stage__card {
             inset: 8px 64px 8px 8px;
