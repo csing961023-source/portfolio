@@ -4,7 +4,7 @@ import "./ScrollExpand.css";
 const clamp = value => Math.max(0, Math.min(value, 1));
 const smoothstep = t => t * t * (3 - 2 * t);
 
-export default function ScrollExpand({ src, title, children }) {
+export default function ScrollExpand({ src, srcSet, title, children }) {
     const trackRef = useRef(null);
     const stageRef = useRef(null);
 
@@ -68,7 +68,10 @@ export default function ScrollExpand({ src, title, children }) {
         <div className="scroll-expand" ref={trackRef}>
             <div className="scroll-expand__stage" ref={stageRef}>
                 <div className="scroll-expand__frame">
-                    <img className="scroll-expand__media" src={src} alt="" draggable={false} />
+                    {/* The photograph is rotated 90 degrees and cropped to cover the stage. */}
+                    <img className="scroll-expand__media" src={src} srcSet={srcSet}
+                        sizes="max(100dvh, 56.25vw)" decoding="async" fetchPriority="low"
+                        alt="" draggable={false} />
                     <div className="scroll-expand__scrim" />
                     <div className="scroll-expand__overlay">{children}</div>
                 </div>

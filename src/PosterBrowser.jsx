@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import AccordionGallery from './AccordionGallery';
 import TitlePhrases from './TitlePhrases';
+import { warmSheet } from './projectMedia';
 import './PosterBrowser.css';
 
 const number = value => String(value).padStart(2, '0');
@@ -33,6 +34,30 @@ export default function PosterBrowser({
     const rail = useRef(null);
     const opener = useRef(null);
     const track = useRef(null);
+
+    // Wait for a settled selection in the visible rail. Sweeping across the
+    // accordion or scrolling past it should not fetch a series of long sheets.
+    const sheet = items[active].intro;
+    useEffect(() => {
+        if (modalOpen || !sheet?.srcSet) return;
+        if (grid) {
+            if (!ink) return;
+            const timer = setTimeout(() => warmSheet(sheet), 250);
+            return () => clearTimeout(timer);
+        }
+        let timer;
+        const observer = new IntersectionObserver(([entry]) => {
+            clearTimeout(timer);
+            if (entry.intersectionRatio >= .5) {
+                timer = setTimeout(() => warmSheet(sheet), 300);
+            }
+        }, { threshold: .5 });
+        observer.observe(rail.current);
+        return () => {
+            clearTimeout(timer);
+            observer.disconnect();
+        };
+    }, [sheet, grid, ink, modalOpen]);
 
     const count = items.length;
     const centerSelection = useEffectEvent(() => {
@@ -188,7 +213,7 @@ export default function PosterBrowser({
                                         data-ink={Boolean(ink) && active === index && !modalOpen}
                                         style={{ '--pos': pos, zIndex: indices.length - Math.abs(pos - indices.indexOf(fronts[g])) }}>
                                         <span className="poster-print">
-                                            <img src={items[index].image} alt="" draggable={false} />
+                                            <img src={items[index].image} alt="" decoding="async" draggable={false} />
                                             <PosterInk />
                                         </span>
                                     </button>

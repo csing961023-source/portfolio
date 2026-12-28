@@ -1,0 +1,236 @@
+@font-face {
+    font-family: "Poster Cormorant";
+    src: url("./assets/screen4/newyear-2027/cormorant-light.woff2") format("woff2");
+    font-weight: 300;
+    font-display: swap;
+}
+
+article.new-year-posters {
+    --edge: 7cqi;
+    --gold: #f5ac76;
+    --paper: #f5ede2;
+    --body: #ccc5bd;
+    --serif: "Noto Serif SC", "Songti SC", SimSun, serif;
+    --display: "Poster Cormorant", "Times New Roman", serif;
+    container: poster-2027 / inline-size;
+    display: block;
+    background: #110f10;
+    color: var(--paper);
+    font-family: var(--serif);
+}
+.new-year-posters :is(img, svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.new-year-posters :is(figure, section) { min-width: 0; }
+
+/* Fade the red folds into the page at the outer edges. Keep the texture
+   behind the artwork and away from the middle of each spread. */
+.new-year-posters :where(.ny-poster-inspiration, .ny-poster-type, .ny-poster-process, .ny-poster-prints) {
+    position: relative;
+    isolation: isolate;
+}
+.new-year-posters :where(.ny-poster-inspiration, .ny-poster-type, .ny-poster-process, .ny-poster-prints)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("./assets/screen4/newyear-2027/curtain.webp") 12% center / 190% 100% no-repeat;
+    mask-image: radial-gradient(ellipse 70% 62% at 90% 48%, #000 8%, transparent 84%);
+    opacity: .23;
+}
+.ny-poster-inspiration::before {
+    mask-image: radial-gradient(ellipse 72% 60% at 86% 32%, #000, transparent 80%);
+}
+.ny-poster-process::before {
+    transform: scaleX(-1);
+    mask-image: radial-gradient(ellipse 78% 65% at 82% 57%, #000 12%, transparent 85%);
+}
+.ny-poster-prints::before { bottom: 22%; }
+.new-year-posters h3 {
+    font: 400 clamp(14px, 2.25cqi, 24px)/1.5 var(--serif);
+    letter-spacing: .54em;
+}
+.new-year-posters h3 span {
+    display: block;
+    width: fit-content;
+    margin: 0 0 3cqi -.035em;
+    position: relative;
+    font: 300 8.2cqi/1 var(--display);
+    letter-spacing: -.035em;
+}
+.new-year-posters h3 span::after {
+    content: "";
+    position: absolute;
+    left: .05em;
+    bottom: -.15em;
+    width: 1.5em;
+    height: max(1px, .18cqi);
+    background: var(--gold);
+}
+.new-year-posters h4 {
+    font: 400 clamp(16px, 2.7cqi, 28px)/1.4 var(--serif);
+    letter-spacing: .04em;
+}
+.new-year-posters p {
+    font-size: clamp(14px, 2.04cqi, 20px);
+    line-height: 1.95;
+    letter-spacing: .035em;
+    color: var(--body);
+    text-wrap: pretty;
+}
+.new-year-posters h4 + p { margin-top: 1.4cqi; }
+
+/* The 44 × 55 slot keeps the complete 4:5 reference, including its lettering
+   and the diagonal pool of light along the bottom edge. */
+.ny-poster-inspiration { padding: 11cqi var(--edge) 0; }
+.ny-poster-photos {
+    display: grid;
+    grid-template-columns: 10fr 34fr 5fr 5fr 32fr;
+    grid-template-rows: 26cqi 29cqi 3cqi 18cqi 8cqi;
+}
+.ny-poster-photos h3 {
+    grid-area: 1 / 3 / 2 / -1;
+    align-self: center;
+    justify-self: end;
+}
+.ny-poster-photos img { height: 100%; object-fit: cover; }
+.ny-poster-photos img:nth-of-type(1) { grid-area: 1 / 1 / 3 / 3; object-fit: contain; }
+.ny-poster-photos img:nth-of-type(2) { grid-area: 2 / 5 / 5 / 6; }
+.ny-poster-photos img:nth-of-type(3) { grid-area: 4 / 2 / -1 / 4; }
+.ny-poster-inspiration > p { margin: 5cqi 0 0 10cqi; max-width: 33em; }
+
+.ny-poster-colour { margin-top: 14cqi; }
+.ny-poster-intro,
+.ny-poster-type,
+.ny-poster-sketch,
+.ny-poster-final {
+    margin-inline: var(--edge);
+    display: grid;
+    align-items: center;
+    justify-content: space-between;
+}
+.ny-poster-intro { grid-template-columns: 40% 52%; margin-bottom: 6cqi; }
+.ny-poster-palette {
+    display: grid;
+    grid-template-columns: 36% repeat(4, 1fr);
+    min-height: 30cqi;
+}
+.ny-poster-palette img { height: 100%; object-fit: cover; }
+.ny-poster-palette div {
+    display: flex;
+    flex-direction: column;
+    justify-content: end;
+    padding: 2.4cqi 1.4cqi;
+    gap: .6cqi;
+    font-size: clamp(12px, 1.85cqi, 18px);
+}
+.ny-poster-palette div:nth-last-child(-n + 2) { color: #311511; }
+.ny-poster-palette span {
+    font: 400 clamp(10px, 1.55cqi, 15px)/1.35 Inter, sans-serif;
+    letter-spacing: .02em;
+}
+
+.ny-poster-type {
+    grid-template-columns: 44% 46%;
+    margin: 0;
+    padding: 14cqi var(--edge);
+}
+.ny-poster-type h4 {
+    margin-top: 6cqi;
+    font: 300 clamp(22px, 3.9cqi, 42px)/1 var(--display);
+    color: var(--gold);
+    letter-spacing: .005em;
+}
+.ny-poster-specimen img:first-child { width: 87%; margin: 0 auto 6cqi; }
+.ny-poster-sketch {
+    grid-template-columns: 42% 46%;
+    border-top: 1px solid #393434;
+    padding-block: 11cqi;
+}
+.ny-poster-sketch h4 { margin-top: 5cqi; }
+.ny-poster-studies {
+    margin: 0 var(--edge) 12cqi;
+    display: grid;
+    gap: 7cqi;
+    grid-template-columns: repeat(2, 1fr);
+}
+.ny-poster-studies figcaption { margin-top: 3cqi; }
+.ny-poster-studies p { font-size: clamp(13px, 1.95cqi, 19px); text-wrap: balance; }
+.ny-poster-detail {
+    display: grid;
+    grid-template-columns: 31% 1fr;
+    align-items: baseline;
+    padding-inline: var(--edge);
+}
+.ny-poster-detail > div {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .5cqi;
+    margin: 0 calc(-1 * var(--edge)) 4cqi;
+}
+.ny-poster-detail svg { overflow: hidden; }
+.ny-poster-detail h4 + p { margin-top: 0; }
+
+.ny-poster-prints { padding-block: 15cqi 11cqi; }
+.ny-poster-final { grid-template-columns: 51% 38%; }
+.ny-poster-final > div { grid-column: 2; grid-row: 1; }
+.ny-poster-final p { margin-top: 5cqi; }
+.ny-poster-formats {
+    display: grid;
+    margin: 9cqi var(--edge) 0;
+    grid-template-columns: 55% 37%;
+    justify-content: space-between;
+}
+.ny-poster-formats figure:last-child { margin-top: 10cqi; }
+.ny-poster-prints figcaption, .new-year-posters footer {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 8px;
+    color: var(--body);
+    font-size: clamp(13px, 2cqi, 20px);
+    margin-top: 1.8cqi;
+}
+.ny-poster-prints figcaption span, .new-year-posters footer {
+    color: #b2a9a0;
+    font: 400 clamp(11px, 1.6cqi, 16px)/1.55 Inter, "Microsoft YaHei", sans-serif;
+}
+.new-year-posters footer {
+    margin: 0 var(--edge);
+    border-top: 1px solid #393434;
+    padding-block: 3cqi 5cqi;
+}
+
+@container poster-2027 (max-width: 520px) {
+    .new-year-posters h3 { letter-spacing: .4em; }
+    .new-year-posters h3 span { margin-bottom: 3.8cqi; }
+    .new-year-posters p { line-height: 1.8; }
+    .ny-poster-photos h3 { align-self: start; padding-top: 2cqi; }
+    .ny-poster-inspiration > p { margin: 6cqi 0 0; }
+    .ny-poster-intro, .ny-poster-type, .ny-poster-detail, .ny-poster-final {
+        grid-template-columns: 1fr;
+        row-gap: 5cqi;
+    }
+    .ny-poster-palette { grid-template-columns: repeat(4, 1fr); }
+    .ny-poster-palette img { grid-column: 1 / -1; height: 23cqi; }
+    .ny-poster-palette div { min-height: 26cqi; padding: 3cqi; }
+    .ny-poster-type h4 { margin-top: 7cqi; }
+    .ny-poster-specimen { width: 76%; justify-self: center; margin-block: 6cqi 2cqi; }
+    .ny-poster-sketch { grid-template-columns: 45% 47%; row-gap: 6cqi; }
+    .ny-poster-sketch > div { display: contents; }
+    .ny-poster-sketch > img { grid-row: 1 / 3; }
+    .ny-poster-sketch h3 { align-self: end; }
+    .ny-poster-sketch h4 { align-self: start; margin: 0; }
+    .ny-poster-sketch p { grid-column: 1 / -1; }
+    .ny-poster-studies { gap: 5cqi; }
+    .ny-poster-studies h4 { font-size: clamp(13px, 4.3cqi, 16px); letter-spacing: 0; }
+    .ny-poster-detail { row-gap: 2cqi; }
+    .ny-poster-final > div { grid-column: 1; }
+    .ny-poster-final figure { width: 74%; justify-self: center; }
+    .ny-poster-formats figcaption { flex-direction: column; }
+}

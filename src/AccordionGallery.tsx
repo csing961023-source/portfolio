@@ -9,6 +9,7 @@ import './AccordionGallery.css';
 
 export interface AccordionGalleryItem {
   image: string;
+  imageSrcSet?: string;
   label?: string;
   link?: string;
   alt?: string;
@@ -113,7 +114,7 @@ const AccordionGallery = ({
         preloadProjectStage();
         observer.disconnect();
       }
-    }, { rootMargin: '1200px 0px' });
+    }, { rootMargin: '320px 0px 96px' });
     observer.observe(rootRef.current!);
     return () => observer.disconnect();
   }, [imageLoading, nearby]);
@@ -142,6 +143,13 @@ const AccordionGallery = ({
         const media = mediaRefs.current[i];
         const bar = barRefs.current[i];
         const text = textRefs.current[i];
+
+        // With flat, label-free panels only the incoming and outgoing panels
+        // change. An interrupted collapse still needs to finish its tween.
+        if (dur && !isActive && !tilt && !parallax && !showLabels &&
+            panel.style.flexGrow === '1' && media?.style.getPropertyValue('--ag-gray') === String(+grayscale)) {
+          return;
+        }
 
         const rot = isActive ? 0 : i < active ? tilt : -tilt;
         const rotProp = vertical ? { rotateX: -rot } : { rotateY: rot };
@@ -310,6 +318,7 @@ const AccordionGallery = ({
     >
       {items.map((item, i) => {
         const isActive = i === active;
+        const loadImage = imageLoading !== 'lazy' || nearby;
         const Tag = (item.link ? 'a' : 'div') as 'a';
         return (
           <Tag
@@ -338,7 +347,10 @@ const AccordionGallery = ({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img src={imageLoading !== 'lazy' || nearby ? item.image : undefined}
+                <img src={loadImage ? item.image : undefined}
+                  srcSet={loadImage && isActive ? item.imageSrcSet : undefined}
+                  sizes={item.imageSrcSet ? '(max-width: 760px) 72vw, min(36vw, 51svh)' : undefined}
+                  fetchPriority={isActive ? 'auto' : 'low'}
                   alt={item.alt || item.label || ''} loading={imageLoading} decoding="async" draggable={false} />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />

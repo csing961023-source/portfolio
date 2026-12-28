@@ -12,7 +12,7 @@ import TitlePhrases from "./TitlePhrases";
 // Escape, ←/→ stepping, focus trap, reduced-motion, reverse exit animation.
 //
 // Plain JSX on purpose (this file is .jsx, so no TypeScript syntax).
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ProjectFloat from './ProjectFloat';
 import GradualBlur from './GradualBlur';
 import './DesignIntroModal.css';
@@ -23,7 +23,7 @@ const EXIT_MS = 560;
  * @typedef {Object} DesignIntroItem
  * @property {string} label
  * @property {string} image
- * @property {string | string[]} [intro]
+ * @property {string | string[] | import('react').ImgHTMLAttributes<HTMLImageElement>} [intro]
  * @property {import('react').ComponentType} [introContent]
  * @property {string} [alt]
  * @property {string} [year]
@@ -120,9 +120,9 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
   }, [hasNeighbors, onStep, requestClose]);
 
   // Every work starts at the top of its sheet.
-  useEffect(() => {
+  useLayoutEffect(() => {
     setViewIndex(0);
-    scrollerRef.current?.scrollTo({ top: 0 });
+    scrollerRef.current?.scrollTo({ top: 0, behavior: 'instant' });
   }, [index]);
 
   // The bottom-left ring is the scroll progress of the project images: the arc
@@ -187,7 +187,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
             aria-label={`上一个项目：${prev.label}`}
             tabIndex={-1}
           >
-            <img src={prev.image} alt="" draggable={false} />
+            <img src={prev.image} alt="" loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
           </button>
           <button
             type="button"
@@ -196,7 +196,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
             aria-label={`下一个项目：${next.label}`}
             tabIndex={-1}
           >
-            <img src={next.image} alt="" draggable={false} />
+            <img src={next.image} alt="" loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
           </button>
         </>
       )}
@@ -281,9 +281,11 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
               <div className="project-stage__scroll" ref={scrollerRef} tabIndex={item.centeredSheet ? 0 : undefined}>
                 {IntroContent ? <IntroContent viewIndex={viewIndex} /> : introSheets.map((sheet, sheetIndex) => (
                   <img
-                    key={`${sheet}-${sheetIndex}`}
+                    key={`${sheet.src || sheet}-${sheetIndex}`}
                     className="project-stage__sheet"
-                    src={sheet}
+                    {...(typeof sheet === 'string' ? { src: sheet } : sheet)}
+                    decoding="async"
+                    fetchPriority={sheetIndex === 0 ? 'high' : 'low'}
                     alt={sheetIndex === 0 ? (item.alt || `${item.label}设计说明`) : `${item.label}海报 ${sheetIndex + 1}`}
                     draggable={false}
                   />

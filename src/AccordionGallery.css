@@ -123,7 +123,8 @@
   filter: none;
 }
 
-.ag-panel:not(.ag-panel--active) .ag-panel__overlay {
+.ag-panel:not(.ag-panel--active) .ag-panel__overlay,
+#poster-design .ag-panel__overlay {
   /* keep the -webkit- alias first: the CSS minifier drops the earlier of two
      identical-semantics declarations, and the standard property is the one
      modern Chrome/Edge honour */
@@ -136,6 +137,23 @@
     color-mix(in srgb, var(--ag-overlay) 72%, transparent) 100%
   );
   background-color: color-mix(in srgb, var(--ag-overlay) calc(var(--ag-dim, 0.35) * 88%), transparent);
+}
+
+/* Fade a fixed frost layer instead of recomputing two blur radii on every
+   frame of the poster expansion. The combined radius is hypot(9, 2.5). */
+#poster-design .ag-panel--active .ag-panel__overlay {
+  opacity: 0;
+}
+
+@supports (backdrop-filter: grayscale(1)) {
+  #poster-design .ag-panel__media {
+    filter: none;
+    transition: none;
+  }
+  #poster-design .ag-panel__overlay {
+    backdrop-filter: grayscale(1) blur(9.34px) brightness(1.03);
+    transition-property: opacity;
+  }
 }
 
 .ag-panel__label {

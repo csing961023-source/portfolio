@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { canWarmMedia } from './projectMedia';
 
 // The viewers and their physics code arrive alongside the first gallery's covers.
 let Viewer;
@@ -11,6 +12,7 @@ function loadViewer() {
 
 export function preloadProjectStage() {
     if (!Viewer) loadViewer().catch(() => {}); // Retry on explicit open.
+    if (canWarmMedia()) document.fonts.load('1em "Project Song"').catch(() => {});
 }
 
 export default function ProjectStage(props) {

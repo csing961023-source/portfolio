@@ -1,7 +1,9 @@
 import React, { useCallback, useEffect, useState } from "react";
-import PaperCrumple from "./PaperCrumple";
 import resumePaper from "./assets/resume/resume-01.webp";
 import "./ResumeModal.css";
+
+// Keep the résumé's Three.js dependency out of the main application bundle.
+const PaperCrumple = React.lazy(() => import("./PaperCrumple"));
 
 /* -------------------------------------------------------------------------
    The résumé, as a sheet of paper you can pick up and crush. Opened from the
@@ -91,25 +93,29 @@ export default function ResumeModal({ onClose }) {
                         <img src={resumePaper} alt="陈国炜 · 平面设计师 · 简历" draggable={false} />
                     </div>
                 ) : (
-                    <PaperCrumple
-                        src={resumePaper}
-                        alt="陈国炜 · 平面设计师 · 简历"
-                        width={width}
-                        height={height}
-                        sceneHeight={sceneHeight}
-                        releaseBehavior="restore"
-                        crumpleAmount={0.85}
-                        crumpleDuration={0.55}
-                        releaseDuration={0.4}
-                        foldCount={6}
-                        foldSharpness={0.6}
-                        wrinkleDepth={0.65}
-                        creaseStrength={0.18}
-                        paperColor="#f4f0e8"
-                        paperTexture={0.08}
-                        draggable
-                        returnToOrigin
-                    />
+                    <React.Suspense fallback={
+                        <img src={resumePaper} alt="陈国炜 · 平面设计师 · 简历" width={width} height={height} />
+                    }>
+                        <PaperCrumple
+                            src={resumePaper}
+                            alt="陈国炜 · 平面设计师 · 简历"
+                            width={width}
+                            height={height}
+                            sceneHeight={sceneHeight}
+                            releaseBehavior="restore"
+                            crumpleAmount={0.85}
+                            crumpleDuration={0.55}
+                            releaseDuration={0.4}
+                            foldCount={6}
+                            foldSharpness={0.6}
+                            wrinkleDepth={0.65}
+                            creaseStrength={0.18}
+                            paperColor="#f4f0e8"
+                            paperTexture={0.08}
+                            draggable
+                            returnToOrigin
+                        />
+                    </React.Suspense>
                 )}
             </div>
 

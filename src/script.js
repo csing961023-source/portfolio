@@ -1,5 +1,5 @@
 import "./style.css";
-import Orchestrator from "./ThreeJS/Orchestrator.js";
+import { observeSceneVisibility } from "./observeSceneVisibility.js";
 import gsap from "gsap";
 import { scrollToSection } from "./scrollToSection.js";
 
@@ -7,7 +7,19 @@ for (const link of document.querySelectorAll('#portfolio-top a[href="#personal-i
     link.addEventListener("click", scrollToSection);
 }
 
-const orchestrator = new Orchestrator(document.querySelector("canvas.webgl"));
+// Keep WebGL startup independent of navigation and the project mounts. A
+// restored scroll position can also start the visit far below the hero.
+const canvas = document.querySelector("canvas.webgl");
+const stopWaiting = observeSceneVisibility(canvas.parentElement, visible => {
+    if (!visible) return;
+    stopWaiting();
+    import("./ThreeJS/Orchestrator.js")
+        .then(({ default: Orchestrator }) => new Orchestrator(canvas))
+        .catch(error => {
+            canvas.hidden = true;
+            console.warn("首页波浪背景不可用", error);
+        });
+});
 
 function updateTime() {
     const timeElement = document.getElementById("local-time");

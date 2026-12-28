@@ -1,0 +1,13 @@
+/* Local subset of the original face. Keep the full font as a fallback for
+   new copy, and keep both out of the home page's initial font requests. */
+@font-face {
+    font-family: "Project Song";
+    src: url("./assets/fonts/JiXiangSong-project.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:where(.project-stage, .contact-stage) {
+    --font-display: "Project Song", "JiXiangSong", "Inter", "Noto Serif SC", serif;
+}

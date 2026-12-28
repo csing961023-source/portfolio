@@ -1,4 +1,6 @@
 import PosterBrowser from "./PosterBrowser";
+import { posterCover, posterSheet } from "./projectMedia";
+import "./ProjectFont.css";
 import React, { useCallback, useState } from "react";
 import { createRoot } from "react-dom/client";
 import ScrollExpand from "./ScrollExpand";
@@ -21,14 +23,12 @@ import { ContactApp } from "./ContactModal";
 import PortfolioClosing from "./PortfolioClosing";
 import { ITEMS as NEWCAR_ITEMS } from "./newcar/items";
 import sailboat from "./assets/intro-sailboat-2x.webp";
+import sailboatSmall from "./assets/intro-sailboat-1x.webp";
 import workKol from "./assets/screen4/work-01-kol.jpg";
 import workChristmas from "./assets/screen4/work-02-christmas.jpg";
 import workArmy from "./assets/screen4/work-03-army.jpg";
 import workSpring88 from "./assets/screen4/work-04-spring88.jpg";
-import newYearSocial from "./assets/screen4/newyear-2027/social.webp";
-import newYearSplash from "./assets/screen4/newyear-2027/splash.webp";
-import newYearShare from "./assets/screen4/newyear-2027/share.webp";
-import newYearTV from "./assets/screen4/newyear-2027/tv.webp";
+import NewYearPosters, { newYearCover } from "./NewYearPosters";
 import introKol from "./assets/screen4/intro-01-kol.jpg";
 import introChristmas from "./assets/screen4/intro-02-christmas.jpg";
 import introArmy from "./assets/screen4/intro-03-army.jpg";
@@ -36,6 +36,12 @@ import introSpring88 from "./assets/screen4/intro-04-spring88.jpg";
 import newCarCover from "./assets/screen4/work-newcar-cover.jpg";
 // Built by scripts/newcar-case/render.mjs from scripts/newcar-case/index.html.
 import newCarEditorial from "./assets/screen4/intro-newcar-v2.jpg";
+
+const previews = import.meta.glob('./assets/screen4/responsive/*.webp', {
+    eager: true, import: 'default',
+});
+const preview = name => previews[`./assets/screen4/responsive/${name}.webp`];
+const sheet = (src, name, height) => posterSheet(src, preview(name + '-800'), preview(name), height);
 
 // The poster ring's cover is the 小米 SU7 poster — the same
 // one the ring opens on — pulled from the generated manifest so the cover can
@@ -64,6 +70,7 @@ import { MothersDaySheet, SmartDriveSheet } from "./CampaignSheets";
 import workCgw from "./assets/screen5/work-cgw.jpg";
 import workYuanxiao from "./assets/screen5/work-yuanxiao.jpg";
 import introYuanxiao from "./assets/screen5/intro-yuanxiao.jpg";
+import yuanxiaoSmall from "./assets/screen5/intro-yuanxiao-1088.webp";
 import workYaodongfang from "./assets/screen5/yaodongfang/tailwind-first.webp";
 import workEhiSeason from "./assets/screen5/ehi-season/cover.webp";
 import EhiSeasonCase from "./EhiSeasonCase";
@@ -76,7 +83,7 @@ import annualReportCover from "./assets/screen5/annual-report/social.webp";
 
 // Screen 2: the introduction opens as the photograph fills the viewport.
 createRoot(document.getElementById("intro-root")).render(
-    <ScrollExpand src={sailboat} title="hello！">
+    <ScrollExpand src={sailboat} srcSet={`${sailboatSmall} 1152w, ${sailboat} 2304w`} title="hello！">
         <div className="intro-notes" lang="zh-CN">
             <h2 id="personal-introduction-title" lang="en"><CopyLine>Personal Introduction</CopyLine></h2>
             <p className="intro-notes__credit"><CopyLine>陈国炜 · 视觉设计师</CopyLine></p>
@@ -150,21 +157,11 @@ const posterKeywords = (items, accent) => ({
     itemTextColor: "#24272b",
     labelColor: "#24272b",
 });
-function NewYearPosters() {
-    return (
-        <div className="new-year-posters">
-            <img className="project-stage__sheet" src={newYearSocial} width="2250" height="3000" alt="小红书版，红幕上的 2027 与幕下的银色汽车" />
-            <img className="project-stage__sheet" src={newYearSplash} width="1170" height="2532" alt="开屏版，车前的光延伸到画面底部" />
-            <img className="project-stage__sheet" src={newYearShare} width="1170" height="2532" alt="刷屏版，底部附租车信息与二维码" />
-            <img className="project-stage__sheet" src={newYearTV} width="1900" height="1080" alt="电视横版，数字错落在左侧，汽车从右侧的幕布后驶出" />
-        </div>
-    );
-}
 
 const artworks = [
     {
-        image: workKol,
-        intro: introKol,
+        ...posterCover(preview('work-01-kol'), workKol),
+        intro: sheet(introKol, 'intro-01-kol', 6638),
         label: "微博 KOL 系列",
         alt: "微博 KOL 系列海报视觉",
         year: "2025",
@@ -175,8 +172,8 @@ const artworks = [
         ),
     },
     {
-        image: workChristmas,
-        intro: introChristmas,
+        ...posterCover(preview('work-02-christmas'), workChristmas),
+        intro: sheet(introChristmas, 'intro-02-christmas', 4228),
         label: "圣诞 · 山峦圣诞树",
         alt: "2025 圣诞 · 山峦圣诞树海报视觉",
         year: "2025",
@@ -187,8 +184,8 @@ const artworks = [
         ),
     },
     {
-        image: workArmy,
-        intro: introArmy,
+        ...posterCover(preview('work-03-army'), workArmy),
+        intro: sheet(introArmy, 'intro-03-army', 3785),
         label: "八一建军节 · 致敬",
         alt: "八一建军节致敬主题海报视觉",
         year: "2025",
@@ -199,8 +196,8 @@ const artworks = [
         ),
     },
     {
-        image: workSpring88,
-        intro: introSpring88,
+        ...posterCover(preview('work-04-spring88'), workSpring88),
+        intro: sheet(introSpring88, 'intro-04-spring88', 6638),
         label: "春日出行 · 88 折",
         alt: "春日出行 88 折活动海报视觉",
         year: "2025",
@@ -211,8 +208,8 @@ const artworks = [
         ),
     },
     {
-        image: newCarCover,
-        intro: newCarEditorial,
+        ...posterCover(preview('work-newcar-cover'), newCarCover),
+        intro: sheet(newCarEditorial, 'intro-newcar-v2', 17616),
         label: "一嗨新车季 · KOL 投放海报",
         alt: "一嗨新车季微博 KOL 投放海报，湖畔车阵与手写标题",
         year: "2026",
@@ -223,7 +220,7 @@ const artworks = [
         ),
     },
     {
-        image: seasonCover,
+        ...posterCover(preview('salt'), seasonCover),
         introContent: SeasonPosters,
         centeredSheet: true,
         label: "新车季预热海报",
@@ -249,7 +246,7 @@ const artworks = [
     {
         // Eight folders of four channel posters, opening into a
         // circular gallery (kind: "folderGallery" + collection: "others").
-        image: othersCover,
+        ...posterCover(preview('p-24'), othersCover, 1180),
         intro: othersCover,
         kind: "folderGallery",
         collection: "others",
@@ -264,7 +261,7 @@ const artworks = [
     },
     {
         // Solar terms use the same four channel sizes and folder ring.
-        image: jieqiCover,
+        ...posterCover(preview('p-20'), jieqiCover, 1180),
         intro: jieqiCover,
         kind: "folderGallery",
         collection: "jieqi",
@@ -278,14 +275,16 @@ const artworks = [
         ),
     },
     {
-        image: newYearSocial,
+        ...posterCover(preview('social'), newYearCover, 2250),
+        introContent: NewYearPosters,
         label: "2027 元旦海报",
         alt: "红色幕布上投映着 2027，汽车从幕布后驶出",
-        introContent: NewYearPosters,
-        introHeading: "项目介绍",
-        designIntro: "红幕掀起一角，银色汽车从光里驶出。这组元旦海报把舞台开幕和新年的第一次出发放在了同一瞬间。",
-        noteHeading: "创作说明",
-        designNote: "我让「2027」像灯光一样落在红幕上，笔画随褶皱忽明忽暗。竖版里，「20」和「27」上下叠放。横版将「27」向右错开，视线也随之落到车旁。",
+        year: "2027",
+        desc: "为一嗨租车设计的元旦海报。「2027」投在红幕上，数字随褶皱忽明忽暗。幕布掀起一角，银色汽车从光里驶出。",
+        award: "节日营销主视觉",
+        folderFloat: posterKeywords(
+            ["红幕投影", "数字错位", "暖色逆光", "金色彩带"], "#a33226",
+        ),
     },
 ];
 
@@ -392,7 +391,11 @@ const instationWorks = [
     },
     {
         image: workYuanxiao,
-        intro: introYuanxiao,
+        intro: {
+            src: introYuanxiao, width: 1600, height: 7448,
+            sizes: '(max-width: 860px) 96vw, 57.6vw',
+            srcSet: `${yuanxiaoSmall} 1088w, ${introYuanxiao} 1600w`,
+        },
         centeredSheet: true,
         stageBlur: { position: "bottom", height: "6rem", strength: 2, layers: 8, curve: "linear", exponential: true, tint: "rgba(246, 243, 236, 0.6)", autoHide: true },
         label: "元宵 · 花灯集市会",
