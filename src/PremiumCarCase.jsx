@@ -67,7 +67,7 @@ export default function PremiumCarCase({ viewIndex }) {
         <div className="premium-car">
             {views[viewIndex].images.map(([name, alt, width, height], index) => (
                 <img key={name} src={source(name)} alt={alt} width={width} height={height}
-                    loading={index === 0 ? 'eager' : 'lazy'} />
+                    loading={index === 0 ? 'eager' : 'lazy'} fetchPriority={index === 0 ? 'high' : 'low'} />
             ))}
         </div>
     );

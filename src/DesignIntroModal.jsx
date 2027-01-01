@@ -14,6 +14,7 @@ import TitlePhrases from "./TitlePhrases";
 // Plain JSX on purpose (this file is .jsx, so no TypeScript syntax).
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import ProjectFloat from './ProjectFloat';
+import ProjectImage from './ProjectImage';
 import GradualBlur from './GradualBlur';
 import './DesignIntroModal.css';
 
@@ -187,7 +188,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
             aria-label={`上一个项目：${prev.label}`}
             tabIndex={-1}
           >
-            <img src={prev.image} alt="" loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
+            <ProjectImage key={prev.image} src={prev.image} alt="" delay={250} decoding="async" draggable={false} />
           </button>
           <button
             type="button"
@@ -196,7 +197,7 @@ export default function DesignIntroModal({ items, index, onClose, onStep }) {
             aria-label={`下一个项目：${next.label}`}
             tabIndex={-1}
           >
-            <img src={next.image} alt="" loading="lazy" decoding="async" fetchPriority="low" draggable={false} />
+            <ProjectImage key={next.image} src={next.image} alt="" delay={250} decoding="async" draggable={false} />
           </button>
         </>
       )}

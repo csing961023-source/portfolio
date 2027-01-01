@@ -4,13 +4,15 @@ import ProjectStage from './ProjectStage';
 import { chapterTitles } from './chapter-titles';
 import FoldText from './FoldText';
 import LotteryCase from './LotteryCase';
-import ParkingGameCase from './ParkingGameCase';
+import ParkingGameCase, { parkingLead } from './ParkingGameCase';
 import PremiumCarCase, { PremiumCarHighlights, premiumCarViewLabels } from './PremiumCarCase';
 import SocialBrandCase from './SocialBrandCase';
 import socialBrandCover from './assets/screen8/social-brand/cover.webp';
 import premiumCarCover from './assets/screen8/premium-car/cover.webp';
 import lotteryCover from './assets/screen3/others.jpg';
 import parkingCover from './assets/screen3/parking-cover.jpg';
+import parkingPreview from './assets/project-previews/parking-720.webp';
+import { posterCover } from './projectMedia';
 import './OthersWorks.css';
 
 // Entries open the shared project stage (`centeredSheet`): the case sheet
@@ -27,7 +29,8 @@ const projects = [{
     year: '2026',
 }, {
     label: '泊车游戏',
-    image: parkingCover,
+    ...posterCover(parkingPreview, parkingCover, 900),
+    lead: parkingLead,
     centeredSheet: true,
     introContent: ParkingGameCase,
     award: '主视觉 · 八关场景 · 游戏界面 · 角色反馈',
@@ -57,7 +60,7 @@ const projects = [{
 
 export { projects as otherProjects };
 
-const galleryItems = projects.map(({ label, image }) => ({ label, image, compactLabel: label }));
+const galleryItems = projects.map(({ label, image, imageSrcSet }) => ({ label, image, imageSrcSet, compactLabel: label }));
 
 export default function OthersWorks() {
     const [openIndex, setOpenIndex] = useState(null);
@@ -89,7 +92,7 @@ export default function OthersWorks() {
                 <AccordionGallery items={galleryItems} onActivate={open} ariaLabel="其他项目"
                     defaultIndex={1} expandRatio={0.68} mediaAspect={0.75} gap={8} radius={11}
                     parallax={0} tilt={0} grayscale={false} showLabels={false}
-                    accentColor="#343832" imageLoading="lazy" />
+                    accentColor="#343832" imageLoading="lazy" paused={openIndex !== null} />
             </div>
             {openIndex !== null && (
                 <ProjectStage items={projects} index={openIndex} onClose={close} onStep={step} />

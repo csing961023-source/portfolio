@@ -66,7 +66,7 @@ const jieqiCover = jieqiCoverImg;
 
 // Screen 5: 品牌站内运营 (In-App Marketing Design) campaign covers and sheets.
 import workMothersDay from "./assets/screen5/work-mothersday.jpg";
-import { MothersDaySheet, SmartDriveSheet } from "./CampaignSheets";
+import { MothersDaySheet, SmartDriveSheet, invitation, driveSheet } from "./CampaignSheets";
 import workCgw from "./assets/screen5/work-cgw.jpg";
 import workYuanxiao from "./assets/screen5/work-yuanxiao.jpg";
 import introYuanxiao from "./assets/screen5/intro-yuanxiao.jpg";
@@ -80,6 +80,8 @@ import workNewYear2027 from "./assets/screen5/newyear-2027/social-poster.webp";
 import NewYear2027Case from "./NewYear2027Case";
 import AnnualReportCase from "./AnnualReportCase";
 import annualReportCover from "./assets/screen5/annual-report/social.webp";
+import annualPreview from "./assets/project-previews/annual-report-720.webp";
+import yaodongfangPreview from "./assets/project-previews/yaodongfang-720.webp";
 
 // Screen 2: the introduction opens as the photograph fills the viewport.
 createRoot(document.getElementById("intro-root")).render(
@@ -335,6 +337,7 @@ createRoot(document.getElementById("accordion-root")).render(<Screen4 />);
 const instationWorks = [
     {
         image: workMothersDay,
+        lead: invitation,
         introContent: MothersDaySheet,
         centeredSheet: true,
         // GradualBlur at the viewer's bottom edge (react-bits GradualBlur).
@@ -371,6 +374,7 @@ const instationWorks = [
     },
     {
         image: workCgw,
+        lead: driveSheet,
         introContent: SmartDriveSheet,
         centeredSheet: true,
         stageBlur: { position: "bottom", height: "6rem", strength: 2, layers: 8, curve: "linear", exponential: true, tint: "rgba(246, 243, 236, 0.6)", autoHide: true },
@@ -414,7 +418,7 @@ const instationWorks = [
         },
     },
     {
-        image: workYaodongfang,
+        ...posterCover(yaodongfangPreview, workYaodongfang),
         centeredSheet: true,
         caseStudy: YaodongfangCase,
         label: "耀东方 · 营销活动",
@@ -446,7 +450,7 @@ const instationWorks = [
         award: "活动 H5 · 标题字 · 多尺寸投放",
     },
     {
-        image: annualReportCover,
+        ...posterCover(annualPreview, annualReportCover, 1125),
         introContent: AnnualReportCase,
         centeredSheet: true,
         label: "耀东方年度报告",

@@ -3,6 +3,8 @@
 // License: MIT + Commons Clause License Condition v1.0 (kept as-is from upstream)
 import { useRef, useEffect, useEffectEvent, useState, useCallback, CSSProperties, KeyboardEvent, MouseEvent } from 'react';
 import { preloadProjectStage } from './ProjectStage';
+import ProjectImage from './ProjectImage';
+import { coverSizes } from './projectMedia';
 import { gsap } from 'gsap';
 
 import './AccordionGallery.css';
@@ -39,6 +41,7 @@ export interface AccordionGalleryProps {
   grayscale?: boolean;
   className?: string;
   imageLoading?: 'eager' | 'lazy';
+  paused?: boolean;
   ariaLabel?: string;
   /** Exact artwork aspect (width / height, e.g. 0.75 for 3:4). When set, the
    *  gallery derives its height from the expanded panel's width and the media
@@ -81,6 +84,7 @@ const AccordionGallery = ({
   grayscale = true,
   className = '',
   imageLoading,
+  paused = false,
   ariaLabel = 'Image accordion gallery',
   mediaAspect,
   onActivate
@@ -103,21 +107,28 @@ const AccordionGallery = ({
     onActiveChange?.(index);
   };
 
-  // Native lazy loading can start requests before the preceding chapters
-  // have their final height. Wait for the rail, then load the entire row.
-  const [nearby, setNearby] = useState(false);
+  // A quick pass only needs the expanded panel. Stop admitting neighbours
+  // when the rail leaves the viewport, including during smooth anchor jumps.
+  const [nearby, setNearby] = useState(imageLoading !== 'lazy');
   useEffect(() => {
-    if (imageLoading !== 'lazy' || nearby) return;
+    if (imageLoading !== 'lazy') return;
+    const gallery = rootRef.current!;
+    // A direct fragment can be positioned before the preceding React roots
+    // take up space. Only realign the browser-focused project on first entry.
+    const section = gallery.closest('section[id]');
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+    if (section && document.activeElement === section && location.hash === '#' + section.id &&
+        navigation?.type === 'navigate' && Math.abs(section.getBoundingClientRect().top) > 1) {
+      section.scrollIntoView({ behavior: 'instant' });
+    }
     const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setNearby(true);
-        preloadProjectStage();
-        observer.disconnect();
-      }
-    }, { rootMargin: '320px 0px 96px' });
-    observer.observe(rootRef.current!);
+      const near = entries[entries.length - 1].isIntersecting;
+      setNearby(near);
+      if (near) preloadProjectStage();
+    }, { rootMargin: '240px 0px' });
+    observer.observe(gallery);
     return () => observer.disconnect();
-  }, [imageLoading, nearby]);
+  }, [imageLoading]);
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -318,7 +329,6 @@ const AccordionGallery = ({
     >
       {items.map((item, i) => {
         const isActive = i === active;
-        const loadImage = imageLoading !== 'lazy' || nearby;
         const Tag = (item.link ? 'a' : 'div') as 'a';
         return (
           <Tag
@@ -347,11 +357,11 @@ const AccordionGallery = ({
                   mediaRefs.current[i] = el;
                 }}
               >
-                <img src={loadImage ? item.image : undefined}
-                  srcSet={loadImage && isActive ? item.imageSrcSet : undefined}
-                  sizes={item.imageSrcSet ? '(max-width: 760px) 72vw, min(36vw, 51svh)' : undefined}
-                  fetchPriority={isActive ? 'auto' : 'low'}
-                  alt={item.alt || item.label || ''} loading={imageLoading} decoding="async" draggable={false} />
+                <ProjectImage src={item.image} srcSet={isActive ? item.imageSrcSet : undefined}
+                  sizes={item.imageSrcSet ? coverSizes : undefined}
+                  priority={imageLoading !== 'lazy' || (nearby && isActive)}
+                  paused={!nearby || paused} delay={400}
+                  alt={item.alt || item.label || ''} decoding="async" draggable={false} />
               </span>
               <span className="ag-panel__overlay" aria-hidden="true" />
             </span>

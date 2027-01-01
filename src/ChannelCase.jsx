@@ -2,6 +2,8 @@ import TitlePhrases from "./TitlePhrases";
 import { useEffect, useRef, useState } from 'react';
 import FoldText from './FoldText';
 import TextType from './TextType';
+import ProjectImage from './ProjectImage';
+import { coverSizes } from './projectMedia';
 import './ChannelCase.css';
 
 function CampaignPicker({ campaigns, campaignIndex, onSelect }) {
@@ -14,7 +16,9 @@ function CampaignPicker({ campaigns, campaignIndex, onSelect }) {
                     return (
                         <button key={entry.id} type="button" aria-label={entry.title} aria-pressed={current}
                             onClick={() => onSelect(index)}>
-                            <img src={entry.image} alt="" width={900} height={1200} draggable={false} />
+                            <ProjectImage src={entry.thumbnail ?? entry.image} srcSet={entry.imageSrcSet}
+                                sizes={entry.imageSrcSet ? coverSizes : undefined}
+                                alt="" width={900} height={1200} draggable={false} />
                             <span className="off-case__campaign-text">
                                 <strong><TitlePhrases text={entry.title} /></strong>
                                 <span aria-hidden="true">{current ? '当前活动' : '查看活动'}</span>
@@ -59,14 +63,15 @@ function ArtworkAnnotation({ campaign, scrollerRef }) {
     </div>;
 }
 
-function ArtworkStrip({ title, items, note }) {
+function ArtworkStrip({ title, items, note, scrollerRef, paused }) {
     if (!items.length) return null;
     return <section className="channel-formats" aria-label={title}>
         <h3>{title}</h3>
         {note && <p className="channel-process-note">{note}</p>}
         <div className="channel-strip">
-            {items.map(art => <figure key={art.key}>
-                <img src={art.src} alt={art.name} width={art.width} height={art.height} loading="lazy" draggable={false} />
+            {items.map(art => <figure key={art.src}>
+                <ProjectImage scrollerRef={scrollerRef} paused={paused} src={art.thumbnail ?? art.src} alt={art.name}
+                    width={art.width} height={art.height} draggable={false} />
                 <figcaption>{art.name}</figcaption>
             </figure>)}
         </div>
@@ -76,10 +81,14 @@ function ArtworkStrip({ title, items, note }) {
 export default function ChannelCase({ item, scrollerRef, onPreviousProject, onNextProject }) {
     const [channelIndex, setChannelIndex] = useState(0);
     const [campaignIndex, setCampaignIndex] = useState(0);
+    const [ready, setReady] = useState(null);
     const { channel, campaigns } = item.channels[channelIndex];
     const campaign = campaigns[campaignIndex];
     const grouped = item.channels.length > 1;
     const { main, artwork } = campaign;
+    // Until the auto-sized hero has dimensions the strips can briefly appear
+    // in the viewport. Let readers scroll past a slow or failed hero anyway.
+    const showStrips = () => setReady(campaign.id);
     // Reserve enough room for the longest editorial line, including Latin text.
     const lineUnits = Math.max(...campaign.displayTitle.split('\n').map(line =>
         Array.from(line).reduce((width, char) => width + (char === ' ' ? 0.35 : char.charCodeAt(0) < 128 ? 0.72 : 1), 0)
@@ -104,6 +113,7 @@ export default function ChannelCase({ item, scrollerRef, onPreviousProject, onNe
             ))}
         </div> : picker}
         <div className="project-stage__scroll off-case__scroll channel-reader" ref={scrollerRef}
+            onScroll={event => { if (ready !== campaign.id && event.currentTarget.scrollTop > 0) showStrips(); }}
             tabIndex={0} aria-label={channel + '设计案例'}>
             {grouped && picker}
             <section key={campaign.id} className="channel-layout" aria-labelledby="project-stage-title">
@@ -116,7 +126,9 @@ export default function ChannelCase({ item, scrollerRef, onPreviousProject, onNe
                 </div></header>
                 <figure className="channel-activity">
                     <div className="channel-mounted">
-                        <img className="channel-main" src={main.src} alt={main.name} width={main.width}
+                        <img className="channel-main" src={main.src} srcSet={main.srcSet} sizes={main.sizes}
+                            onLoad={showStrips} onError={showStrips}
+                            alt={main.name} width={main.width} fetchPriority="high"
                             height={main.height} draggable={false} />
                         <ArtworkAnnotation campaign={campaign} scrollerRef={scrollerRef} />
                     </div>
@@ -130,8 +142,10 @@ export default function ChannelCase({ item, scrollerRef, onPreviousProject, onNe
                     </p>
                 </div>
             </section>
-            <ArtworkStrip title="中秋国庆 · 过程稿" items={campaign.drafts} note={campaign.processNote} />
-            <ArtworkStrip title="其他投放尺寸" items={others} />
+            <ArtworkStrip scrollerRef={scrollerRef} paused={ready !== campaign.id}
+                title="中秋国庆 · 过程稿" items={campaign.drafts} note={campaign.processNote} />
+            <ArtworkStrip scrollerRef={scrollerRef} paused={ready !== campaign.id}
+                title="其他投放尺寸" items={others} />
             <footer className="channel-footer"><button type="button" onClick={onPreviousProject}>← 上一个项目</button>
                 <button type="button" onClick={onNextProject}>下一个项目 →</button></footer>
         </div>

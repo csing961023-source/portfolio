@@ -34,7 +34,8 @@ function Artwork({ file, title, width, height, note = `${width} × ${height}`, k
     return (
         <figure>
             <button type="button" className="zoom" aria-label={`放大${label}`} onClick={() => open({ src, label, note })}>
-                <img src={src} width={width} height={height} alt={label} loading={eager ? "eager" : "lazy"} />
+                <img src={src} width={width} height={height} alt={label} loading={eager ? "eager" : "lazy"}
+                    fetchPriority={eager ? "high" : "low"} />
             </button>
             <figcaption><b>{title}</b>{note && <small>{note}</small>}</figcaption>
         </figure>

@@ -92,7 +92,7 @@ export default function NewYear2027Case() {
       <header className="ny-mast"><span>一嗨租车</span><span>品牌站内运营</span></header>
       <div className="ny-hero">
         <div><span className="ny-year">2027</span><h3>元旦活动</h3><p>跨年出发，元旦礼遇</p></div>
-        <img src={src('detail')} alt="日历上的汽车与环形红包阵列" width="750" height="573" />
+        <img src={src('detail')} alt="日历上的汽车与环形红包阵列" width="750" height="573" fetchPriority="high" />
       </div>
       <section className="ny-lettering">
         <h3>活动标题字</h3>

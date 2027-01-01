@@ -9,6 +9,7 @@ import './ArticleWorks.css';
 
 const articles = articleProjects.map(project => ({
     ...project,
+    lead: { src: project.chapters[0].panels[0].image },
     category: project.category ?? '精选',
     caseStudy: ArticleCase,
     caseStudyClassName: 'project-stage--articles',

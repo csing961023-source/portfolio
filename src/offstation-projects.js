@@ -1,4 +1,12 @@
 import manifest from './assets/screen6/manifest.json';
+import { posterCover } from './projectMedia';
+import railCover from './assets/project-previews/rail-0916-720.webp';
+import railMain from './assets/project-previews/rail-0916-main-720.webp';
+
+const thumbnails = import.meta.glob('./assets/project-previews/rail-*-*-*.webp', {
+    eager: true, import: 'default',
+});
+const thumbnail = name => thumbnails[`./assets/project-previews/${name}.webp`];
 
 const files = import.meta.glob('./assets/screen6/*/*.webp', {
     eager: true,
@@ -264,15 +272,27 @@ const projects = [
 
 function loadCampaign(campaign) {
     const { id, formats, hero = 'landing' } = campaign;
-    const loadArtwork = (entries) => Object.entries(entries).map(([key, name]) => ({
-        key, name, src: asset(id, key), ...manifest[id][key],
-    }));
+    const loadArtwork = entries => Object.entries(entries).map(([key, name]) => {
+        const src = asset(id, key);
+        const size = manifest[id][key];
+        const art = { key, name, src, ...size };
+        if (id === 'rail-0916' && key === hero) {
+            // The 9:17 hero is height-limited to 73svh (980px max).
+            art.sizes = 'min(39svh, 520px)';
+            art.srcSet = `${railMain} 720w, ${src} 1080w`;
+        } else {
+            // The process and format strips are at most 150px tall.
+            art.thumbnail = thumbnail(`${id}-${key}-${size.width > size.height ? 600 : 288}`);
+        }
+        return art;
+    });
     const artwork = loadArtwork(formats);
     return {
         ...campaign,
         artwork,
         drafts: loadArtwork(campaign.drafts ?? {}),
-        image: asset(id, 'cover'),
+        ...(id === 'rail-0916' ? posterCover(railCover, asset(id, 'cover'), 900) : { image: asset(id, 'cover') }),
+        thumbnail: thumbnail(`${id}-thumb-240`),
         main: artwork.find(({ key }) => key === hero),
         detail: asset(id, 'detail'),
         reference: campaign.reference && { ...campaign.reference, src: asset(id, 'material-study') },
@@ -286,10 +306,13 @@ function loadChannel({ campaigns, ...channel }) {
 export const offstationWorks = projects.map(({ partners, ...project }) => {
     const { channel, title } = project;
     const channels = (partners ?? [project]).map(loadChannel);
+    const first = channels[0].campaigns[0];
     return {
         ...project,
         channels,
-        image: channels[0].campaigns[0].image,
+        image: first.image,
+        imageSrcSet: first.imageSrcSet,
+        lead: first.main,
         compactLabel: partners ? `${channel} · ${title}` : undefined,
         label: `${channel} · ${title}`,
         alt: `${channel}「${title}」项目封面`,

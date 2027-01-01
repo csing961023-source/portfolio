@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { canWarmMedia } from './projectMedia';
+import { preload } from 'react-dom';
 
 // The viewers and their physics code arrive alongside the first gallery's covers.
 let Viewer;
@@ -12,10 +12,19 @@ function loadViewer() {
 
 export function preloadProjectStage() {
     if (!Viewer) loadViewer().catch(() => {}); // Retry on explicit open.
-    if (canWarmMedia()) document.fonts.load('1em "Project Song"').catch(() => {});
 }
 
 export default function ProjectStage(props) {
+    // Start the exact <img> candidate even on a cold click while the viewer
+    // chunk is still downloading. The browser coalesces the two requests.
+    const item = props.items[props.index];
+    const lead = item.lead ?? item.intro;
+    if (lead?.src) {
+        preload(lead.src, {
+            as: 'image', fetchPriority: 'high',
+            imageSrcSet: lead.srcSet, imageSizes: lead.sizes,
+        });
+    }
     const [Stage, setStage] = useState(() => Viewer);
     const [failed, setFailed] = useState(false);
     useEffect(() => {

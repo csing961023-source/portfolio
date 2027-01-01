@@ -1,4 +1,6 @@
 import cover from './assets/screen6/wanda/cover.webp';
+import smallCover from './assets/project-previews/wanda-720.webp';
+import { posterCover } from './projectMedia';
 import screen from './assets/screen6/wanda/screen.webp';
 import landing from './assets/screen6/wanda/landing.webp';
 import popup from './assets/screen6/wanda/popup.webp';
@@ -12,10 +14,11 @@ import overlayFlat from './assets/screen6/wanda/overlay-flat.webp';
 import benefits from './assets/screen6/wanda/benefits.webp';
 import lobby from './assets/screen6/wanda/lobby.webp';
 import './WandaCase.css';
+import ProjectImage from './ProjectImage';
 
 function Artwork({ src, width, height, caption, eager }) {
     return <figure>
-        <img src={src} width={width} height={height} alt={caption} loading={eager ? 'eager' : 'lazy'} />
+        <ProjectImage src={src} width={width} height={height} alt={caption} priority={eager} />
         <figcaption>{caption}</figcaption>
     </figure>;
 }
@@ -77,7 +80,8 @@ function WandaCase({ scrollerRef, onPreviousProject, onNextProject }) {
 
 export const wandaProject = {
     label: '万悦会 · 直通一嗨租车会员',
-    image: cover,
+    ...posterCover(smallCover, cover, 900),
+    lead: { src: screen },
     alt: '万悦会与一嗨租车联名海报，旅人从车旁走过，远处是雪山',
     caseStudy: WandaCase,
     caseStudyClassName: 'project-stage--offstation',

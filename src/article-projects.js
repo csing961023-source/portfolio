@@ -1,3 +1,6 @@
+import { posterCover } from './projectMedia';
+import drivingPreview from './assets/project-previews/driving-720.webp';
+
 const images = import.meta.glob([
   './assets/screen7/{cover,opening,parking,seat,screen,driving,closing}.webp',
   './assets/screen7/*/*.webp',
@@ -73,7 +76,8 @@ export const articleProjects = [
     ],
   },
   {
-    label: '这车开着不烧心', lines: ['这车开着', '不烧心！'], image: images['./assets/screen7/cover.webp'],
+    label: '这车开着不烧心', lines: ['这车开着', '不烧心！'],
+    ...posterCover(drivingPreview, images['./assets/screen7/cover.webp'], 1080),
     chapters: [
       {
         label: '封面',

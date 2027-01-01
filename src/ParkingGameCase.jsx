@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import './ParkingGameCase.css';
+import ProjectImage from './ProjectImage';
 
 const media = name => `${import.meta.env.BASE_URL}parking-case/${name}.webp`;
+export const parkingLead = { src: media('poster') };
 const levels = [
     ['吉利星愿', '海滨停车场', '车位排成一行，前面留出一整片空地。第一关可以先练转向，找准入位的角度。'],
     ['小米 SU7', '街区车场', '车位分成几排，入口接上城市道路。先从街道拐进车场，再在车列之间找空位。'],
@@ -14,7 +16,7 @@ const levels = [
 ];
 
 function Art({ name, alt, ...props }) {
-    return <img src={media(name)} alt={alt} loading="lazy" decoding="async" {...props} />;
+    return <ProjectImage src={media(name)} alt={alt} decoding="async" {...props} />;
 }
 
 // The car silhouette is traced in the original key visual's coordinates.
@@ -40,7 +42,7 @@ function Cover() {
                     <path stroke="white" fill="none" strokeWidth="7" d="M-320 -117H-430V113H-320 M305 113H390V-117H305" />
                 </g>
                 <g transform="translate(56 280)" className="pk-cover__car">
-                    <image href={media('poster')} y="-420" width="900" height="1501" clipPath="url(#pk-car-cut)" />
+                    <image href={parkingLead.src} y="-420" width="900" height="1501" clipPath="url(#pk-car-cut)" />
                 </g>
             </svg>
         </header>

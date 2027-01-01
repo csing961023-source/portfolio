@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import './LotteryMachine.css';
+import cockpitPreview from './assets/project-previews/cockpit-960.webp';
 
 const drawCost = 500;
 const panelTitles = {
@@ -70,7 +71,7 @@ export default function LotteryMachine({ media, prizes }) {
             data-paused={paused || drawing || Boolean(panel)}>
             <div className="machine__face" inert={Boolean(panel)}
                 onClickCapture={event => { trigger.current = event.target.closest('button'); }}>
-                <img className="machine__dash" src={media('console.webp')} width="650" height="720" alt="" />
+                <img className="machine__dash" src={media('console.webp')} width="650" height="720" alt="" fetchPriority="high" />
                 <button type="button" className="machine__pause" aria-label={paused ? '恢复待机动效' : '暂停待机动效'}
                     onClick={() => setPaused(!paused)}>
                     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
@@ -78,7 +79,8 @@ export default function LotteryMachine({ media, prizes }) {
                     </svg>
                 </button>
                 <div className="machine__display">
-                    <img src={media('cockpit.webp')} width="1536" height="1024" alt="车衣下的汽车" />
+                    <img src={media('cockpit.webp')} width="1536" height="1024" alt="车衣下的汽车" fetchPriority="high"
+                        srcSet={`${cockpitPreview} 960w, ${media('cockpit.webp')} 1536w`} sizes="min(90vw, 60svh, 610px)" />
                     <img className="machine__light" src={media('light.webp')} alt="" />
                     <video ref={player} data-drawing={drawing} src={media('animation.mp4')} playsInline
                         preload="auto" aria-label="中控屏抽奖动画" onEnded={finishDraw} onError={finishDraw} />

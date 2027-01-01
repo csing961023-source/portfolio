@@ -18,6 +18,8 @@ export function posterSheet(src, small, medium, height) {
 
 // The directory, photo wall, grid and side peeks only need the small print.
 // The expanded accordion can select the original on high-density displays.
+export const coverSizes = '(max-width: 760px) 72vw, min(36vw, 51svh)';
+
 export function posterCover(image, original, width = 1170) {
     return { image, imageSrcSet: `${image} 720w, ${original} ${width}w` };
 }
@@ -29,10 +31,10 @@ export function canWarmMedia() {
 }
 
 export function warmSheet(sheet) {
-    if (!sheet?.srcSet || !canWarmMedia()) return;
+    if (!sheet?.src || !canWarmMedia()) return;
     const image = new Image();
     image.fetchPriority = 'low';
-    image.sizes = sheet.sizes;
-    image.srcset = sheet.srcSet;
+    if (sheet.sizes) image.sizes = sheet.sizes;
+    if (sheet.srcSet) image.srcset = sheet.srcSet;
     image.src = sheet.src;
 }

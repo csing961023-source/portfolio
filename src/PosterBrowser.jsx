@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react';
 import AccordionGallery from './AccordionGallery';
+import ProjectImage from './ProjectImage';
 import TitlePhrases from './TitlePhrases';
 import { warmSheet } from './projectMedia';
 import './PosterBrowser.css';
@@ -37,9 +38,9 @@ export default function PosterBrowser({
 
     // Wait for a settled selection in the visible rail. Sweeping across the
     // accordion or scrolling past it should not fetch a series of long sheets.
-    const sheet = items[active].intro;
+    const sheet = items[active].lead ?? items[active].intro;
     useEffect(() => {
-        if (modalOpen || !sheet?.srcSet) return;
+        if (modalOpen || !sheet?.src) return;
         if (grid) {
             if (!ink) return;
             const timer = setTimeout(() => warmSheet(sheet), 250);
@@ -49,7 +50,7 @@ export default function PosterBrowser({
         const observer = new IntersectionObserver(([entry]) => {
             clearTimeout(timer);
             if (entry.intersectionRatio >= .5) {
-                timer = setTimeout(() => warmSheet(sheet), 300);
+                timer = setTimeout(() => warmSheet(sheet), 700);
             }
         }, { threshold: .5 });
         observer.observe(rail.current);
@@ -213,7 +214,8 @@ export default function PosterBrowser({
                                         data-ink={Boolean(ink) && active === index && !modalOpen}
                                         style={{ '--pos': pos, zIndex: indices.length - Math.abs(pos - indices.indexOf(fronts[g])) }}>
                                         <span className="poster-print">
-                                            <img src={items[index].image} alt="" decoding="async" draggable={false} />
+                                            <ProjectImage src={items[index].image} alt="" decoding="async" draggable={false}
+                                                priority={active === index} paused={modalOpen} />
                                             <PosterInk />
                                         </span>
                                     </button>
@@ -237,7 +239,7 @@ export default function PosterBrowser({
                     <AccordionGallery items={items} activeIndex={active} onActiveChange={setActive}
                         expandRatio={expandRatio} duration={0.55} gap={6} radius={9} parallax={0} tilt={0}
                         showLabels={false} mediaAspect={0.75} onActivate={open}
-                        imageLoading="lazy"
+                        imageLoading="lazy" paused={modalOpen}
                         ariaLabel={chapter + '项目'} />
                 </div>
             )}

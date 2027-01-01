@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalSto
 import { gsap } from 'gsap';
 import { canJumpFromDirectory, subscribeToDirectory } from './directoryAccess';
 import { scrollToSection } from './scrollToSection';
+import ProjectImage from './ProjectImage';
 import './HoverImageReveal.css';
 
 function letters(text) {
@@ -80,7 +81,8 @@ export default function HoverImageReveal({ chapters }) {
     }, [intro, unlocked]);
 
     useEffect(() => {
-        // Warm the four-image sets as the directory approaches the viewport.
+        // Keep the sets mounted for the exit transitions. Only the chosen
+        // row needs artwork, and a pointer sweep shouldn't fetch every row.
         const observer = new IntersectionObserver(([entry]) => {
             setNearby(entry.isIntersecting);
             if (!entry.isIntersecting) setActive(null);
@@ -105,7 +107,8 @@ export default function HoverImageReveal({ chapters }) {
                     {chapters.map(({ href, items, preview }, index) => (
                         <div key={href} className="work-index__set" data-active={previewIndex === index}>
                             {preview.map(i => (
-                                <img key={i} src={items[i].image} alt="" decoding="async" draggable="false" />
+                                <ProjectImage key={i} src={items[i].image} alt="" decoding="async" draggable="false"
+                                    paused={previewIndex !== index} delay={60} />
                             ))}
                         </div>
                     ))}

@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react';
+import ProjectImage from './ProjectImage';
 import './ArticleCarStage.css';
 
-export default function ArticleCarStage({ panel }) {
+export default function ArticleCarStage({ panel, scrollerRef, active }) {
   const trackRef = useRef(null);
   const drag = useRef(null);
   const [index, setIndex] = useState(0);
@@ -59,7 +60,7 @@ export default function ArticleCarStage({ panel }) {
       </button>)}
     </div>
     <div className="car-stage__art" data-panel-art>
-      <img src={panel.image} alt="" width="750" height={panel.height} loading="lazy" />
+      <ProjectImage src={panel.image} alt="" width="750" height={panel.height} scrollerRef={scrollerRef} priority={active} />
       <div className="car-stage__track" ref={trackRef}
         onScroll={event => {
           const track = event.currentTarget;
@@ -68,10 +69,11 @@ export default function ArticleCarStage({ panel }) {
         onPointerDown={startDrag} onPointerMove={event => {
           if (drag.current) event.currentTarget.scrollLeft = drag.current.left + drag.current.x - event.clientX;
         }} onLostPointerCapture={endDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
-        {panel.cars.map(car => <img key={car.name} src={car.image} alt="" draggable={false}
-          width="750" height={panel.height} loading="lazy" />)}
+        {panel.cars.map((car, i) => <ProjectImage key={car.name} src={car.image} alt="" draggable={false}
+          width="750" height={panel.height} scrollerRef={scrollerRef} priority={active && i === index} />)}
       </div>
-      <img className="car-stage__foreground" src={panel.foreground} alt="" width="750" height={panel.height} loading="lazy" />
+      <ProjectImage className="car-stage__foreground" src={panel.foreground} alt=""
+        width="750" height={panel.height} scrollerRef={scrollerRef} priority={active} />
     </div>
   </section>;
 }

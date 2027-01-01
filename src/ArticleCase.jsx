@@ -1,5 +1,6 @@
 import InkMark from './InkMark';
 import ArticleCarStage from './ArticleCarStage';
+import ProjectImage from './ProjectImage';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import poster from './assets/screen7/godfather-part-ii.jpg';
 import motif from './assets/screen7/godfather-motif.png';
@@ -81,8 +82,10 @@ export default function ArticleCase({ item, scrollerRef, onNextProject }) {
           onClick={() => jump(i)}>{c.label}</button>)}</nav>
     </aside>
     <div className="reader-scroll" ref={scrollerRef} role="region" aria-label={item.label+'完整推文'} tabIndex={0}>
-      {panels.map(p => p.cars ? <ArticleCarStage key={p.id} panel={p} /> :
-        <img key={p.id} src={p.image} alt={p.title} width="750" height={p.height} loading="lazy" />)}
+      {panels.map((p, i) => p.cars ?
+        <ArticleCarStage key={p.id} panel={p} scrollerRef={scrollerRef} active={i === index} /> :
+        <ProjectImage key={p.id} src={p.image} alt={p.title} width="750" height={p.height}
+          priority={i === index} scrollerRef={scrollerRef} />)}
     </div>
     <aside className="reader-right">
       <div className="reader-note">
